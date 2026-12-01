@@ -2,7 +2,7 @@ name: Scraping Top 50 Spotify Daily y Mensual
 
 on:
   schedule:
-    - cron: "1 4 * * *"   # todos los días 00:01 de Venezuela
+    - cron: "1 0 * * *"   # todos los días 00:01 de Venezuela
   workflow_dispatch:
 
 # 🟢 IMPORTANTE: Permisos para que la Action pueda guardar archivos

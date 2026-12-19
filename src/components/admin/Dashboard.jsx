@@ -331,10 +331,10 @@ const Dashboard = ({ initialEvents = [], initialBios = [], initialSliders = [], 
       console.log({res})
       const data = await res.json();
       console.log({data})
-      if (res.ok) {
-        alert('¡Despliegue iniciado correctamente! Los cambios estarán en vivo en unos minutos.');
+      if (res.ok && data.success !== false) {
+        alert(data.message || '¡Despliegue iniciado correctamente! Los cambios estarán en vivo en unos minutos.');
       } else {
-        alert('Hubo un error al iniciar el despliegue.');
+        alert('Error al publicar: ' + (data.message || 'Hubo un error al iniciar el despliegue.'));
       }
     } catch (e) {
       alert('Error de conexión al intentar desplegar.');

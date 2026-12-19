@@ -142,6 +142,13 @@ async function fetchWithRetry(url, options, retries = 3) {
 }
 
 try {
+  // En GitHub Actions (CI), los datos ya vienen sincronizados desde GoDaddy vía trigger-deploy.php
+  if ((process.env.CI || process.env.GITHUB_ACTIONS) && fs.existsSync("./src/data/eventos.json")) {
+    const existing = JSON.parse(fs.readFileSync("./src/data/eventos.json", "utf-8"));
+    console.log(`✅ [fetchEventos] Usando src/data/eventos.json sincronizado desde GoDaddy (${existing.length} eventos).`);
+    process.exit(0);
+  }
+
   let eventos = null;
 
   // Prioridad 1: Conexión directa a MySQL Remoto

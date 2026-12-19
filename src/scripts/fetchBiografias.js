@@ -136,6 +136,13 @@ async function fetchWithRetry(url, options, retries = 3) {
 }
 
 try {
+  // En GitHub Actions (CI), los datos ya vienen sincronizados desde GoDaddy vía trigger-deploy.php
+  if ((process.env.CI || process.env.GITHUB_ACTIONS) && fs.existsSync("./src/data/biografias.json")) {
+    const existing = JSON.parse(fs.readFileSync("./src/data/biografias.json", "utf-8"));
+    console.log(`✅ [fetchBiografias] Usando src/data/biografias.json sincronizado desde GoDaddy (${existing.length} biografías).`);
+    process.exit(0);
+  }
+
   let bios = null;
 
   // Prioridad 1: Conexión directa a MySQL Remoto (recomendado en GitHub Actions)

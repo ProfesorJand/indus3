@@ -5,17 +5,16 @@ import HeaderSticky from "@components/headers/HeaderSticky.astro";
 import FooterThreeCols from "@components/footers/FooterThreeCols.astro";
 import Section from "@components/base/Section.astro";
 import Container from "@components/base/Container.astro";
-import BodyGrid from "@components/body/BodyGrid.astro";
 import { getEventos } from "@stores/eventos";
 import { getBiografias } from "@stores/biografias";
-import SpotifyPlayer from "@components/base/SpotifyPlayer.astro";
+import { redes } from "@stores/redes";
 import EventSchema from "@components/seo/EventSchema.astro";
-// import BodyTwoColumns from "@components/body/BodyTwoColumns.astro";
-// import eventsData from "@data/eventos.json";
-
+import InstagramReel from "@components/base/InstagramReel.astro";
 
 export async function getStaticPaths() {
-  const eventsData = (await getEventos()).filter(e => e.status !== 'draft' && !e.oculto);
+  const eventsData = (await getEventos()).filter(
+    (e) => e.id && !String(e.id).startsWith("__indus3_") && e.status !== "draft" && !e.oculto
+  );
   return eventsData.map((event) => ({
     params: { id: event.id.toString() },
     props: { event },
@@ -23,777 +22,946 @@ export async function getStaticPaths() {
 }
 
 const { event } = Astro.props;
-const seoTitle = `${event.nombreEvento} | Indus3`;
-const seoDesc = event?.descripcionEvento || "Nuevo evento en Indus3";
-const biografiasArtistas = await getBiografias();
-const datosArtistas = biografiasArtistas.filter((artista) => event?.artistas?.includes(artista.id));
-
 const base = import.meta.env.BASE_URL;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || "https://indus3pro.com");
 
-let videosAdicionales = (event?.videosAdicionales || []).map(v => v.url).filter(Boolean);
+// Artistas vinculados desde la tabla Biografías
+const allBios = await getBiografias();
+const linkedIds = Array.isArray(event?.artistas) ? event.artistas : [];
+const datosArtistas = allBios.filter((a) => linkedIds.includes(a.id));
 
-// Fallback por si quedó algún dato guardado temporalmente con los links viejos
+// Normalizar bloques de contenido (compatible 100% con eventos legacy)
+const hasNewBlocks = Array.isArray(event?.bloquesContenido) && event.bloquesContenido.length > 0;
+const contentBlocks = hasNewBlocks
+  ? event.bloquesContenido
+  : [
+      ...(event?.descripcionEvento?.trim()
+        ? [{ type: "text", heading: "", text: event.descripcionEvento.trim() }]
+        : []),
+      ...(event?.imagenDespuesDescripcion?.trim()
+        ? [{ type: "images", columns: "1", images: [{ url: event.imagenDespuesDescripcion.trim(), alt: event.nombreEvento }] }]
+        : []),
+      ...(event?.videoDespuesDescripcion?.trim()
+        ? [{ type: "video", videoUrl: event.videoDespuesDescripcion.trim(), videoOrientation: "horizontal", videoPoster: "" }]
+        : []),
+    ];
+
+// Normalizar fechas/funciones (soporta 1 o múltiples fechas, lugares y links de entradas)
+const funciones =
+  Array.isArray(event?.fechasFunciones) && event.fechasFunciones.length > 0
+    ? event.fechasFunciones
+    : event.fechaEvento || event.lugarEvento || event.ventaEntradas
+      ? [
+          {
+            fechaISO: event.schemaFechaInicioVal || "",
+            fechaTexto: event.fechaEvento || "",
+            horaApertura: event.aperturaPuertas || "",
+            horaShow: event.comienzoShow || "",
+            lugar: event.lugarEvento || "",
+            ciudad: "",
+            linkEntradas: event.ventaEntradas || "",
+            agotado: event.schemaOfferAvailability === "SoldOut",
+          },
+        ]
+      : [];
+
+const primaryFn = funciones[0] || {};
+const isMultiDate = funciones.length > 1;
+
+// Última fecha ISO para detección automática de evento finalizado (build-time + client-side)
+const isoDates = funciones
+  .map((f) => f.fechaISO)
+  .concat([event.schemaFechaFinVal, event.schemaFechaInicioVal])
+  .filter((d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}/.test(d))
+  .map((d) => d.slice(0, 10))
+  .sort();
+const lastEventIsoDate = isoDates.length > 0 ? isoDates[isoDates.length - 1] : "";
+
+const isPastAtBuild =
+  Boolean(event.esPasado) ||
+  (Boolean(lastEventIsoDate) && new Date(`${lastEventIsoDate}T23:59:59-04:00`).getTime() < Date.now());
+
+// Videos adicionales legacy
+let videosAdicionales = (event?.videosAdicionales || []).map((v) => (typeof v === "string" ? v : v?.url)).filter(Boolean);
 if (videosAdicionales.length === 0) {
-  if (event?.linksInstagram && event.linksInstagram.length > 0) {
+  if (Array.isArray(event?.linksInstagram) && event.linksInstagram.length > 0) {
     videosAdicionales = event.linksInstagram.filter(Boolean);
   } else if (event?.linkInstagram) {
     videosAdicionales = [event.linkInstagram];
   }
 }
+
+// Patrocinadores normalizados (soporta { name, url } o string)
+const patrocinadores = (event?.patrocinadores || [])
+  .map((p) => (typeof p === "string" ? { name: "Patrocinador", url: p } : { name: p?.name || "Patrocinador", url: p?.url || "" }))
+  .filter((p) => p.url);
+
+// Preguntas frecuentes limpias
+const cleanPreguntas = (event?.preguntas || []).filter((p) => p && (p.pregunta?.trim() || p.respuesta?.trim()));
+
+// SEO Title, Meta Description (<= 155 chars) y OG Image
+const firstText = contentBlocks.find((b) => b.type === "text" && b.text?.trim())?.text || event?.descripcionEvento || "";
+const cleanPlainText = firstText.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
+const autoSeoDesc =
+  cleanPlainText.length > 155
+    ? cleanPlainText.slice(0, 152).replace(/\s+\S*$/, "") + "..."
+    : cleanPlainText || `Detalles, fecha, entradas e información oficial de ${event.nombreEvento} en Indus3.`;
+
+const seoTitle = `${event.nombreEvento} | Indus3`;
+const seoDesc = event?.seoDescription?.trim() || autoSeoDesc;
+const heroImage = event.imagenPR || event.imagenBanner || event.flyerEvento || "/indus3-logo.webp";
+
+// Helper para detectar ID de YouTube (videos normales y Shorts)
+function parseYouTubeId(url = "") {
+  const m = String(url).trim().match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/|live\/))([\w-]{11})/i);
+  return m ? m[1] : null;
+}
+
+const sidebarYtId = parseYouTubeId(event.sidebarVideoUrl);
+
+// Helper para parsear enlaces markdown [texto](url) en párrafos
+function parseLinks(line) {
+  const partes = [];
+  const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let lastIndex = 0;
+  let match;
+  while ((match = regex.exec(line)) !== null) {
+    if (match.index > lastIndex) partes.push(line.substring(lastIndex, match.index));
+    partes.push({ text: match[1].trim(), url: match[2].trim() });
+    lastIndex = regex.lastIndex;
+  }
+  if (lastIndex < line.length) partes.push(line.substring(lastIndex));
+  return partes;
+}
+
+// Schema FAQPage automático
+const faqSchema =
+  cleanPreguntas.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: cleanPreguntas
+          .filter((p) => p.pregunta?.trim() && p.respuesta?.trim())
+          .map((p) => ({
+            "@type": "Question",
+            name: p.pregunta.trim(),
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: p.respuesta.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim(),
+            },
+          })),
+      }
+    : null;
 ---
 
 <MainLayout title={seoTitle} canonical={canonicalUrl}>
   <Fragment slot="seo">
-    <SEO title={seoTitle} description={seoDesc} keywords={event.keywords} />
-    <EventSchema 
+    <SEO
+      title={seoTitle}
+      description={seoDesc}
+      image={heroImage}
+      canonical={canonicalUrl.href}
+      keywords={event.keywords}
+    />
+    <EventSchema
       name={event.schemaNombre || event.nombreEvento}
-      description={event.schemaDescripcion || event.descripcionEvento}
-      startDate={event.schemaFechaInicio || event.fechaEvento}
+      description={event.schemaDescripcion || seoDesc}
+      startDate={event.schemaFechaInicio || primaryFn.fechaISO || event.fechaEvento}
       endDate={event.schemaFechaFin || undefined}
       status={event.schemaEventStatus || "EventScheduled"}
       attendanceMode={event.schemaAttendanceMode || "OfflineEventAttendanceMode"}
-      locationName={event.schemaPlaceName || event.lugarEvento}
+      locationName={event.schemaPlaceName || primaryFn.lugar || event.lugarEvento}
       locationStreetAddress={event.schemaStreetAddress || undefined}
-      locationAddressLocality={event.schemaAddressLocality || undefined}
+      locationAddressLocality={event.schemaAddressLocality || primaryFn.ciudad || undefined}
       locationAddressRegion={event.schemaAddressRegion || undefined}
       locationPostalCode={event.schemaPostalCode || undefined}
-      locationAddressCountry={event.schemaAddressCountry || undefined}
+      locationAddressCountry={event.schemaAddressCountry || "VE"}
       image={
-        (event.schemaImagen1x1 || event.schemaImagen4x3 || event.schemaImagen16x9)
+        event.schemaImagen1x1 || event.schemaImagen4x3 || event.schemaImagen16x9
           ? [event.schemaImagen1x1, event.schemaImagen4x3, event.schemaImagen16x9].filter(Boolean)
-          : (event.schemaImage ? [event.schemaImage] : (event.imagenPR || event.imagenBanner))
+          : heroImage
       }
-      offersUrl={event.schemaOfferUrl || event.ventaEntradas}
+      offersUrl={event.schemaOfferUrl || primaryFn.linkEntradas || event.ventaEntradas}
       offersPrice={event.schemaOfferPrice || undefined}
-      offersPriceCurrency={event.schemaOfferPriceCurrency || undefined}
-      offersAvailability={event.schemaOfferAvailability || undefined}
+      offersPriceCurrency={event.schemaOfferPriceCurrency || "USD"}
+      offersAvailability={isPastAtBuild ? "SoldOut" : event.schemaOfferAvailability || "InStock"}
       offersValidFrom={event.schemaOfferValidFrom || undefined}
       organizerName={event.schemaOrganizerName || "Indus3"}
       organizerUrl={event.schemaOrganizerUrl || "https://indus3pro.com"}
       organizers={event.schemaOrganizers || []}
       performers={
-        (event.schemaPerformers && event.schemaPerformers.length > 0)
-          ? event.schemaPerformers
-          : event.schemaPerformerName
-            ? [{ name: event.schemaPerformerName, type: event.schemaPerformerType || "PerformingGroup" }]
-            : (datosArtistas && datosArtistas.length > 0)
-              ? datosArtistas.map(a => ({ name: a.name, type: a.type === "Grupo Musical" ? "MusicGroup" : "Person" }))
-              : []
+        datosArtistas.length > 0
+          ? datosArtistas.map((a) => ({
+              name: a.name,
+              type: a.type === "banda" || a.type === "duo" ? "MusicGroup" : "Person",
+            }))
+          : event.schemaPerformers && event.schemaPerformers.length > 0
+            ? event.schemaPerformers
+            : []
       }
     />
+    {faqSchema && faqSchema.mainEntity.length > 0 && (
+      <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    )}
   </Fragment>
-  
+
   <HeaderSticky slot="header" />
 
-  <main>
-    <!-- Hero Banner -->
-     <!-- Photo Banner / Middle Section -->
-    {event.imagenPR && (
-      <div class="pr-banner">
-        <img src={event.imagenPR} alt="Prense/PR Evento" class="hero-img"/>
-        <div class="pr-overlay">
-          <div class="pr-content">
-            <h1 class="pr-title">{event.nombreEvento}</h1>
-            {/* <div class="info-item info-place glass ">
-              <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
-              <div>
-                <span>Lugar</span>
-                <strong>{event.lugarEvento}</strong>
-              </div>
-            </div> */}
-          </div>
-          {/* <div class="info-bar glass">
-            <div class="info-grid">
-              <div class="info-item">
-              </div>
-              <div class="info-item">
-                <div class="info-icon"><i class="fas fa-calendar-alt"></i></div>
-                <div>
-                  <span>Fecha</span>
-                  <strong>{event.fechaEvento}</strong>
-                </div>
-              </div>
-              <div class="info-item">
-                <div class="info-icon"><i class="fas fa-door-open"></i></div>
-                <div>
-                  <span>Apertura</span>
-                  <strong>{event.aperturaPuertas}</strong>
-                </div>
-              </div>
-              <div class="info-item">
-                <div class="info-icon"><i class="fas fa-clock"></i></div>
-                <div>
-                  <span>Show</span>
-                  <strong>{event.comienzoShow}</strong>
-                </div>
-              </div>
-              <div class="info-item hide-mobile">
-                <div class="info-icon"><i class="fas fa-users"></i></div>
-                <div>
-                  <span>Edad</span>
-                  <strong>{event.restriccionesEdad}</strong>
-                </div>
-              </div>
-              <div class="info-action">
-                <a href={event.ventaEntradas} target="_blank" class="btn-tickets pulse">
-                <i class="fas fa-ticket-alt"></i> Comprar Entradas 
-                </a>
-              </div>
-            </div>
-          </div> */}
-        </div>
-      </div>
-    )}
-
-    
-    <!-- Main Content -->
-    <Section>
+  <main
+    class={`ev-page ${isPastAtBuild ? "is-past-event" : ""}`}
+    data-event-end-date={lastEventIsoDate}
+    data-event-forced-past={event.esPasado ? "1" : "0"}
+  >
+    <Section variant="compact">
       <Container variant="mid" flexDirection="column">
-        <div class="container"> 
-          <p class="text-center" style="white-space: pre-wrap;">{event.descripcionEvento}</p>
-          {event.imagenDespuesDescripcion && <img src={event?.imagenDespuesDescripcion} alt="Imagen despues de la descripcion" />}
-          {event.videoDespuesDescripcion && (
-            <div class="video-container-after-desc shadow-xl">
-              <video controls playsinline class="video-after-desc">
-                <source src={event.videoDespuesDescripcion} type="video/mp4" />
-                Tu navegador no soporta la reproducción de video.
-              </video>
+        <div class="ev-container-inner">
+          <!-- Breadcrumb SEO -->
+          <nav class="ev-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Inicio</a>
+            <span>/</span>
+            <a href="/eventos/">Eventos</a>
+            <span>/</span>
+            <span aria-current="page">{event.nombreEvento}</span>
+          </nav>
+
+          <!-- BANNER AUTOMÁTICO DE EVENTO FINALIZADO (se muestra si ya pasó la fecha o esPasado) -->
+          <div id="pastEventBanner" class={`past-event-banner ${isPastAtBuild ? "visible" : ""}`}>
+            <div class="past-banner-icon">✨</div>
+            <div class="past-banner-body">
+              <strong>Este evento ya finalizó</strong>
+              <p>
+                ¿Te lo perdiste o esperas una nueva fecha? <strong>Actualizaremos esta misma página en cuanto se anuncie una próxima edición o evento relacionado.</strong> Mientras tanto, síguenos en Instagram para enterarte primero de todos nuestros anuncios.
+              </p>
             </div>
-          )}
-           {
-            event.preguntas.map((pregunta) => (
-              <div class="reveal-up question-block">
-                <h2 class="section-title">{pregunta.pregunta}</h2>
-                <div class="answer-wrapper">
-                  {
-                    // Dividimos la respuesta por cada salto de línea (\n)
-                    pregunta.respuesta.split('\n').map((linea) => {
-                      if (!linea.trim()) return null;
-                      
-                      // Analizamos la línea para encontrar [texto](url) sin usar set:html
-                      const partes = [];
-                      const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
-                      let lastIndex = 0;
-                      let match;
+            <a href={redes.instagram} target="_blank" rel="noopener noreferrer" class="past-banner-btn">
+              Seguir a @indus3pro →
+            </a>
+          </div>
 
-                      while ((match = regex.exec(linea)) !== null) {
-                        if (match.index > lastIndex) {
-                          partes.push(linea.substring(lastIndex, match.index));
-                        }
-                        partes.push({ text: match[1], url: match[2] });
-                        lastIndex = regex.lastIndex;
-                      }
-                      if (lastIndex < linea.length) {
-                        partes.push(linea.substring(lastIndex));
-                      }
-
-                      return (
-                        <p class="answer-p">
-                          {partes.map((parte) => 
-                            typeof parte === 'string' ? (
-                              parte
-                            ) : (
-                              <a href={parte.url.trim()} target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: underline;">{parte.text.trim()}</a>
-                            )
-                          )}
-                        </p>
-                      );
-                    })
-                  }
-                  {
-                    (() => {
-                      const imagenes = pregunta.imagenes || (pregunta.imagen ? [pregunta.imagen] : []);
-                      if (imagenes.length === 0) return null;
-                      
-                      const cols = pregunta.columnasImagenes || '1';
-                      return (
-                        <div class="answer-images-grid" style={`--grid-cols: ${cols};`}>
-                          {imagenes.map(img => (
-                            <img src={img} alt={pregunta.pregunta} class="answer-image" />
-                          ))}
-                        </div>
-                      );
-                    })()
-                  }
+          <!-- 1. HERO BANNER -->
+          <header class="ev-hero ev-card">
+            {heroImage && heroImage !== "/indus3-logo.webp" && (
+              <div class="ev-hero-media">
+                <img src={heroImage} alt={event.nombreEvento} class="ev-hero-img" />
+                <div class="ev-hero-gradient"></div>
+              </div>
+            )}
+            <div class="ev-hero-content">
+              <div class="ev-hero-text">
+                <span class="ev-badge">{isPastAtBuild ? "EVENTO REALIZADO" : "EVENTO INDUS3"}</span>
+                <h1 class="ev-title">{event.nombreEvento}</h1>
+                <div class="ev-hero-meta">
+                  {(primaryFn.fechaTexto || event.fechaEvento) && (
+                    <span>📅 {isMultiDate ? `${funciones.length} fechas confirmadas` : (primaryFn.fechaTexto || event.fechaEvento)}</span>
+                  )}
+                  {(primaryFn.lugar || event.lugarEvento) && (
+                    <span>📍 {primaryFn.lugar || event.lugarEvento}</span>
+                  )}
                 </div>
               </div>
-            ))
-           }
-           {videosAdicionales.length > 0 && (
-            <div class="instagram-grid">
-              {videosAdicionales.map(url => (
-                <div class="video-container-after-desc shadow-xl" style="margin: 0; max-width: 100%;">
-                  <video controls playsinline loop class="video-after-desc" style="height: 100%; max-height: 800px; object-fit: contain; width: 100%; background: #000;">
-                    <source src={url} type={url.includes('.webm') ? 'video/webm' : 'video/mp4'} />
-                    Tu navegador no soporta la reproducción de video.
-                  </video>
-                </div>
-              ))}
-            </div>
-          )}
 
-        <div class="content-left">
-        
-        {datosArtistas && datosArtistas.length > 0 && (
-          <div class="artists-section">
-        <h2 class="section-title">{datosArtistas.length === 1 ? "Artista " : "Artistas "} que se presentan en {event.nombreEvento}</h2>
-        {datosArtistas.map((artista) => (
-          <div class="artist-card glass reveal-up">
-            {/* <div class="artist-image-wrap">
-              <img src={artista.artistImg} alt={artista.name} class="artist-img" />
-              <div class="artist-badge">{artista.paisNacimiento}</div>
-              </div> */}
-            <div class="artist-info">
-                {/* <h3>{artista.name}</h3>
-                <p>{artista.description}</p> */}
-                
-                {artista.urlSpotify && (
-                  <div class="spotify-mini-list">
-                    <span class="spotify-label"><i class="fab fa-spotify"></i> Top Canciones de {artista.name}</span>
-                    <SpotifyPlayer url={artista.urlSpotify} height={400} title={`Spotify de ${artista.name}`} />
+              {!isMultiDate && (primaryFn.linkEntradas || event.ventaEntradas) && (
+                <a
+                  href={primaryFn.linkEntradas || event.ventaEntradas}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ev-ticket-cta hide-when-past"
+                >
+                  🎟️ {primaryFn.agotado ? "Entradas Agotadas" : "Comprar Entradas"}
+                </a>
+              )}
+            </div>
+          </header>
+
+          <!-- 2. CUERPO PRINCIPAL (2 COLUMNAS EN PC, 1 COLUMNA EN TABLET/MOBILE) -->
+          <div class="ev-layout">
+            <!-- SIDEBAR (Ficha del Evento + Flyer Vertical) -->
+            <aside class="ev-sidebar">
+              <div class="ev-card facts-card">
+                <div class="facts-header">
+                  <h2>Ficha del Evento</h2>
+                </div>
+                <dl class="facts-list">
+                  {!isMultiDate && (primaryFn.fechaTexto || event.fechaEvento) && (
+                    <div class="fact-item">
+                      <dt>Fecha</dt>
+                      <dd>{primaryFn.fechaTexto || event.fechaEvento}</dd>
+                    </div>
+                  )}
+                  {!isMultiDate && (primaryFn.lugar || event.lugarEvento) && (
+                    <div class="fact-item">
+                      <dt>Lugar</dt>
+                      <dd>{[primaryFn.lugar, primaryFn.ciudad].filter(Boolean).join(", ") || event.lugarEvento}</dd>
+                    </div>
+                  )}
+                  {(primaryFn.horaApertura || event.aperturaPuertas) && (
+                    <div class="fact-item">
+                      <dt>Apertura de puertas</dt>
+                      <dd>{primaryFn.horaApertura || event.aperturaPuertas}</dd>
+                    </div>
+                  )}
+                  {(primaryFn.horaShow || event.comienzoShow) && (
+                    <div class="fact-item">
+                      <dt>Inicio del show</dt>
+                      <dd>{primaryFn.horaShow || event.comienzoShow}</dd>
+                    </div>
+                  )}
+                  {event.restriccionesEdad && (
+                    <div class="fact-item">
+                      <dt>Edad permitida</dt>
+                      <dd>{event.restriccionesEdad}</dd>
+                    </div>
+                  )}
+                </dl>
+
+                {!isMultiDate && (primaryFn.linkEntradas || event.ventaEntradas) && (
+                  <div class="facts-footer hide-when-past">
+                    <a
+                      href={primaryFn.linkEntradas || event.ventaEntradas}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ev-ticket-cta full-width"
+                    >
+                      🎟️ {primaryFn.agotado ? "Agotado" : "Comprar Entradas"}
+                    </a>
                   </div>
                 )}
+              </div>
 
-                {artista.id && (
-                  <a href={`${base}biografias/${artista.id}`} class="btn-bio">Conocer Biografia de {artista.name} <i class="fas fa-arrow-right"></i></a>
-                )}
+              {(event.sidebarVideoUrl || event.sidebarInstagramReelId || event.flyerEvento) && (
+                <div class="ev-card flyer-card">
+                  {event.sidebarVideoUrl ? (
+                    <div>
+                      <div class={`ev-video-frame orient-${event.sidebarVideoOrientation || (sidebarYtId ? (String(event.sidebarVideoUrl).includes("/shorts/") ? "vertical" : "horizontal") : "vertical")}`}>
+                        {sidebarYtId ? (
+                          <iframe
+                            src={`https://www.youtube.com/embed/${sidebarYtId}`}
+                            title={`Video de ${event.nombreEvento}`}
+                            style="width: 100%; height: 100%; border: 0; display: block;"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen
+                            loading="lazy"
+                          />
+                        ) : (
+                          <video
+                            controls
+                            playsinline
+                            preload="metadata"
+                            poster={event.sidebarVideoPoster || undefined}
+                          >
+                            <source
+                              src={event.sidebarVideoUrl}
+                              type={event.sidebarVideoUrl.includes(".webm") ? "video/webm" : "video/mp4"}
+                            />
+                            Tu navegador no soporta videos HTML5.
+                          </video>
+                        )}
+                      </div>
+                      <p class="sidebar-ig-link">
+                        <a href={redes.instagram} target="_blank" rel="noopener noreferrer">
+                          Ver más en @indus3pro →
+                        </a>
+                      </p>
+                    </div>
+                  ) : event.sidebarInstagramReelId ? (
+                    <div>
+                      <InstagramReel
+                        instagramReelId={event.sidebarInstagramReelId}
+                        format={event.sidebarVideoOrientation || "vertical"}
+                      />
+                      <p class="sidebar-ig-link">
+                        <a href={redes.instagram} target="_blank" rel="noopener noreferrer">
+                          Ver más en @indus3pro →
+                        </a>
+                      </p>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      class="lightbox-trigger"
+                      data-lightbox-src={event.flyerEvento}
+                      data-lightbox-alt={`Flyer oficial de ${event.nombreEvento}`}
+                      aria-label="Ampliar flyer del evento"
+                    >
+                      <img src={event.flyerEvento} alt={`Flyer de ${event.nombreEvento}`} class="flyer-img" loading="lazy" />
+                    </button>
+                  )}
+                </div>
+              )}
+            </aside>
+
+            <!-- COLUMNA PRINCIPAL -->
+            <div class="ev-main-col">
+              <!-- MÚLTIPLES FECHAS / CIUDADES / LINKS DE ENTRADAS (si es gira o varias funciones) -->
+              {isMultiDate && (
+                <section class="ev-card">
+                  <h2 class="section-heading">📅 Fechas, Ciudades y Entradas</h2>
+                  <div class="funciones-list">
+                    {funciones.map((fn) => (
+                      <div class="funcion-card">
+                        <div class="funcion-info">
+                          <strong class="funcion-date">{fn.fechaTexto || fn.fechaISO}</strong>
+                          <span class="funcion-place">
+                            📍 {[fn.lugar, fn.ciudad].filter(Boolean).join(" · ")}
+                          </span>
+                          {(fn.horaApertura || fn.horaShow) && (
+                            <span class="funcion-time">
+                              ⏰ {[fn.horaApertura && `Puertas: ${fn.horaApertura}`, fn.horaShow && `Show: ${fn.horaShow}`].filter(Boolean).join(" | ")}
+                            </span>
+                          )}
+                        </div>
+                        <div class="funcion-action hide-when-past">
+                          {fn.agotado ? (
+                            <span class="soldout-badge">Agotado</span>
+                          ) : fn.linkEntradas ? (
+                            <a href={fn.linkEntradas} target="_blank" rel="noopener noreferrer" class="ev-ticket-cta sm">
+                              🎟️ Entradas
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <!-- BLOQUES DE CONTENIDO (PÁRRAFOS + IMÁGENES INTERCALADAS + VIDEOS) -->
+              {contentBlocks.length > 0 && (
+                <article class="ev-card ev-content-blocks">
+                  {contentBlocks.map((blk) => (
+                    <div class="ev-block">
+                      {blk.type === "text" && (
+                        <div class="ev-prose">
+                          {blk.heading && <h2 class="section-heading">{blk.heading}</h2>}
+                          {(blk.text || "").split("\n").map((linea) => {
+                            if (!linea.trim()) return null;
+                            const partes = parseLinks(linea);
+                            return (
+                              <p>
+                                {partes.map((parte) =>
+                                  typeof parte === "string" ? (
+                                    parte
+                                  ) : (
+                                    <a href={parte.url} target="_blank" rel="noopener noreferrer" class="inline-link">
+                                      {parte.text}
+                                    </a>
+                                  )
+                                )}
+                              </p>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {blk.type === "images" && Array.isArray(blk.images) && blk.images.length > 0 && (
+                        <div class="ev-images-grid" style={`--ev-cols: ${blk.columns || 2};`}>
+                          {blk.images.map((img, i) => (
+                            <button
+                              type="button"
+                              class="ev-img-btn"
+                              data-lightbox-src={img.url}
+                              data-lightbox-alt={img.alt || `${event.nombreEvento} - imagen ${i + 1}`}
+                            >
+                              <img src={img.url} alt={img.alt || event.nombreEvento} loading="lazy" />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      {blk.type === "video" && blk.videoUrl && (() => {
+                        const blkYtId = parseYouTubeId(blk.videoUrl);
+                        return (
+                          <div class={`ev-video-frame orient-${blk.videoOrientation || (blkYtId && String(blk.videoUrl).includes("/shorts/") ? "vertical" : "horizontal")}`}>
+                            {blkYtId ? (
+                              <iframe
+                                src={`https://www.youtube.com/embed/${blkYtId}`}
+                                title={`Video de ${event.nombreEvento}`}
+                                style="width: 100%; height: 100%; border: 0; display: block;"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen
+                                loading="lazy"
+                              />
+                            ) : (
+                              <video controls playsinline preload="metadata" poster={blk.videoPoster || undefined}>
+                                <source src={blk.videoUrl} type={blk.videoUrl.includes(".webm") ? "video/webm" : "video/mp4"} />
+                                Tu navegador no soporta videos HTML5.
+                              </video>
+                            )}
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  ))}
+                </article>
+              )}
+
+              <!-- VIDEOS ADICIONALES LEGACY -->
+              {videosAdicionales.length > 0 && (
+                <section class="ev-card">
+                  <h2 class="section-heading">Videos del Evento</h2>
+                  <div class="ev-videos-grid">
+                    {videosAdicionales.map((url) => (
+                      <div class="ev-video-frame orient-vertical">
+                        <video controls playsinline preload="metadata">
+                          <source src={url} type={url.includes(".webm") ? "video/webm" : "video/mp4"} />
+                        </video>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <!-- ARTISTAS VINCULADOS DESDE BIOGRAFÍAS -->
+              {datosArtistas.length > 0 && (
+                <section class="ev-card">
+                  <h2 class="section-heading">
+                    {datosArtistas.length === 1 ? "Artista Invitado" : "Artistas Confirmados"}
+                  </h2>
+                  <div class="linked-artists-list">
+                    {datosArtistas.map((artista) => {
+                      const bioExcerpt = Array.isArray(artista.description)
+                        ? artista.description[0] || ""
+                        : artista.description || "";
+                      const shortBio = bioExcerpt.length > 160 ? bioExcerpt.slice(0, 157) + "..." : bioExcerpt;
+                      return (
+                        <div class="linked-artist-card">
+                          <div class="la-left">
+                            {artista.squareImg && (
+                              <img src={artista.squareImg} alt={artista.name} class="la-avatar" loading="lazy" />
+                            )}
+                            <div class="la-info">
+                              <h3>{artista.name}</h3>
+                              {(artista.foundingLocation || (artista.genre && artista.genre.length > 0)) && (
+                                <p class="la-meta">
+                                  {[artista.foundingLocation, ...(artista.genre || []).slice(0, 3)].filter(Boolean).join(" · ")}
+                                </p>
+                              )}
+                              {shortBio && <p class="la-desc">{shortBio}</p>}
+                            </div>
+                          </div>
+                          <a href={`${base}biografias/${artista.id}/`} class="la-btn">
+                            Ver Biografía →
+                          </a>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              <!-- PREGUNTAS FRECUENTES (FAQ ACORDEÓN) -->
+              {cleanPreguntas.length > 0 && (
+                <section class="ev-card">
+                  <h2 class="section-heading">Preguntas Frecuentes</h2>
+                  <div class="faq-accordion">
+                    {cleanPreguntas.map((pregunta, idx) => {
+                      const imagenes = pregunta.imagenes || (pregunta.imagen ? [pregunta.imagen] : []);
+                      return (
+                        <details class="faq-item" open={idx === 0}>
+                          <summary class="faq-question">
+                            <span>{pregunta.pregunta}</span>
+                            <span class="faq-chevron" aria-hidden="true">▾</span>
+                          </summary>
+                          <div class="faq-answer">
+                            {(pregunta.respuesta || "").split("\n").map((linea) => {
+                              if (!linea.trim()) return null;
+                              const partes = parseLinks(linea);
+                              return (
+                                <p>
+                                  {partes.map((parte) =>
+                                    typeof parte === "string" ? (
+                                      parte
+                                    ) : (
+                                      <a href={parte.url} target="_blank" rel="noopener noreferrer" class="inline-link">
+                                        {parte.text}
+                                      </a>
+                                    )
+                                  )}
+                                </p>
+                              );
+                            })}
+                            {imagenes.length > 0 && (
+                              <div class="ev-images-grid" style={`--ev-cols: ${pregunta.columnasImagenes || 1}; margin-top: 12px;`}>
+                                {imagenes.map((imgUrl) => (
+                                  <button type="button" class="ev-img-btn" data-lightbox-src={imgUrl} data-lightbox-alt={pregunta.pregunta}>
+                                    <img src={imgUrl} alt={pregunta.pregunta} loading="lazy" />
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </details>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              <!-- LOGÍSTICA / RECOMENDACIONES -->
+              {event.logisticaHigienicos && (
+                <section class="ev-card">
+                  <h2 class="section-heading">Logística y Recomendaciones</h2>
+                  <div class="ev-prose">
+                    {event.logisticaHigienicos.split("\n").map((l) => (l.trim() ? <p>{l}</p> : null))}
+                  </div>
+                </section>
+              )}
             </div>
           </div>
-        ))}
-      </div>
-    )}
-          </div>
-        </div>      
+
+          <!-- 3. PATROCINADORES / ALIADOS -->
+          {patrocinadores.length > 0 && (
+            <section class="ev-card sponsors-section">
+              <h2 class="section-heading" style="text-align: center;">Nuestros Aliados</h2>
+              <div class="sponsors-grid">
+                {patrocinadores.map((pat) => (
+                  <div class="sponsor-item">
+                    <img src={pat.url} alt={pat.name} loading="lazy" />
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
       </Container>
     </Section>
-
-    
-
-    
-
-    <!-- Sponsors -->
-    {event.patrocinadores && event.patrocinadores.length > 0 && (
-      <Section variant="alt">
-        <Container>
-          <h3 class="section-title" style="text-align: center; margin-bottom: 3rem;">Nuestros Aliados</h3>
-          <div class="sponsors-grid">
-             {event.patrocinadores.map(imgUrl => (
-               <div class="sponsor-card">
-                 <img src={imgUrl} alt="Patrocinador" class="sponsor-logo" />
-               </div>
-             ))}
-          </div>
-        </Container>
-      </Section>
-    )}
   </main>
+
+  <!-- Lightbox Modal -->
+  <div id="evLightbox" class="ev-lightbox" aria-hidden="true">
+    <button type="button" id="evLightboxClose" class="lightbox-close" aria-label="Cerrar">&times;</button>
+    <img id="evLightboxImg" src="" alt="" />
+    <p id="evLightboxCaption" class="lightbox-caption"></p>
+  </div>
 
   <FooterThreeCols slot="footer" />
 </MainLayout>
 
+<script is:inline>
+  (function () {
+    function initEventPage() {
+      // 1. Detección automática en vivo si la fecha del evento ya pasó (sin esperar re-deploy)
+      const mainEl = document.querySelector(".ev-page");
+      const banner = document.getElementById("pastEventBanner");
+      if (mainEl) {
+        const forcedPast = mainEl.getAttribute("data-event-forced-past") === "1";
+        const endDateStr = mainEl.getAttribute("data-event-end-date");
+        let isPast = forcedPast;
+        if (!isPast && endDateStr) {
+          const endMs = new Date(endDateStr + "T23:59:59-04:00").getTime();
+          if (!isNaN(endMs) && endMs < Date.now()) {
+            isPast = true;
+          }
+        }
+        if (isPast) {
+          mainEl.classList.add("is-past-event");
+          if (banner) banner.classList.add("visible");
+        }
+      }
+
+      // 2. Lightbox de imágenes
+      const modal = document.getElementById("evLightbox");
+      const imgEl = document.getElementById("evLightboxImg");
+      const capEl = document.getElementById("evLightboxCaption");
+      const closeBtn = document.getElementById("evLightboxClose");
+      if (!modal || !imgEl || modal.dataset.bound === "1") return;
+      modal.dataset.bound = "1";
+
+      const close = () => {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      };
+
+      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          imgEl.src = btn.getAttribute("data-lightbox-src") || "";
+          const alt = btn.getAttribute("data-lightbox-alt") || "";
+          imgEl.alt = alt;
+          if (capEl) capEl.textContent = alt;
+          modal.classList.add("open");
+          modal.setAttribute("aria-hidden", "false");
+        });
+      });
+
+      closeBtn?.addEventListener("click", close);
+      modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    }
+
+    document.addEventListener("astro:page-load", initEventPage);
+    initEventPage();
+  })();
+</script>
+
 <style>
+  .ev-page {
+    overflow-x: hidden;
+    --ev-card-bg: #ffffff;
+    --ev-card-border: rgba(15, 23, 42, 0.1);
+    --ev-card-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    --ev-subcard-bg: #f8fafc;
+    --ev-subcard-border: rgba(15, 23, 42, 0.1);
+    --ev-divider: rgb(15 23 42 / 23%);
+    --ev-text-body: #334155;
+    --ev-text-muted: #64748b;
+  }
 
-  .answer-wrapper{
+  :global(html.dark) .ev-page {
+    --ev-card-bg: rgba(255, 255, 255, 0.035);
+    --ev-card-border: rgba(255, 255, 255, 0.09);
+    --ev-card-shadow: none;
+    --ev-subcard-bg: rgba(255, 255, 255, 0.04);
+    --ev-subcard-border: rgba(255, 255, 255, 0.08);
+    --ev-divider: rgba(255, 255, 255, 0.1);
+    --ev-text-body: rgba(255, 255, 255, 0.9);
+    --ev-text-muted: #94a3b8;
+  }
+
+  .ev-page.is-past-event .hide-when-past {
+    display: none !important;
+  }
+
+  .ev-container-inner {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-  }
-  .answer-images-grid {
-    display: grid;
-    grid-template-columns: repeat(var(--grid-cols, 1), 1fr);
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  .answer-image {
-    max-width: 100%;
-    width: 100%;
-    height: auto;
-    border-radius: var(--border-radius-md, 8px);
-    object-fit: cover;
-  }
-  .container{
-    display: flex;
-    flex-direction: column;
-    gap:var(--space-4)
-  }
-  main {
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    gap: 22px;
   }
 
-  /* Hero Section */
-  .event-hero {
-    position: relative;
-    height: 80vh;
-    min-height: 600px;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-  }
-  .hero-img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.05);
-    animation: slowZoom 20s infinite alternate;
-  }
-  @keyframes slowZoom {
-    from { transform: scale(1); }
-    to { transform: scale(1.1); }
-  }
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, var(--color-bg) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    padding-bottom: 6rem;
-  }
-  .hero-text-wrap {
-    max-width: 800px;
-  }
-  .event-badge {
-    background: var(--color-primary);
-    color: white;
-    display: inline-block;
-    padding: 0.6rem 1.2rem;
-    border-radius: var(--border-radius-full);
-    font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), 0.4);
-  }
-  .event-title {
-    font-size: clamp(3rem, 10vw, 6rem);
-    font-weight: 900;
-    line-height: 0.9;
-    margin-bottom: 1.5rem;
-    color: white;
-    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  }
-  .hero-meta {
-    display: flex;
-    gap: 2rem;
-    color: rgba(255,255,255,0.9);
-    font-size: 1.2rem;
-    font-weight: 500;
-  }
-  .meta-item i {
-    color: var(--color-primary);
-    margin-right: 0.5rem;
-  }
-
-  /* Glassmorphism Utility */
-  .glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  }
-
-  /* Info Bar */
-  .info-bar-container {
-    margin-top: -4rem;
-    position: relative;
-    z-index: 10;
-  }
-  .info-bar {
-    padding: 2rem;
-    border-radius: var(--border-radius-2xl, 2rem);
-  }
-
-  .info-place {
-    padding: 1rem;
-    border-radius: var(--border-radius-2xl, 2rem);
-    width: fit-content;
-  }
-  .info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    align-items: center;
-    gap: 2rem;
-  }
-  .info-item {
+  .ev-breadcrumb {
     display: flex;
     align-items: center;
-    gap: 1.2rem;
-  }
-  .info-icon {
-    width: 48px;
-    height: 48px;
-    background: var(--color-primary);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-white);
-    font-size: 1.25rem;
-  }
-  .info-item span {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--color-text-light);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 0.2rem;
-  }
-  .info-item strong {
-    font-size: 1.1rem;
-    color: white;
-    font-weight: 700;
-  }
-  .btn-tickets {
-    background: var(--color-primary);
-    color: white;
-    padding: 1.2rem 2.5rem;
-    border-radius: 1rem;
-    font-weight: 800;
-    text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-size: 0.9rem;
-  }
-  .btn-tickets:hover {
-    transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 15px 30px rgba(var(--color-primary-rgb, 59, 130, 246), 0.4);
-    filter: brightness(1.1);
-  }
-  .pulse {
-    animation: cardPulse 3s infinite;
-  }
-  @keyframes cardPulse {
-    0% { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb, 59, 130, 246), 0.4); }
-    70% { box-shadow: 0 0 0 15px rgba(var(--color-primary-rgb, 59, 130, 246), 0); }
-    100% { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb, 59, 130, 246), 0); }
-  }
-
-  /* Content Sections */
-  .section-title {  
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-  }
-  /* .section-title::after {
-    content: "";
-    height: 2px;
-    flex-grow: 1;
-    background: linear-gradient(90deg, var(--color-primary), transparent);
-    opacity: 0.3;
-  } */
-  .description-wrap {
-    margin-bottom: 3rem;
-  }
-  .description {
-    font-size: 1.15rem;
-    line-height: 1.8;
-    color: var(--color-text-light);
-    margin-bottom: 1.5rem;
-  }
-
-  /* Logistics Card */
-  .logistics-card {
-    padding: 2.5rem;
-    border-radius: 1.5rem;
-    margin-bottom: 3rem;
-  }
-  .logistics-card h3 {
-    margin-bottom: 1.5rem;
-    font-size: 1.5rem;
-    color: white;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-  }
-  .logistics-card h3 i { color: var(--color-primary); }
-  .logistics-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-  .tag {
-    background: rgba(255,255,255,0.05);
-    padding: 0.5rem 1rem;
-    border-radius: var(--border-radius-full);
+    gap: 8px;
     font-size: 0.85rem;
-    color: var(--color-primary-light, #93c5fd);
-    border: 1px solid rgba(var(--color-primary-rgb), 0.2);
+    color: var(--ev-text-muted);
+    flex-wrap: wrap;
   }
+  .ev-breadcrumb a { color: var(--ev-text-muted); text-decoration: none; }
+  .ev-breadcrumb a:hover { color: var(--color-primary, #3b82f6); }
 
-  /* Flyer Section */
-  .flyer-section { margin-top: 3rem; }
-  .flyer-container {
-    position: relative;
-    border-radius: 1.5rem;
-    overflow: hidden;
-    max-width: 500px;
-    group: hover;
-  }
-  .flyer-img {
-    width: 100%;
-    transition: transform 0.5s ease;
-  }
-  .flyer-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
-    display: flex;
+  /* Banner Evento Pasado */
+  .past-event-banner {
+    display: none;
     align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(37, 99, 235, 0.1));
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    flex-wrap: wrap;
   }
-  .flyer-container:hover .flyer-overlay { opacity: 1; }
-  .flyer-container:hover .flyer-img { transform: scale(1.05); }
-  .btn-zoom {
-    width: 60px;
-    height: 60px;
-    background: white;
-    color: black;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    text-decoration: none;
-    transform: translateY(20px);
-    transition: all 0.3s ease;
-  }
-  .flyer-container:hover .btn-zoom { transform: translateY(0); }
-
-  /* Artist Card */
-  .artist-card {
-    border-radius: 1.5rem;
-    overflow: hidden;
-    margin-bottom: 2rem;
-  }
-  .artist-image-wrap {
-    position: relative;
-    height: 350px;
-    width: 250px
-  }
-  .artist-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .artist-badge {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    background: var(--color-primary);
-    color: white;
-    padding: 0.4rem 1rem;
-    border-radius: var(--border-radius-full);
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-  .artist-info {
-    padding: 2rem;
-  }
-  .artist-info h3 { 
-    margin-bottom: 1rem; 
-    font-size: 1.8rem;
-    color: white;
-  }
-  .artist-info p {
-    color: var(--color-text-light);
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-  }
-  .spotify-mini-list {
-    margin-top: 1.5rem;
-    background: rgba(0,0,0,0.2);
-    padding: 1.5rem;
-    border-radius: 1.25rem;
-  }
-  .spotify-label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #1DB954; /* Spotify Green */
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .btn-bio {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    color: var(--color-primary);
+  .past-event-banner.visible { display: flex; }
+  .past-banner-icon { font-size: 1.7rem; flex-shrink: 0; }
+  .past-banner-body { flex: 1; min-width: 240px; }
+  .past-banner-body strong { display: block; font-size: 1.05rem; margin-bottom: 4px; color: var(--color-text); }
+  .past-banner-body p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--ev-text-body); }
+  .past-banner-btn {
+    background: linear-gradient(90deg, #e1306c, #f77737);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
     text-decoration: none;
     font-weight: 700;
-    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
-  .btn-bio:hover { gap: 0.8rem; color: var(--color-primary-light); }
 
-  /* Curiosities List */
-  .curiosities-card { padding: 2.5rem; border-radius: 1.5rem; }
-  .curiosities-list {
-    list-style: none;
+  .ev-card {
+    background: var(--ev-card-bg);
+    border: 1px solid var(--ev-card-border);
+    box-shadow: var(--ev-card-shadow);
+    border-radius: 18px;
+    padding: 24px;
+  }
+
+  /* Hero */
+  .ev-hero {
     padding: 0;
-  }
-  .curiosities-list li {
-    padding: 0.8rem 0;
-    padding-left: 2rem;
-    position: relative;
-    color: var(--color-text-light);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-  }
-  .curiosities-list li:last-child { border: none; }
-  .curiosities-list li::before {
-    content: "\f0eb";
-    font-family: "Font Awesome 6 Free";
-    font-weight: 900;
-    color: var(--color-accent);
-    position: absolute;
-    left: 0;
-    font-size: 1rem;
-  }
-
-  /* PR Banner */
-  .pr-banner {
-    position: relative;
-    height: 60vh;
-    min-height: 50vh;
     overflow: hidden;
-    margin: var(--space-4) 0;
+    position: relative;
   }
-  .pr-banner img {
+  .ev-hero-media {
+    position: relative;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .pr-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-  }
-  .pr-content{
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    max-width: 900px;
-  }
-  .pr-title {
-    font-size: clamp(2rem, 5vw, 4rem);
-    color: white;
-    font-weight: 900;
-    max-width: 800px;
-    line-height: 1.1;
-    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 3px 3px 0 #000;
-  }
-  .pr-description {
-    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 3px 3px 0 #000;
-  }
-
-  /* Sponsors */
-  .sponsors-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 3rem;
-  }
-  .sponsor-card {
-    height: 120px;
-    background: white;
-    padding: 1.5rem;
-    border-radius: 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-    filter: grayscale(1) opacity(0.6);
-  }
-  .sponsor-card:hover {
-    filter: grayscale(0) opacity(1);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-  }
-  .sponsor-logo {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  /* Reveal Animations */
-  .reveal-up {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.2, 0, 0, 1) forwards;
-    margin-bottom: var(--space-4);
-  }
-  /* In a real project you'd use IntersectionObserver, 
-     here we use a simple animation trigger or just show them for now 
-     to ensure they're visible if no JS is running. */
-  .reveal-up { opacity: 1; transform: translateY(0); }
-
-  /* Mobile Adjustments */
-  @media (max-width: 900px) {
-    .event-hero { height: 60vh; }
-    .hero-meta { flex-direction: column; gap: 0.5rem; }
-    .info-bar-container { margin-top: -2rem; padding: 0 1rem; }
-    .info-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .hide-mobile { display: none; }
-    .btn-tickets { width: 100%; }
-    .logistics-card { padding: 1.5rem; }
-    .answer-images-grid {
-      grid-template-columns: repeat(min(var(--grid-cols, 1), 2), 1fr);
-    }
-  }
-  @media (max-width: 480px) {
-    .answer-images-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .video-container-after-desc {
-    max-width: 800px;
-    width: 100%;
-    margin: var(--space-4) auto;
-    border-radius: var(--border-radius-xl, 16px);
+    max-height: 420px;
     overflow: hidden;
     background: #000;
-    line-height: 0;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
   }
-
-  .video-after-desc {
+  .ev-hero-img {
     width: 100%;
-    height: auto;
-    max-height: 500px;
-    object-fit: contain;
+    height: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    display: block;
+  }
+  .ev-hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.65) 100%);
+  }
+  .ev-hero-content {
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .ev-badge {
+    display: inline-block;
+    background: var(--color-primary, #2563eb);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .ev-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.12;
+  }
+  .ev-hero-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.94rem;
+    color: var(--ev-text-muted);
+    font-weight: 600;
   }
 
-  .instagram-grid {
+  .ev-ticket-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--color-primary, #2563eb);
+    color: #fff;
+    padding: 13px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .ev-ticket-cta:hover { transform: translateY(-2px); opacity: 0.95; }
+  .ev-ticket-cta.full-width { width: 100%; }
+  .ev-ticket-cta.sm { padding: 9px 14px; font-size: 0.85rem; }
+
+  /* Layout 2 cols */
+  .ev-layout {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    margin: var(--space-4) 0;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 24px;
+    align-items: start;
   }
-  @media (min-width: 768px) {
-    .instagram-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
+  .ev-main-col { order: 1; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .ev-sidebar { order: 2; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 96px; }
 
+  /* Ficha Rápida del Evento */
+  .facts-card { padding: 0; overflow: hidden; border-top: 3px solid var(--color-primary, #3b82f6); }
+  .facts-header { padding: 14px 22px; background: var(--ev-subcard-bg); border-bottom: 1px solid var(--ev-subcard-border); }
+  .facts-header h2 { margin: 0; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .facts-list { margin: 0; padding: 8px 22px 14px; display: flex; flex-direction: column; }
+  .fact-item { padding: 11px 0; border-bottom: 1px solid var(--ev-divider); }
+  .fact-item:last-child { border-bottom: none; }
+  .fact-item dt { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ev-text-muted); margin-bottom: 3px; }
+  .fact-item dd { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--color-text); }
+  .facts-footer { padding: 0 22px 20px; }
+
+  .flyer-card { padding: 12px; }
+  .sidebar-ig-link { text-align: center; margin: 10px 0 2px; font-size: 0.85rem; }
+  .sidebar-ig-link a { color: var(--color-primary, #3b82f6); text-decoration: none; font-weight: 600; }
+  .lightbox-trigger { padding: 0; border: none; background: none; width: 100%; cursor: zoom-in; display: block; }
+  .flyer-img { width: 100%; height: auto; border-radius: 12px; display: block; }
+
+  /* Multi-fechas */
+  .funciones-list { display: flex; flex-direction: column; gap: 10px; }
+  .funcion-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 14px 16px; border-radius: 12px;
+    background: var(--ev-subcard-bg); border: 1px solid var(--ev-subcard-border);
+  }
+  .funcion-info { display: flex; flex-direction: column; gap: 3px; }
+  .funcion-date { font-size: 1rem; color: var(--color-text); }
+  .funcion-place, .funcion-time { font-size: 0.85rem; color: var(--ev-text-muted); }
+  .soldout-badge { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+
+  /* Bloques de Contenido */
+  .section-heading { margin: 0 0 16px; font-size: 1.4rem; font-weight: 800; }
+  .ev-content-blocks { display: flex; flex-direction: column; gap: 22px; }
+  .ev-prose { display: flex; flex-direction: column; gap: 12px; }
+  .ev-prose p { margin: 0; font-size: 1.02rem; line-height: 1.75; color: var(--ev-text-body); }
+  .inline-link { color: var(--color-primary, #3b82f6); text-decoration: underline; font-weight: 600; }
+
+  .ev-images-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--ev-cols, 2), minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ev-img-btn {
+    padding: 0; border: 1px solid var(--ev-subcard-border); border-radius: 12px;
+    overflow: hidden; background: #000; cursor: zoom-in;
+  }
+  .ev-img-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ev-video-frame { border-radius: 12px; overflow: hidden; background: #000; line-height: 0; margin: 0 auto; }
+  .ev-video-frame.orient-horizontal { width: 100%; aspect-ratio: 16 / 9; }
+  .ev-video-frame.orient-vertical { width: 100%; max-width: 340px; aspect-ratio: 9 / 16; }
+  .ev-video-frame.orient-square { width: 100%; max-width: 380px; aspect-ratio: 1 / 1; }
+  .ev-video-frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .ev-videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+  /* Artistas vinculados */
+  .linked-artists-list { display: flex; flex-direction: column; gap: 14px; }
+  .linked-artist-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 16px; border-radius: 14px;
+    background: var(--ev-subcard-bg); border: 1px solid var(--ev-subcard-border);
+  }
+  .la-left { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 220px; }
+  .la-avatar { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--color-primary, #3b82f6); }
+  .la-info h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .la-meta { margin: 0 0 6px; font-size: 0.82rem; color: var(--color-primary, #3b82f6); font-weight: 600; }
+  .la-desc { margin: 0; font-size: 0.88rem; color: var(--ev-text-body); line-height: 1.5; }
+  .la-btn { background: var(--color-primary, #2563eb); color: #fff; padding: 9px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.86rem; white-space: nowrap; }
+
+  /* FAQ */
+  .faq-accordion { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: var(--ev-subcard-bg); border: 1px solid var(--ev-subcard-border); border-radius: 12px; overflow: hidden; }
+  .faq-question { list-style: none; cursor: pointer; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; font-size: 0.98rem; color: var(--color-text); }
+  .faq-question::-webkit-details-marker { display: none; }
+  .faq-chevron { color: var(--color-primary, #3b82f6); transition: transform 0.2s; }
+  .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+  .faq-answer { padding: 0 18px 16px; color: var(--ev-text-body); font-size: 0.94rem; line-height: 1.65; display: flex; flex-direction: column; gap: 10px; }
+  .faq-answer p { margin: 0; }
+
+  /* Patrocinadores */
+  .sponsors-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; }
+  .sponsor-item { padding: 12px 18px; border-radius: 12px; background: var(--ev-subcard-bg); border: 1px solid var(--ev-subcard-border); }
+  .sponsor-item img { max-height: 54px; max-width: 150px; object-fit: contain; display: block; }
+
+  /* Lightbox */
+  .ev-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; padding: 24px; }
+  .ev-lightbox.open { display: flex; }
+  .ev-lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 12px; object-fit: contain; }
+  .lightbox-caption { margin-top: 10px; color: #cbd5e1; font-size: 0.9rem; }
+  .lightbox-close { position: absolute; top: 18px; right: 24px; background: rgba(255,255,255,0.15); color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.6rem; cursor: pointer; }
+
+  @media (max-width: 960px) {
+    .ev-layout { grid-template-columns: 1fr; }
+    .ev-sidebar { order: 1; position: static; }
+    .ev-main-col { order: 2; }
+  }
+  @media (max-width: 640px) {
+    .ev-hero-content { padding: 18px; }
+    .ev-card { padding: 18px; }
+    .ev-images-grid { grid-template-columns: 1fr !important; }
+    .ev-ticket-cta { width: 100%; }
+  }
 </style>
-

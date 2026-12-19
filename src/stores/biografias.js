@@ -27,29 +27,29 @@ export const TYPE = [
   "organizacion",
 ];
 
-//solo generos clasicos sin extenciones
+// Géneros sugeridos (en el formulario también se pueden agregar géneros personalizados)
 export const GENRE = [
+  "Reguetón",
+  "Trap Latino",
+  "Pop Latino",
+  "Urbano",
+  "Dancehall",
   "Pop",
   "Rock",
-  "Urbano",
-  "Reggaeton",
-  "Trap",
+  "Balada",
   "Electrónica",
-  "Indie",
-  "Alternativo",
-  "R&B",
-  "Hip Hop",
+  "Reggae",
   "Salsa",
   "Merengue",
   "Bachata",
+  "Hip Hop",
+  "R&B",
+  "Indie",
+  "Alternativo",
   "Cumbia",
   "Folclore",
   "Jazz",
-  "Blues",
   "Metal",
-  "Punk",
-  "Reggae",
-  "Balada",
 ]
 
 export const ROL = [

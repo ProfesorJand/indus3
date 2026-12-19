@@ -1,1413 +1,1457 @@
 import React, { useState, useEffect } from 'react';
-import styles from './EventForm.module.css';
+import { getBiografias } from '@stores/biografias';
+
+const slugify = (text = '') =>
+  String(text)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const emptyFuncion = () => ({
+  fechaISO: '',
+  fechaTexto: '',
+  horaApertura: '',
+  horaShow: '',
+  lugar: '',
+  ciudad: '',
+  linkEntradas: '',
+  agotado: false
+});
 
 const EventForm = ({ eventToEdit = null, onSuccess }) => {
-  const initialState = {
-    id: '',
-    nombreEvento: '',
-    fechaEvento: '',
-    descripcionEvento: '',
-    imagenDespuesDescripcion: '',
-    videoDespuesDescripcion: '',
-    videosAdicionales: [],
-    imagenBanner: '',
-    imagenPR: '',
-    aperturaPuertas: '',
-    comienzoShow: '',
-    lugarEvento: '',
-    flyerEvento: '',
-    patrocinadores: [],
-    preguntas:[],
-    linkBiografia: '',
-    restriccionesEdad: '',
-    logisticaHigienicos: '',
-    imagenTicketera: '',
-    imagenBiografia: '',
-    quienEsArtista: '',
-    mejoresCanciones: [''], // Array for Spotify URLs
-    historiaArtista: '',
-    ventaEntradas: '',
-    datosCuriosos: '',
-    keywords: '', // Palabras clave para SEO. Ejemplo: "concierto, bad bunny, caracas, 2026, reggaeton"
-    
-    // Campos del Schema (SEO)
-    schemaActivo: false,
-    schemaNombre: '',
-    schemaDescripcion: '',
-    schemaTipoFechaInicio: 'completa', // 'completa' o 'solo-fecha'
-    schemaFechaInicioVal: '',
-    schemaHoraInicioVal: '',
-    schemaTimezoneInicio: '-04:00', // Default Venezuela
-    schemaTipoFechaFin: 'completa',
-    schemaFechaFinVal: '',
-    schemaHoraFinVal: '',
-    schemaTimezoneFin: '-04:00',
-    schemaEventStatus: 'EventScheduled',
-    schemaAttendanceMode: 'OfflineEventAttendanceMode',
-    schemaPlaceName: '',
-    schemaStreetAddress: '',
-    schemaAddressLocality: 'Caracas',
-    schemaPostalCode: '1060',
-    schemaAddressRegion: 'Miranda',
-    schemaAddressCountry: 'VE',
-    schemaImagen1x1: '',
-    schemaImagen4x3: '',
-    schemaImagen16x9: '',
-    schemaOfferUrl: '',
-    schemaOfferPrice: '',
-    schemaOfferPriceCurrency: 'USD',
-    schemaOfferAvailability: 'InStock',
-    schemaOfferValidFrom: '',
-    schemaPerformerType: 'PerformingGroup',
-    schemaPerformerName: '',
-    schemaPerformers: [
-      { type: 'PerformingGroup', name: '', sport: '', jobTitle: '' }
-    ],
-    schemaOrganizerName: 'Indus3',
-    schemaOrganizerUrl: 'https://indus3pro.com',
-    schemaOrganizers: [
-      { name: 'Indus3', url: 'https://indus3pro.com' }
-    ],
-    schemaFechaInicio: '', // Campo consolidado final
-    schemaFechaFin: '', // Campo consolidado final
-    status: 'publicado'
+  const isEditing = Boolean(eventToEdit?.id);
+
+  // Construir bloques iniciales desde bloquesContenido o migrar suavemente desde campos legacy
+  const buildInitialBlocks = (ev) => {
+    if (Array.isArray(ev?.bloquesContenido) && ev.bloquesContenido.length > 0) {
+      return ev.bloquesContenido;
+    }
+    const blocks = [];
+    if (ev?.descripcionEvento?.trim()) {
+      blocks.push({ type: 'text', heading: '', text: ev.descripcionEvento.trim() });
+    }
+    if (ev?.imagenDespuesDescripcion?.trim()) {
+      blocks.push({
+        type: 'images',
+        columns: '1',
+        images: [{ url: ev.imagenDespuesDescripcion.trim(), alt: ev.nombreEvento || '' }]
+      });
+    }
+    if (ev?.videoDespuesDescripcion?.trim()) {
+      blocks.push({
+        type: 'video',
+        videoUrl: ev.videoDespuesDescripcion.trim(),
+        videoOrientation: 'horizontal',
+        videoPoster: ''
+      });
+    }
+    if (blocks.length === 0) {
+      blocks.push({ type: 'text', heading: '', text: '' });
+    }
+    return blocks;
   };
 
-  const [formData, setFormData] = useState(() => {
-    let baseData = initialState;
-    if (eventToEdit) {
-      baseData = { ...initialState, ...eventToEdit };
-      if (eventToEdit.videosAdicionales && eventToEdit.videosAdicionales.length > 0) {
-         // Ya tiene videos nuevos guardados, no heredamos los links de Instagram antiguos.
-      } else if (eventToEdit.linkInstagram || (eventToEdit.linksInstagram && eventToEdit.linksInstagram.length > 0)) {
-         const oldLinks = eventToEdit.linksInstagram?.length ? eventToEdit.linksInstagram : [eventToEdit.linkInstagram].filter(Boolean);
-         if (!baseData.videosAdicionales) baseData.videosAdicionales = [];
-         oldLinks.forEach(link => {
-            if (typeof link === 'string') baseData.videosAdicionales.push({ url: link });
-         });
-      }
-      if (eventToEdit.schemaPerformerName && (!eventToEdit.schemaPerformers || eventToEdit.schemaPerformers.length === 0)) {
-        baseData.schemaPerformers = [
-          {
-            type: eventToEdit.schemaPerformerType || 'PerformingGroup',
-            name: eventToEdit.schemaPerformerName,
-            sport: '',
-            jobTitle: ''
-          }
-        ];
-      }
-      if (!baseData.schemaOrganizers || baseData.schemaOrganizers.length === 0) {
-        baseData.schemaOrganizers = [
-          {
-            name: baseData.schemaOrganizerName || 'Indus3',
-            url: baseData.schemaOrganizerUrl || 'https://indus3pro.com'
-          }
-        ];
-      }
+  // Construir fechasFunciones iniciales
+  const buildInitialFunciones = (ev) => {
+    if (Array.isArray(ev?.fechasFunciones) && ev.fechasFunciones.length > 0) {
+      return ev.fechasFunciones;
     }
-    return baseData;
-  });
-  const [status, setStatus] = useState('');
-
-  const handleFileUpload = async (e, fieldName, type) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    if (!formData.nombreEvento) {
-      alert("Por favor ingresa primero el nombre del evento para nombrar correctamente la imagen o video.");
-      return;
-    }
-
-    let finalName = formData.nombreEvento;
-    let finalType = type;
-    if (fieldName.startsWith('videosAdicionales-')) {
-      const parts = fieldName.split("-");
-      const index = parseInt(parts[1], 10) + 1;
-      finalName = `${formData.nombreEvento}-adicional-${index}`;
-      finalType = 'video'; // Forzamos a 'video' para que el PHP lo maneje bien
-    } else if (fieldName.startsWith('preguntas-') && fieldName.includes('-imagenes-')) {
-      const parts = fieldName.split("-");
-      finalName = `${formData.nombreEvento}-pregunta-${parts[1]}-img-${parts[3]}`;
-    }
-
-    const uploadData = new FormData();
-    uploadData.append('image', file);
-    uploadData.append('name', finalName);
-    uploadData.append('category', 'eventos');
-    uploadData.append('type', finalType);
-
-    const isVideo = file.type.startsWith('video/') || type === 'video';
-    setStatus(isVideo ? 'Subiendo video...' : 'Subiendo imagen...');
-    try {
-      const token = sessionStorage.getItem('indus3_admin_token') || import.meta.env.PUBLIC_BACKEND_AUTH_KEY || '';
-      const res = await fetch('https://api.indus3pro.com/upload-image.php', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        },
-        body: uploadData
-      });
-      const data = await res.json();
-      if (data.success) {
-        if (fieldName.includes("-")) {
-          const parts = fieldName.split("-");
-          if (parts.length === 4) {
-            const [arrayName, i, field, subI] = parts;
-            const index = parseInt(i, 10);
-            const subIndex = parseInt(subI, 10);
-            setFormData(prev => {
-              const updatedArray = [...prev[arrayName]];
-              const subArray = [...(updatedArray[index][field] || [])];
-              subArray[subIndex] = data.url;
-              updatedArray[index] = { ...updatedArray[index], [field]: subArray };
-              return { ...prev, [arrayName]: updatedArray };
-            });
-          } else if (parts.length === 3) {
-            const [arrayName, i, field] = parts;
-            const index = parseInt(i, 10);
-            setFormData(prev => {
-              const updatedArray = [...prev[arrayName]];
-              updatedArray[index] = {
-                ...updatedArray[index],
-                [field]: data.url
-              };
-              return {
-                ...prev,
-                [arrayName]: updatedArray
-              };
-            });
-          }
-        } else {
-          setFormData(prev => ({ ...prev, [fieldName]: data.url }));
+    if (ev && (ev.fechaEvento || ev.lugarEvento || ev.ventaEntradas || ev.schemaFechaInicioVal)) {
+      return [
+        {
+          fechaISO: ev.schemaFechaInicioVal || '',
+          fechaTexto: ev.fechaEvento || '',
+          horaApertura: ev.aperturaPuertas || '',
+          horaShow: ev.comienzoShow || '',
+          lugar: ev.lugarEvento || '',
+          ciudad: ev.schemaAddressLocality || '',
+          linkEntradas: ev.ventaEntradas || '',
+          agotado: ev.schemaOfferAvailability === 'SoldOut'
         }
-        setStatus(isVideo ? 'Video subido con éxito.' : 'Imagen subida con éxito.');
-      } else {
-        setStatus('Error: ' + data.message);
+      ];
+    }
+    return [emptyFuncion()];
+  };
+
+  // Normalizar patrocinadores (soporta strings legacy u objetos { name, url })
+  const normalizePatrocinadores = (list) => {
+    if (!Array.isArray(list)) return [];
+    return list
+      .map((item) => {
+        if (typeof item === 'string') return { name: '', url: item };
+        return { name: item?.name || '', url: item?.url || '' };
+      })
+      .filter((p) => p.url || p.name);
+  };
+
+  const [formData, setFormData] = useState(() => ({
+    id: eventToEdit?.id || '',
+    nombreEvento: eventToEdit?.nombreEvento || '',
+    status: eventToEdit?.status || 'publicado',
+    esPasado: Boolean(eventToEdit?.esPasado),
+    restriccionesEdad: eventToEdit?.restriccionesEdad || '',
+    logisticaHigienicos: eventToEdit?.logisticaHigienicos || '',
+    fechasFunciones: buildInitialFunciones(eventToEdit),
+    bloquesContenido: buildInitialBlocks(eventToEdit),
+    artistas: Array.isArray(eventToEdit?.artistas) ? eventToEdit.artistas : [],
+    imagenPR: eventToEdit?.imagenPR || eventToEdit?.imagenBanner || '',
+    imagenBanner: eventToEdit?.imagenBanner || eventToEdit?.imagenPR || '',
+    flyerEvento: eventToEdit?.flyerEvento || '',
+    sidebarVideoUrl: eventToEdit?.sidebarVideoUrl || '',
+    sidebarVideoOrientation: eventToEdit?.sidebarVideoOrientation || 'vertical',
+    sidebarVideoPoster: eventToEdit?.sidebarVideoPoster || '',
+    sidebarInstagramReelId: eventToEdit?.sidebarInstagramReelId || '',
+    imagenTicketera: eventToEdit?.imagenTicketera || '',
+    patrocinadores: normalizePatrocinadores(eventToEdit?.patrocinadores),
+    preguntas: Array.isArray(eventToEdit?.preguntas) ? eventToEdit.preguntas : [],
+    videosAdicionales: Array.isArray(eventToEdit?.videosAdicionales) ? eventToEdit.videosAdicionales : [],
+    // SEO & Schema (opcional — se auto-rellena si se deja vacío)
+    seoDescription: eventToEdit?.seoDescription || '',
+    keywords: eventToEdit?.keywords || '',
+    schemaOfferPrice: eventToEdit?.schemaOfferPrice || '',
+    schemaOfferPriceCurrency: eventToEdit?.schemaOfferPriceCurrency || 'USD',
+    schemaOfferAvailability: eventToEdit?.schemaOfferAvailability || 'InStock',
+    schemaEventStatus: eventToEdit?.schemaEventStatus || 'EventScheduled',
+    schemaStreetAddress: eventToEdit?.schemaStreetAddress || '',
+    schemaAddressLocality: eventToEdit?.schemaAddressLocality || 'Caracas',
+    schemaAddressCountry: eventToEdit?.schemaAddressCountry || 'VE',
+    schemaOrganizerName: eventToEdit?.schemaOrganizerName || 'Indus3',
+    schemaOrganizerUrl: eventToEdit?.schemaOrganizerUrl || 'https://indus3pro.com'
+  }));
+
+  const [slugTouched, setSlugTouched] = useState(isEditing);
+  const [biografias, setBiografias] = useState([]);
+  const [bioSearch, setBioSearch] = useState('');
+  const [showAdvancedSeo, setShowAdvancedSeo] = useState(false);
+  const [showBulkFaq, setShowBulkFaq] = useState(false);
+  const [bulkFaqText, setBulkFaqText] = useState('');
+  const [statusMsg, setStatusMsg] = useState({ text: '', error: false });
+  const [saving, setSaving] = useState(false);
+  const [uploadingKey, setUploadingKey] = useState('');
+  const [videoProgress, setVideoProgress] = useState({});
+
+  const getToken = () =>
+    (typeof window !== 'undefined' &&
+      (sessionStorage.getItem('indus3_admin_token') ||
+        localStorage.getItem('indus3_admin_token'))) ||
+    import.meta.env.PUBLIC_BACKEND_AUTH_KEY ||
+    '';
+
+  useEffect(() => {
+    getBiografias()
+      .then((data) => {
+        if (Array.isArray(data)) setBiografias(data);
+      })
+      .catch(console.error);
+  }, []);
+
+  // Subir imagen a eventos/subir_imagen.php
+  const uploadEventImage = async (file) => {
+    const slug = formData.id || slugify(formData.nombreEvento) || 'general';
+    const fd = new FormData();
+    fd.append('image', file);
+    fd.append('slug', slug);
+    fd.append('name', formData.nombreEvento || slug);
+
+    const res = await fetch('https://api.indus3pro.com/eventos/subir_imagen.php', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${getToken()}` },
+      body: fd
+    });
+    const data = await res.json();
+    if (!data.success || !data.url) {
+      throw new Error(data.message || 'Error al subir imagen');
+    }
+    return data.url;
+  };
+
+  // Extraer miniatura del video en el segundo 3
+  const extractPosterBase64 = (file, sec = 3) =>
+    new Promise((resolve) => {
+      try {
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.src = URL.createObjectURL(file);
+        video.muted = true;
+        video.playsInline = true;
+        video.onloadedmetadata = () => {
+          video.currentTime = Math.min(sec, Math.max(0, (video.duration || 1) - 0.2));
+        };
+        video.onseeked = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 360;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          } catch {
+            resolve(null);
+          } finally {
+            URL.revokeObjectURL(video.src);
+          }
+        };
+        video.onerror = () => {
+          URL.revokeObjectURL(video.src);
+          resolve(null);
+        };
+      } catch {
+        resolve(null);
+      }
+    });
+
+  // Subir video por fragmentos de 2 MB a eventos/subir_video.php
+  const handleUploadBlockVideo = async (blockIdx, file) => {
+    if (!file) return;
+    const orientation = formData.bloquesContenido[blockIdx]?.videoOrientation || 'horizontal';
+    setUploadingKey(`vid-${blockIdx}`);
+    setVideoProgress((p) => ({ ...p, [blockIdx]: 0 }));
+    setStatusMsg({ text: 'Subiendo video por fragmentos...', error: false });
+
+    const posterBase64 = await extractPosterBase64(file, 3);
+    const CHUNK_SIZE = 2 * 1024 * 1024;
+    const totalChunks = Math.max(1, Math.ceil(file.size / CHUNK_SIZE));
+    const uploadId = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+
+    try {
+      for (let i = 0; i < totalChunks; i++) {
+        const chunk = file.slice(i * CHUNK_SIZE, Math.min(file.size, (i + 1) * CHUNK_SIZE));
+        const fd = new FormData();
+        fd.append('chunk', chunk, file.name);
+        fd.append('upload_id', uploadId);
+        fd.append('chunk_index', String(i));
+        fd.append('total_chunks', String(totalChunks));
+        fd.append('file_name', file.name);
+        fd.append('orientacion', orientation);
+        if (i === totalChunks - 1 && posterBase64) {
+          fd.append('poster_base64', posterBase64);
+        }
+
+        const res = await fetch('https://api.indus3pro.com/eventos/subir_video.php', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${getToken()}` },
+          body: fd
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Error en fragmento');
+
+        setVideoProgress((p) => ({ ...p, [blockIdx]: Math.round(((i + 1) / totalChunks) * 100) }));
+
+        if (i === totalChunks - 1 && data.url) {
+          setFormData((prev) => {
+            const next = [...prev.bloquesContenido];
+            next[blockIdx] = {
+              ...next[blockIdx],
+              videoUrl: data.url,
+              videoPoster: data.poster_url || next[blockIdx].videoPoster || ''
+            };
+            return { ...prev, bloquesContenido: next };
+          });
+          setStatusMsg({ text: '¡Video subido con éxito!', error: false });
+        }
       }
     } catch (err) {
-      console.error(err);
-      setStatus(isVideo ? 'Error al conectar con el servidor de subida de video.' : 'Error al conectar con el servidor de subida.');
+      setStatusMsg({ text: 'Error subiendo video: ' + err.message, error: true });
+    } finally {
+      setUploadingKey('');
     }
   };
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    const val = type === 'checkbox' ? checked : value;
+  // Subir video del sidebar (debajo de Ficha del Evento) por fragmentos de 2 MB
+  const handleUploadSidebarVideo = async (file) => {
+    if (!file) return;
+    const orientation = formData.sidebarVideoOrientation || 'vertical';
+    setUploadingKey('sidebar-vid');
+    setVideoProgress((p) => ({ ...p, sidebar: 0 }));
+    setStatusMsg({ text: 'Subiendo video del sidebar por fragmentos...', error: false });
 
-    if(name === "id"){
-      const nameWithoutSpace = val.replace(/\s/g, "-").toLowerCase();
-      setFormData(prev => ({ ...prev, id: nameWithoutSpace }));
-      return;
-    }
+    const posterBase64 = await extractPosterBase64(file, 3);
+    const CHUNK_SIZE = 2 * 1024 * 1024;
+    const totalChunks = Math.max(1, Math.ceil(file.size / CHUNK_SIZE));
+    const uploadId = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 
-    if (name.includes("-")) {
-      const parts = name.split("-");
+    try {
+      for (let i = 0; i < totalChunks; i++) {
+        const chunk = file.slice(i * CHUNK_SIZE, Math.min(file.size, (i + 1) * CHUNK_SIZE));
+        const fd = new FormData();
+        fd.append('chunk', chunk, file.name);
+        fd.append('upload_id', uploadId);
+        fd.append('chunk_index', String(i));
+        fd.append('total_chunks', String(totalChunks));
+        fd.append('file_name', file.name);
+        fd.append('orientacion', orientation);
+        if (i === totalChunks - 1 && posterBase64) {
+          fd.append('poster_base64', posterBase64);
+        }
 
-      if (parts.length === 4) {
-        const [arrayName, i, field, subI] = parts;
-        const index = parseInt(i, 10);
-        const subIndex = parseInt(subI, 10);
-
-        setFormData(prev => {
-          const updatedArray = [...prev[arrayName]];
-          const subArray = [...(updatedArray[index][field] || [])];
-          subArray[subIndex] = val;
-          updatedArray[index] = { ...updatedArray[index], [field]: subArray };
-
-          return { ...prev, [arrayName]: updatedArray };
+        const res = await fetch('https://api.indus3pro.com/eventos/subir_video.php', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${getToken()}` },
+          body: fd
         });
-      } else if (parts.length === 3) {
-        const [arrayName, i, field] = parts;
-        const index = parseInt(i, 10);
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Error en fragmento');
 
-        setFormData(prev => {
-          const updatedArray = [...prev[arrayName]];
+        setVideoProgress((p) => ({ ...p, sidebar: Math.round(((i + 1) / totalChunks) * 100) }));
 
-          updatedArray[index] = {
-            ...updatedArray[index],
-            [field]: val
-          };
-
-          return {
+        if (i === totalChunks - 1 && data.url) {
+          setFormData((prev) => ({
             ...prev,
-            [arrayName]: updatedArray
-          };
-        });
+            sidebarVideoUrl: data.url,
+            sidebarVideoPoster: data.poster_url || prev.sidebarVideoPoster || ''
+          }));
+          setStatusMsg({ text: '¡Video del sidebar subido con éxito!', error: false });
+        }
       }
-    } else {
-      setFormData(prev => ({
-        ...prev,
-        [name]: val
-      }));
+    } catch (err) {
+      setStatusMsg({ text: 'Error subiendo video: ' + err.message, error: true });
+    } finally {
+      setUploadingKey('');
     }
   };
 
-  const addVideoAdicional = () => {
-    setFormData(prev => ({ ...prev, videosAdicionales: [...(prev.videosAdicionales || []), { url: '' }] }));
+  // Helpers de Bloques de Contenido
+  const addBlock = (type) => {
+    const newBlock =
+      type === 'text'
+        ? { type: 'text', heading: '', text: '' }
+        : type === 'images'
+          ? { type: 'images', columns: '2', images: [] }
+          : { type: 'video', videoUrl: '', videoOrientation: 'horizontal', videoPoster: '' };
+    setFormData((prev) => ({
+      ...prev,
+      bloquesContenido: [...prev.bloquesContenido, newBlock]
+    }));
   };
 
-  const removeVideoAdicional = (index) => {
-    const newVids = (formData.videosAdicionales || []).filter((_, i) => i !== index);
-    setFormData(prev => ({ ...prev, videosAdicionales: newVids }));
-  };
-
-  const handleSpotifyChange = (index, value) => {
-    const newSongs = [...formData.mejoresCanciones];
-    newSongs[index] = value;
-    setFormData(prev => ({ ...prev, mejoresCanciones: newSongs }));
-  };
-
-  const addSpotifyUrl = () => {
-    setFormData(prev => ({ ...prev, mejoresCanciones: [...prev.mejoresCanciones, ''] }));
-  };
-
-  const removeSpotifyUrl = (index) => {
-    const newSongs = formData.mejoresCanciones.filter((_, i) => i !== index);
-    setFormData(prev => ({ ...prev, mejoresCanciones: newSongs }));
-  };
-
-  const handlePerformerChange = (index, field, val) => {
-    setFormData(prev => {
-      const updated = [...(prev.schemaPerformers || [])];
-      updated[index] = { ...updated[index], [field]: val };
-      return { ...prev, schemaPerformers: updated };
+  const moveBlock = (idx, dir) => {
+    const target = idx + dir;
+    if (target < 0 || target >= formData.bloquesContenido.length) return;
+    setFormData((prev) => {
+      const next = [...prev.bloquesContenido];
+      const [moved] = next.splice(idx, 1);
+      next.splice(target, 0, moved);
+      return { ...prev, bloquesContenido: next };
     });
   };
 
-  const addPerformer = () => {
-    setFormData(prev => ({
+  const removeBlock = (idx) => {
+    setFormData((prev) => ({
       ...prev,
-      schemaPerformers: [...(prev.schemaPerformers || []), { type: 'PerformingGroup', name: '', sport: '', jobTitle: '' }]
+      bloquesContenido: prev.bloquesContenido.filter((_, i) => i !== idx)
     }));
   };
 
-  const removePerformer = (index) => {
-    setFormData(prev => ({
-      ...prev,
-      schemaPerformers: (prev.schemaPerformers || []).filter((_, i) => i !== index)
-    }));
-  };
-
-  const handleOrganizerChange = (index, field, val) => {
-    setFormData(prev => {
-      const updated = [...(prev.schemaOrganizers || [])];
-      updated[index] = { ...updated[index], [field]: val };
-      
-      const syncFields = {};
-      if (index === 0) {
-        if (field === 'name') syncFields.schemaOrganizerName = val;
-        if (field === 'url') syncFields.schemaOrganizerUrl = val;
+  const handleUploadBlockImages = async (blockIdx, files) => {
+    const list = Array.from(files || []);
+    if (!list.length) return;
+    setUploadingKey(`img-blk-${blockIdx}`);
+    setStatusMsg({ text: `Subiendo ${list.length} imagen(es)...`, error: false });
+    try {
+      const uploaded = [];
+      for (const f of list) {
+        const url = await uploadEventImage(f);
+        uploaded.push({ url, alt: `${formData.nombreEvento || 'Evento'} - Indus3` });
       }
-      
-      return { ...prev, schemaOrganizers: updated, ...syncFields };
+      setFormData((prev) => {
+        const next = [...prev.bloquesContenido];
+        next[blockIdx] = {
+          ...next[blockIdx],
+          images: [...(next[blockIdx].images || []), ...uploaded]
+        };
+        return { ...prev, bloquesContenido: next };
+      });
+      setStatusMsg({ text: `${uploaded.length} imagen(es) agregadas al bloque.`, error: false });
+    } catch (err) {
+      setStatusMsg({ text: 'Error subiendo imágenes: ' + err.message, error: true });
+    } finally {
+      setUploadingKey('');
+    }
+  };
+
+  // Helpers de Fechas / Funciones
+  const updateFuncion = (idx, field, val) => {
+    setFormData((prev) => {
+      const next = [...prev.fechasFunciones];
+      next[idx] = { ...next[idx], [field]: val };
+      return { ...prev, fechasFunciones: next };
     });
   };
 
-  const addOrganizer = () => {
-    setFormData(prev => ({
-      ...prev,
-      schemaOrganizers: [...(prev.schemaOrganizers || []), { name: '', url: '' }]
-    }));
-  };
-
-  const removeOrganizer = (index) => {
-    setFormData(prev => {
-      const newOrganizers = (prev.schemaOrganizers || []).filter((_, i) => i !== index);
-      const syncFields = {};
-      if (index === 0 && newOrganizers.length > 0) {
-        syncFields.schemaOrganizerName = newOrganizers[0].name;
-        syncFields.schemaOrganizerUrl = newOrganizers[0].url;
-      }
+  // Helpers de Artistas vinculados
+  const toggleArtista = (bioId) => {
+    setFormData((prev) => {
+      const exists = prev.artistas.includes(bioId);
       return {
         ...prev,
-        schemaOrganizers: newOrganizers,
-        ...syncFields
+        artistas: exists ? prev.artistas.filter((id) => id !== bioId) : [...prev.artistas, bioId]
       };
     });
   };
 
-  const getFormattedSchemaDate = (tipo, dateVal, timeVal, timezone) => {
-    if (!dateVal) return '';
-    if (tipo === 'solo-fecha') {
-      return dateVal;
+  // Pegar bloque de FAQs
+  const handleParseBulkFaq = () => {
+    const lines = bulkFaqText.split('\n').map((l) => l.trim()).filter(Boolean);
+    const parsed = [];
+    let currentQ = null;
+    let currentA = [];
+    for (const line of lines) {
+      if (line.startsWith('¿') && line.endsWith('?')) {
+        if (currentQ && currentA.length > 0) {
+          parsed.push({ pregunta: currentQ, respuesta: currentA.join('\n'), imagenes: [], columnasImagenes: '1' });
+        }
+        currentQ = line;
+        currentA = [];
+      } else if (currentQ) {
+        currentA.push(line);
+      }
     }
-    if (!timeVal) {
-      return `${dateVal}T00:00:00${timezone}`;
+    if (currentQ && currentA.length > 0) {
+      parsed.push({ pregunta: currentQ, respuesta: currentA.join('\n'), imagenes: [], columnasImagenes: '1' });
     }
-    return `${dateVal}T${timeVal}:00${timezone}`;
+    if (!parsed.length) {
+      alert('No se detectaron preguntas con formato "¿Pregunta?" seguidas de su respuesta.');
+      return;
+    }
+    setFormData((prev) => ({ ...prev, preguntas: [...prev.preguntas, ...parsed] }));
+    setBulkFaqText('');
+    setShowBulkFaq(false);
+  };
+
+  const addFaqTemplate = () => {
+    const n = formData.nombreEvento || '[EVENTO]';
+    const template = [
+      { pregunta: `¿Cuándo y dónde es ${n}?`, respuesta: '', imagenes: [], columnasImagenes: '1' },
+      { pregunta: `¿Cómo y dónde comprar las entradas para ${n}?`, respuesta: '', imagenes: [], columnasImagenes: '1' },
+      { pregunta: `¿Pueden asistir menores de edad a ${n}?`, respuesta: '', imagenes: [], columnasImagenes: '1' },
+      { pregunta: `¿Quién produce ${n}?`, respuesta: 'Producido por [Indus3](https://www.instagram.com/indus3pro/).', imagenes: [], columnasImagenes: '1' }
+    ];
+    setFormData((prev) => ({ ...prev, preguntas: [...prev.preguntas, ...template] }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('Guardando...');
+    const finalSlug = (formData.id || slugify(formData.nombreEvento)).trim();
+    if (!formData.nombreEvento.trim() || !finalSlug) {
+      setStatusMsg({ text: 'El nombre y el slug del evento son obligatorios.', error: true });
+      return;
+    }
 
-    // Consolidar fechas del schema antes de guardar
-    const finalFormData = {
-      ...formData,
-      schemaFechaInicio: getFormattedSchemaDate(
-        formData.schemaTipoFechaInicio,
-        formData.schemaFechaInicioVal,
-        formData.schemaHoraInicioVal,
-        formData.schemaTimezoneInicio
-      ),
-      schemaFechaFin: getFormattedSchemaDate(
-        formData.schemaTipoFechaFin,
-        formData.schemaFechaFinVal,
-        formData.schemaHoraFinVal,
-        formData.schemaTimezoneFin
-      )
+    setSaving(true);
+    setStatusMsg({ text: 'Guardando evento en MySQL...', error: false });
+
+    // Limpiar funciones
+    const cleanFunciones = formData.fechasFunciones.filter(
+      (f) => f.fechaISO || f.fechaTexto || f.lugar || f.linkEntradas
+    );
+    const firstFn = cleanFunciones[0] || {};
+    const lastFn = cleanFunciones[cleanFunciones.length - 1] || firstFn;
+
+    // Generar resumen de fecha/lugar para tarjetas y compatibilidad legacy
+    const summaryFecha =
+      cleanFunciones.length > 1
+        ? cleanFunciones.map((f) => f.fechaTexto || f.fechaISO).filter(Boolean).join(' · ')
+        : firstFn.fechaTexto || firstFn.fechaISO || '';
+
+    const uniquePlaces = Array.from(
+      new Set(cleanFunciones.map((f) => [f.lugar, f.ciudad].filter(Boolean).join(', ')).filter(Boolean))
+    );
+    const summaryLugar = uniquePlaces.join(' / ');
+
+    // Primer texto limpio para descripcionEvento (compatibilidad) y SEO
+    const firstTextBlock = formData.bloquesContenido.find((b) => b.type === 'text' && b.text?.trim());
+    const plainDesc = firstTextBlock ? firstTextBlock.text.trim() : '';
+
+    // Fechas ISO automáticas para EventSchema
+    const schemaFechaInicio = firstFn.fechaISO
+      ? `${firstFn.fechaISO}T${firstFn.horaShow || '20:00'}:00-04:00`
+      : eventToEdit?.schemaFechaInicio || '';
+    const schemaFechaFin = lastFn.fechaISO
+      ? `${lastFn.fechaISO}T23:59:00-04:00`
+      : eventToEdit?.schemaFechaFin || '';
+
+    // Performers automáticos desde las biografías vinculadas
+    const linkedBios = biografias.filter((b) => formData.artistas.includes(b.id));
+    const autoPerformers = linkedBios.map((b) => ({
+      type: b.type === 'banda' || b.type === 'duo' ? 'MusicGroup' : 'Person',
+      name: b.name
+    }));
+
+    const payload = {
+      ...(eventToEdit || {}),
+      id: finalSlug,
+      nombreEvento: formData.nombreEvento.trim(),
+      fechaEvento: summaryFecha,
+      lugarEvento: summaryLugar,
+      aperturaPuertas: firstFn.horaApertura || '',
+      comienzoShow: firstFn.horaShow || '',
+      ventaEntradas: firstFn.linkEntradas || '',
+      descripcionEvento: plainDesc,
+      seoDescription: formData.seoDescription.trim(),
+      keywords: formData.keywords.trim(),
+      bloquesContenido: formData.bloquesContenido,
+      fechasFunciones: cleanFunciones,
+      artistas: formData.artistas,
+      imagenPR: formData.imagenPR.trim() || formData.imagenBanner.trim(),
+      imagenBanner: formData.imagenBanner.trim() || formData.imagenPR.trim(),
+      flyerEvento: formData.flyerEvento.trim(),
+      sidebarVideoUrl: formData.sidebarVideoUrl.trim(),
+      sidebarVideoOrientation: formData.sidebarVideoOrientation || 'vertical',
+      sidebarVideoPoster: formData.sidebarVideoPoster.trim(),
+      sidebarInstagramReelId: formData.sidebarInstagramReelId.trim(),
+      imagenTicketera: formData.imagenTicketera.trim(),
+      patrocinadores: formData.patrocinadores.filter((p) => p.url?.trim()),
+      preguntas: formData.preguntas.filter((p) => p.pregunta?.trim() || p.respuesta?.trim()),
+      videosAdicionales: formData.videosAdicionales,
+      restriccionesEdad: formData.restriccionesEdad.trim(),
+      logisticaHigienicos: formData.logisticaHigienicos.trim(),
+      esPasado: Boolean(formData.esPasado),
+      status: formData.status || 'publicado',
+      // Schema consolidado automáticamente
+      schemaActivo: true,
+      schemaNombre: formData.nombreEvento.trim(),
+      schemaDescripcion: formData.seoDescription.trim() || plainDesc.slice(0, 155),
+      schemaFechaInicioVal: firstFn.fechaISO || '',
+      schemaFechaInicio,
+      schemaFechaFinVal: lastFn.fechaISO || '',
+      schemaFechaFin,
+      schemaEventStatus: formData.schemaEventStatus,
+      schemaPlaceName: firstFn.lugar || summaryLugar,
+      schemaStreetAddress: formData.schemaStreetAddress.trim(),
+      schemaAddressLocality: firstFn.ciudad || formData.schemaAddressLocality,
+      schemaAddressCountry: formData.schemaAddressCountry,
+      schemaOfferUrl: firstFn.linkEntradas || '',
+      schemaOfferPrice: formData.schemaOfferPrice,
+      schemaOfferPriceCurrency: formData.schemaOfferPriceCurrency,
+      schemaOfferAvailability: firstFn.agotado ? 'SoldOut' : formData.schemaOfferAvailability,
+      schemaPerformers: autoPerformers.length > 0 ? autoPerformers : eventToEdit?.schemaPerformers || [],
+      schemaOrganizerName: formData.schemaOrganizerName || 'Indus3',
+      schemaOrganizerUrl: formData.schemaOrganizerUrl || 'https://indus3pro.com'
     };
 
     try {
-      // 1. Intentar guardar en el archivo local mediante la API (Solo funciona en desarrollo)
-      const token = sessionStorage.getItem('indus3_admin_token') || import.meta.env.PUBLIC_BACKEND_AUTH_KEY || '';
-      const urlSaveEvent = "https://api.indus3pro.com/eventos/save-event.php";
-      const response = await fetch(urlSaveEvent, {
+      const res = await fetch('https://api.indus3pro.com/eventos/save-event.php', {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          Authorization: `Bearer ${getToken()}`
         },
-        body: JSON.stringify(finalFormData)
+        body: JSON.stringify(payload)
       });
-
-      if (response.ok) {
-        const data = await response.json();
-        console.log({data})
-        setStatus('¡Excelente! Guardado con éxito.');
-        if (onSuccess) onSuccess(); // Trigger refresh in parent
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setStatusMsg({ text: '¡Evento guardado correctamente en MySQL!', error: false });
+        if (onSuccess) onSuccess();
       } else {
-        // 2. Backup en localStorage si la API no está disponible
-        const existingEvents = JSON.parse(localStorage.getItem('indus3_events') || '[]');
-        let updatedEvents;
-
-        if (eventToEdit) {
-          updatedEvents = existingEvents.map(ev => ev.id === finalFormData.id ? finalFormData : ev);
-        } else {
-          updatedEvents = [...existingEvents, { ...finalFormData, id: Date.now() }];
-        }
-
-        localStorage.setItem('indus3_events', JSON.stringify(updatedEvents));
-        console.log('Backup guardado en localStorage:', finalFormData);
-        setStatus('Guardado en LocalStorage (La API no respondió)');
-        if (onSuccess) onSuccess(); 
+        setStatusMsg({ text: 'Error al guardar: ' + (data.message || `HTTP ${res.status}`), error: true });
       }
-
-      if (!eventToEdit) setFormData(initialState);
-    } catch (error) {
-
-      console.error(error);
-      setStatus('Error al guardar el evento.');
+    } catch (err) {
+      setStatusMsg({ text: 'Error de conexión con el servidor.', error: true });
+    } finally {
+      setSaving(false);
     }
   };
 
+  const filteredBios = biografias.filter((b) =>
+    (b.name || '').toLowerCase().includes(bioSearch.toLowerCase().trim())
+  );
+
   return (
-    <div className={styles.formContainer}>
-      <h2 className={styles.formTitle}>{eventToEdit ? 'Editar Evento' : 'Agregar Nuevo Evento'}</h2>
-      
-      <form onSubmit={handleSubmit} className={styles.form}>
-        <div className={styles.section}>
-          <h3>Información General</h3>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>Slug del evento (id)</label>
-              <input type="text" name="id" value={formData.id} onChange={handleChange} required />
+    <div className="ev-admin-wrap">
+      <form className="ev-admin-form" onSubmit={handleSubmit}>
+        {/* ===================== 1. DATOS PRINCIPALES Y FECHAS ===================== */}
+        <section className="ef-card ef-required">
+          <div className="ef-head">
+            <div>
+              <h2>1. Datos Principales y Fechas del Evento</h2>
+              <p>Soporta 1 sola fecha o múltiples fechas, horarios, ciudades y links de entradas (giras).</p>
             </div>
-            <div className={styles.field}>
-              <label>Nombre del Evento</label>
-              <input type="text" name="nombreEvento" value={formData.nombreEvento} onChange={handleChange} required />
-            </div>
-            <div className={styles.field}>
-              <label>Fecha</label>
-              <input type="text" name="fechaEvento" value={formData.fechaEvento} onChange={handleChange} />
-            </div>
-            <div className={styles.field}>
-              <label>Lugar</label>
-              <input type="text" name="lugarEvento" value={formData.lugarEvento} onChange={handleChange} />
-            </div>
-            <div className={styles.field}>
-              <label>Apertura de Puertas</label>
-              <input type="time" name="aperturaPuertas" value={formData.aperturaPuertas} onChange={handleChange} />
-            </div>
-            <div className={styles.field}>
-              <label>Comienzo del Show</label>
-              <input type="time" name="comienzoShow" value={formData.comienzoShow} onChange={handleChange} />
-            </div>
-            <div className={styles.field}>
-              <label>Keywords SEO</label>
-              {/* Ejemplo de cómo escribir las palabras clave:
-                  "concierto, rock, caracas, indus3, 2026, dante gebel" (separadas por comas) */}
-              <input 
-                type="text" 
-                name="keywords" 
-                value={formData.keywords || ''} 
-                onChange={handleChange} 
-                placeholder="Ej: concierto, rock, caracas, 2026"
+            <span className="ef-pill ef-pill-req">Obligatorio</span>
+          </div>
+
+          <div className="ef-grid-3">
+            <div className="ef-field">
+              <label>Nombre del Evento *</label>
+              <input
+                type="text"
+                value={formData.nombreEvento}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setFormData((prev) => ({
+                    ...prev,
+                    nombreEvento: val,
+                    id: slugTouched ? prev.id : slugify(val)
+                  }));
+                }}
+                placeholder="Ej: Farruko en Caracas 2026"
+                required
               />
             </div>
-          </div>
-          
-          <div className={styles.field}>
-            <label>Descripción del Evento</label>
-            <textarea name="descripcionEvento" value={formData.descripcionEvento} onChange={handleChange} rows="4"></textarea>
-          </div>
-
-          <div className={styles.field}>
-            <label>Imagen Después de la Descripción (URL o Subir)</label>
-            <div className={styles.inputWithButton}>
-              <input type="text" name="imagenDespuesDescripcion" value={formData.imagenDespuesDescripcion || ''} onChange={handleChange} placeholder="https://..." />
-              <label className={styles.uploadBtn}>
-                <input type="file" onChange={(e) => handleFileUpload(e, 'imagenDespuesDescripcion', 'vertical')} accept="image/*" style={{ display: 'none' }} />
-                <span>Subir</span>
-              </label>
+            <div className="ef-field">
+              <label>Slug URL (/eventos/...)</label>
+              <input
+                type="text"
+                value={formData.id}
+                onChange={(e) => {
+                  setSlugTouched(true);
+                  setFormData((prev) => ({ ...prev, id: slugify(e.target.value) }));
+                }}
+                placeholder="farruko-caracas-2026"
+                required
+              />
             </div>
-          </div>
-
-          <div className={styles.field}>
-            <label>Video Después de la Descripción (MP4 u otros formatos)</label>
-            <div className={styles.inputWithButton}>
-              <input type="text" name="videoDespuesDescripcion" value={formData.videoDespuesDescripcion || ''} onChange={handleChange} placeholder="https://..." />
-              <label className={styles.uploadBtn}>
-                <input type="file" onChange={(e) => handleFileUpload(e, 'videoDespuesDescripcion', 'video')} accept="video/*" style={{ display: 'none' }} />
-                <span>Subir</span>
-              </label>
-            </div>
-          </div>
-
-          <div className={styles.field}>
-            <label>Videos Adicionales (MP4 / Reels subidos)</label>
-            {(formData.videosAdicionales || []).map((vid, index) => (
-              <div key={index} style={{ display: 'flex', gap: '8px', marginBottom: '8px', width: '100%' }}>
-                <div className={styles.inputWithButton} style={{ flex: 1, margin: 0 }}>
-                  <input 
-                    type="text" 
-                    name={`videosAdicionales-${index}-url`}
-                    value={vid.url || ''} 
-                    onChange={handleChange} 
-                    placeholder="https://...mp4"
-                  />
-                  <label className={styles.uploadBtn}>
-                    <input type="file" onChange={(e) => handleFileUpload(e, `videosAdicionales-${index}-url`, 'video')} accept="video/*" style={{ display: 'none' }} />
-                    <span>Subir</span>
-                  </label>
-                </div>
-                <button type="button" onClick={() => removeVideoAdicional(index)} className={styles.btnRemove} style={{ padding: '0 12px', background: '#dc3545', border: 'none', borderRadius: '4px', color: 'white', cursor: 'pointer' }}>×</button>
-              </div>
-            ))}
-            <button type="button" onClick={addVideoAdicional} className={styles.btnAdd} style={{ background: 'var(--color-primary)', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '4px', cursor: 'pointer', alignSelf: 'flex-start' }}>+ Agregar Video MP4</button>
-          </div>
-        </div>
-
-        <div className={styles.section}>
-          {/* seccion de preguntas y respuestas */}
-          <h3>Preguntas y Respuestas</h3>
-          {/* pregutas de referencias */}
-          <div>
-            <p>¿Qué es [NOMBRE DEL EVENTO]?</p>
-            <p>¿Donde es [NOMBRE DEL EVENTO]?</p>
-            <p>¿Cúando es el [NOMBRE DEL EVENTO]?</p>
-            <p>¿Qué (artistas/Equipos) se presentan/compiten en [NOMBRE DEL EVENTO]?</p>
-            <p>¿Quien hace [NOMBRE DEL EVENTO]?</p>
-            <p>¿Cómo y dónde compro las entradas al [NOMBRE DEL EVENTO]?</p>
-          </div>
-          {/* boton de añadir pregunta */}
-         <button type="button" onClick={() => setFormData(prev => ({ ...prev, preguntas: [...prev.preguntas, { pregunta: '', respuesta: '', imagenes: [], columnasImagenes: '1' }] }))}>Añadir Pregunta</button>
-          {/* lista de preguntas */}
-          {formData.preguntas.map((pregunta, index) => {
-            const imagenes = pregunta.imagenes || (pregunta.imagen ? [pregunta.imagen] : []);
-            
-            return (
-            <div key={index} className={styles.field} style={{ border: '1px solid rgba(255,255,255,0.1)', padding: '1rem', borderRadius: '8px', marginBottom: '1rem' }}>
-              <label>Pregunta</label>
-              <input type="text" name={`preguntas-${index}-pregunta`} value={pregunta.pregunta} onChange={handleChange} />
-              
-              <label>Respuesta</label>
-              <textarea name={`preguntas-${index}-respuesta`} value={pregunta.respuesta} onChange={handleChange} rows="4" ></textarea>
-              
-              <div style={{ marginTop: '1rem' }}>
-                <label>Columnas para imágenes</label>
-                <select name={`preguntas-${index}-columnasImagenes`} value={pregunta.columnasImagenes || '1'} onChange={handleChange} style={{ width: '100%', padding: '12px', borderRadius: '8px', background: 'var(--color-bg-alt)', color: 'white', border: '1px solid rgba(255,255,255,0.1)', marginBottom: '1rem' }}>
-                  <option value="1">1 Columna</option>
-                  <option value="2">2 Columnas</option>
-                  <option value="3">3 Columnas</option>
-                  <option value="4">4 Columnas</option>
-                </select>
-              </div>
-
-              <label>Imágenes después de la respuesta</label>
-              {imagenes.map((img, imgIndex) => (
-                <div key={imgIndex} className={styles.inputWithButton} style={{ marginBottom: '10px' }}>
-                  <input type="text" name={`preguntas-${index}-imagenes-${imgIndex}`} value={img} onChange={handleChange} placeholder="https://..." />
-                  <label className={styles.uploadBtn}>
-                    <input type="file" onChange={(e) => handleFileUpload(e, `preguntas-${index}-imagenes-${imgIndex}`, 'pregunta')} accept="image/*" style={{ display: 'none' }} />
-                    <span>Subir</span>
-                  </label>
-                  <button type="button" onClick={() => {
-                    setFormData(prev => {
-                      const newPreguntas = [...prev.preguntas];
-                      const currentImgs = [...(newPreguntas[index].imagenes || (newPreguntas[index].imagen ? [newPreguntas[index].imagen] : []))];
-                      currentImgs.splice(imgIndex, 1);
-                      newPreguntas[index] = { ...newPreguntas[index], imagenes: currentImgs, imagen: '' };
-                      return { ...prev, preguntas: newPreguntas };
-                    });
-                  }}>Eliminar Imagen</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => {
-                  setFormData(prev => {
-                    const newPreguntas = [...prev.preguntas];
-                    const currentImgs = [...(newPreguntas[index].imagenes || (newPreguntas[index].imagen ? [newPreguntas[index].imagen] : []))];
-                    currentImgs.push('');
-                    newPreguntas[index] = { ...newPreguntas[index], imagenes: currentImgs, imagen: '' };
-                    return { ...prev, preguntas: newPreguntas };
-                  });
-              }}>+ Añadir Nueva Imagen a la Respuesta</button>
-
-              <button type="button" onClick={() => setFormData(prev => ({ ...prev, preguntas: prev.preguntas.filter((_, i) => i !== index) }))} style={{ marginTop: '1.5rem', backgroundColor: '#dc3545' }}>Eliminar Pregunta Completa</button>
-            </div>
-          )})}
-        </div>
-
-        <div className={styles.section}>
-          <h3>Multimedia y Links</h3>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>Imagen Banner (URL o Subir)</label>
-              <div className={styles.inputWithButton}>
-                <input type="text" name="imagenBanner" value={formData.imagenBanner} onChange={handleChange} placeholder="https://..." />
-                <label className={styles.uploadBtn}>
-                  <input type="file" onChange={(e) => handleFileUpload(e, 'imagenBanner', 'banner')} accept="image/*" style={{ display: 'none' }} />
-                  <span>Subir</span>
-                </label>
-              </div>
-            </div>
-            <div className={styles.field}>
-              <label>Imagen PR (URL o Subir)</label>
-              <div className={styles.inputWithButton}>
-                <input type="text" name="imagenPR" value={formData.imagenPR} onChange={handleChange} placeholder="https://..." />
-                <label className={styles.uploadBtn}>
-                  <input type="file" onChange={(e) => handleFileUpload(e, 'imagenPR', 'pr')} accept="image/*" style={{ display: 'none' }} />
-                  <span>Subir</span>
-                </label>
-              </div>
-            </div>
-            <div className={styles.field}>
-              <label>Flyer Vertical (URL o Subir)</label>
-              <div className={styles.inputWithButton}>
-                <input type="text" name="flyerEvento" value={formData.flyerEvento} onChange={handleChange} />
-                <label className={styles.uploadBtn}>
-                  <input type="file" onChange={(e) => handleFileUpload(e, 'flyerEvento', 'flyer')} accept="image/*" style={{ display: 'none' }} />
-                  <span>Subir</span>
-                </label>
-              </div>
-            </div>
-            <div className={styles.field}>
-              <label>Imagen Ticketera (URL o Subir)</label>
-              <div className={styles.inputWithButton}>
-                <input type="text" name="imagenTicketera" value={formData.imagenTicketera} onChange={handleChange} />
-                <label className={styles.uploadBtn}>
-                  <input type="file" onChange={(e) => handleFileUpload(e, 'imagenTicketera', 'ticketera')} accept="image/*" style={{ display: 'none' }} />
-                  <span>Subir</span>
-                </label>
-              </div>
-            </div>
-            <div className={styles.field}>
-              <label>Venta de Entradas (Link Externo)</label>
-              <input type="url" name="ventaEntradas" value={formData.ventaEntradas} onChange={handleChange} placeholder="https://ticketera.com/..." />
-            </div>
-            {/*un boton de agregar url de imagenes de patrocinadores, donde se puede introducir un string (url) o una imagen desde la pc y pueda guardarse con el upload-image.php */}
-            <div className={styles.field}>
-              <label>Imagen Patrocinador (URL o Subir)</label>
-              <button type="button" onClick={() => setFormData(prev => ({ ...prev, patrocinadores: [...prev.patrocinadores, { name: '', url: '' }] }))}>Añadir Patrocinador</button>
-              {formData.patrocinadores.map((patrocinador, index) => (
-                <div key={index} className="form-group">
-                  <label>Nombre del Patrocinador {index + 1}</label>
-                  <input type="text" name={`patrocinadores-${index}-name`} value={patrocinador.name} onChange={handleChange} />
-                  <label>URL del Patrocinador {index + 1}</label>
-                  <input type="text" name={`patrocinadores-${index}-url`} value={patrocinador.url} onChange={handleChange} />
-                  <label className={styles.uploadBtn}>
-                    <input type="file" onChange={(e) => handleFileUpload(e, `patrocinadores-${index}-url`, 'patrocinador')} accept="image/*" style={{ display: 'none' }} />
-                    <span>Subir</span>
-                  </label>
-                  <button type="button" onClick={() => setFormData(prev => ({ ...prev, patrocinadores: prev.patrocinadores.filter((_, i) => i !== index) }))}>Eliminar</button>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.section}>
-          <h3>Detalles del Artista</h3>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>Quién es el Artista</label>
-              <textarea name="quienEsArtista" value={formData.quienEsArtista} onChange={handleChange}></textarea>
-            </div>
-            <div className={styles.field}>
-              <label>Historia del Artista</label>
-              <textarea name="historiaArtista" value={formData.historiaArtista} onChange={handleChange}></textarea>
-            </div>
-            <div className={styles.field}>
-              <label>Imagen Biografía (URL o Subir)</label>
-              <div className={styles.inputWithButton}>
-                <input type="text" name="imagenBiografia" value={formData.imagenBiografia} onChange={handleChange} />
-                <label className={styles.uploadBtn}>
-                  <input type="file" onChange={(e) => handleFileUpload(e, 'imagenBiografia', 'bio')} accept="image/*" style={{ display: 'none' }} />
-                  <span>Subir</span>
-                </label>
-              </div>
-            </div>
-            <div className={styles.field}>
-              <label>Link Biografía (ID o Slug)</label>
-              <input type="text" name="linkBiografia" value={formData.linkBiografia} onChange={handleChange} placeholder="ej: artista-nombre" />
-            </div>
-          </div>
-          
-          <div className={styles.field}>
-            <label>Datos Curiosos</label>
-            <textarea name="datosCuriosos" value={formData.datosCuriosos} onChange={handleChange}></textarea>
-          </div>
-
-          {/* <div className={styles.field}>
-            <label>Mejores Canciones (Spotify Embed URLs)</label>
-            {formData.mejoresCanciones.map((song, index) => (
-              <div key={index} style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
-                <input 
-                  type="text" 
-                  value={song} 
-                  onChange={(e) => handleSpotifyChange(index, e.target.value)} 
-                  placeholder="https://open.spotify.com/embed/track/..."
-                  style={{ flex: 1 }}
-                />
-                <button type="button" onClick={() => removeSpotifyUrl(index)} className={styles.btnRemove}>×</button>
-              </div>
-            ))}
-            <button type="button" onClick={addSpotifyUrl} className={styles.btnAdd}>+ Agregar Canción</button>
-          </div> */}
-        </div>
-
-        <div className={styles.section}>
-          <h3>Logística y Otros</h3>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>Restricciones de Edad</label>
-              <input type="text" name="restriccionesEdad" value={formData.restriccionesEdad || ''} onChange={handleChange} />
-            </div>
-          </div>
-          <div className={styles.field}>
-            <label>Logísticos del evento / Higiénicos (Mucha Información)</label>
-            <textarea name="logisticaHigienicos" value={formData.logisticaHigienicos || ''} onChange={handleChange} rows="6"></textarea>
-          </div>
-        </div>
-
-        {/* SECCION DEL SCHEMA EVENTO (SEO) */}
-        {(() => {
-          const previewSchemaInicio = getFormattedSchemaDate(
-            formData.schemaTipoFechaInicio,
-            formData.schemaFechaInicioVal,
-            formData.schemaHoraInicioVal,
-            formData.schemaTimezoneInicio
-          );
-
-          const previewSchemaFin = getFormattedSchemaDate(
-            formData.schemaTipoFechaFin,
-            formData.schemaFechaFinVal,
-            formData.schemaHoraFinVal,
-            formData.schemaTimezoneFin
-          );
-
-          const previewJSONLD = {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": formData.schemaNombre || formData.nombreEvento || "(Ejemplo: Concierto)",
-            "description": formData.schemaDescripcion || formData.descripcionEvento || undefined,
-            "startDate": previewSchemaInicio || undefined,
-            "endDate": previewSchemaFin || undefined,
-            "eventStatus": `https://schema.org/${formData.schemaEventStatus}`,
-            "eventAttendanceMode": `https://schema.org/${formData.schemaAttendanceMode}`,
-            "location": {
-              "@type": "Place",
-              "name": formData.schemaPlaceName || formData.lugarEvento || "(Ejemplo: Poliedro de Caracas)",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": formData.schemaStreetAddress || undefined,
-                "addressLocality": formData.schemaAddressLocality || undefined,
-                "addressRegion": formData.schemaAddressRegion || undefined,
-                "postalCode": formData.schemaPostalCode || undefined,
-                "addressCountry": formData.schemaAddressCountry || undefined
-              }
-            },
-            "image": [
-              formData.schemaImagen1x1,
-              formData.schemaImagen4x3,
-              formData.schemaImagen16x9
-            ].filter(Boolean),
-            "offers": {
-              "@type": "Offer",
-              "url": formData.schemaOfferUrl || formData.ventaEntradas || undefined,
-              "price": formData.schemaOfferPrice ? Number(formData.schemaOfferPrice) : undefined,
-              "priceCurrency": formData.schemaOfferPriceCurrency || "USD",
-              "availability": `https://schema.org/${formData.schemaOfferAvailability}`,
-              "validFrom": formData.schemaOfferValidFrom || undefined
-            },
-            "performer": (formData.schemaPerformers && formData.schemaPerformers.length > 0)
-              ? formData.schemaPerformers.map(p => ({
-                  "@type": p.type || 'PerformingGroup',
-                  "name": p.name || '(Ejemplo: Participante)',
-                  ...(p.type === 'SportsTeam' && p.sport ? { "sport": p.sport } : {}),
-                  ...(p.type === 'Person' && p.jobTitle ? { "jobTitle": p.jobTitle } : {})
-                }))
-              : undefined,
-            "organizer": (formData.schemaOrganizers && formData.schemaOrganizers.length > 0)
-              ? formData.schemaOrganizers.map(org => ({
-                  "@type": "Organization",
-                  "name": org.name || "Indus3",
-                  "url": org.url || "https://indus3pro.com"
-                }))
-              : {
-                  "@type": "Organization",
-                  "name": formData.schemaOrganizerName || "Indus3",
-                  "url": formData.schemaOrganizerUrl || "https://indus3pro.com"
-                }
-          };
-
-          const cleanObject = (obj) => {
-            return Object.fromEntries(
-              Object.entries(obj)
-                .map(([k, v]) => {
-                  if (v && typeof v === 'object' && !Array.isArray(v)) {
-                    const cleanedSub = cleanObject(v);
-                    return Object.keys(cleanedSub).length > 0 ? [k, cleanedSub] : null;
-                  }
-                  if (Array.isArray(v)) {
-                    const filtered = v.filter(Boolean);
-                    return filtered.length > 0 ? [k, filtered] : null;
-                  }
-                  return v !== undefined && v !== '' ? [k, v] : null;
-                })
-                .filter(Boolean)
-            );
-          };
-          
-          const cleanedPreview = cleanObject(previewJSONLD);
-
-          return (
-            <div className={styles.section} style={{ border: '2px solid rgba(169, 254, 0, 0.2)', padding: '2rem', borderRadius: '12px', background: 'rgba(169, 254, 0, 0.02)', marginTop: '2rem' }}>
-              <h3 style={{ color: '#a9fe00', display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                <span>Schema.org de Evento (SEO Especializado)</span>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.9rem', textTransform: 'none', color: '#fff' }}>
-                  <input 
-                    type="checkbox" 
-                    name="schemaActivo" 
-                    checked={formData.schemaActivo || false} 
-                    onChange={handleChange} 
-                    style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#a9fe00' }}
-                  />
-                  Activar Schema Personalizado
-                </label>
-              </h3>
-              <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', marginTop: '-10px', marginBottom: '1.5rem' }}>
-                Configure el markup estructurado JSON-LD para motores de búsqueda como Google. Los campos marcados con <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span> son altamente recomendados por Google para la correcta indexación y visualización del evento en los resultados de búsqueda enriquecidos.
-              </p>
-
-              {formData.schemaActivo && (
-                <>
-                  <div className={styles.grid}>
-                    <div className={styles.field}>
-                      <label>
-                        Nombre del Evento (Schema) <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span>
-                      </label>
-                      <input 
-                        type="text" 
-                        name="schemaNombre" 
-                        value={formData.schemaNombre || ''} 
-                        onChange={handleChange} 
-                        placeholder="Ej: Caramelos de Cianuro - Retro Tour Caracas" 
-                      />
-                    </div>
-
-                    <div style={{ gridColumn: 'span 2' }}>
-                      <label style={{ display: 'block', fontWeight: 'bold', color: '#fff', marginBottom: '1rem' }}>
-                        Participantes / Competidores / Elenco del Evento <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span>
-                      </label>
-                      
-                      {(formData.schemaPerformers || []).map((performer, index) => (
-                        <div key={index} style={{ 
-                          background: 'rgba(255,255,255,0.02)', 
-                          padding: '1.25rem', 
-                          borderRadius: '8px', 
-                          border: '1px solid rgba(255,255,255,0.05)', 
-                          marginBottom: '1rem',
-                          position: 'relative'
-                        }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                            <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: '#a9fe00', fontWeight: 'bold' }}>
-                              Participante #{index + 1}
-                            </span>
-                            {(formData.schemaPerformers || []).length > 1 && (
-                              <button 
-                                type="button" 
-                                onClick={() => removePerformer(index)}
-                                style={{ 
-                                  background: '#dc3545', 
-                                  color: '#fff', 
-                                  border: 'none', 
-                                  borderRadius: '4px', 
-                                  padding: '4px 8px', 
-                                  fontSize: '0.75rem',
-                                  cursor: 'pointer'
-                                }}
-                              >
-                                Eliminar Participante
-                              </button>
-                            )}
-                          </div>
-
-                          <div className={styles.grid}>
-                            <div className={styles.field}>
-                              <label style={{ fontSize: '0.75rem' }}>Tipo de Participante</label>
-                              <select 
-                                value={performer.type || 'PerformingGroup'} 
-                                onChange={(e) => handlePerformerChange(index, 'type', e.target.value)}
-                              >
-                                <option value="PerformingGroup">Grupo Musical (Banda, Dúo)</option>
-                                <option value="Person">Persona / Solista (Cantante, Caster, Orador)</option>
-                                <option value="SportsTeam">Equipo Deportivo (Club, Escuadra eSports)</option>
-                              </select>
-                            </div>
-
-                            <div className={styles.field}>
-                              <label style={{ fontSize: '0.75rem' }}>Nombre del Participante / Equipo / Artista</label>
-                              <input 
-                                type="text" 
-                                value={performer.name || ''} 
-                                onChange={(e) => handlePerformerChange(index, 'name', e.target.value)} 
-                                placeholder="Ej: Panter Esports o Caramelos de Cianuro"
-                              />
-                            </div>
-
-                            {performer.type === 'SportsTeam' && (
-                              <div className={styles.field} style={{ gridColumn: 'span 2' }}>
-                                <label style={{ fontSize: '0.75rem' }}>Disciplina / Videojuego (Sport)</label>
-                                <input 
-                                  type="text" 
-                                  value={performer.sport || ''} 
-                                  onChange={(e) => handlePerformerChange(index, 'sport', e.target.value)} 
-                                  placeholder="Ej: League of Legends o Fútbol"
-                                />
-                              </div>
-                            )}
-
-                            {performer.type === 'Person' && (
-                              <div className={styles.field} style={{ gridColumn: 'span 2' }}>
-                                <label style={{ fontSize: '0.75rem' }}>Rol / Cargo (Job Title)</label>
-                                <input 
-                                  type="text" 
-                                  value={performer.jobTitle || ''} 
-                                  onChange={(e) => handlePerformerChange(index, 'jobTitle', e.target.value)} 
-                                  placeholder="Ej: Esports Caster o Cantante Principal"
-                                />
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-
-                      <button 
-                        type="button" 
-                        onClick={addPerformer}
-                        style={{ 
-                          background: 'rgba(169, 254, 0, 0.1)', 
-                          color: '#a9fe00', 
-                          border: '1px dashed #a9fe00', 
-                          borderRadius: '8px', 
-                          padding: '10px 15px', 
-                          width: '100%', 
-                          cursor: 'pointer',
-                          fontWeight: 'bold',
-                          marginTop: '0.5rem',
-                          textAlign: 'center'
-                        }}
-                      >
-                        + Añadir Otro Participante / Competidor (eSports, Bandas, Casters)
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className={styles.field}>
-                    <label>Descripción para Buscadores (Schema) <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span></label>
-                    <textarea 
-                      name="schemaDescripcion" 
-                      value={formData.schemaDescripcion || ''} 
-                      onChange={handleChange} 
-                      rows="3" 
-                      placeholder="Ej: El regreso más esperado del rock venezolano. Caramelos de Cianuro en vivo en la Terraza del CCCT, Caracas. Entradas a la venta ya."
-                    ></textarea>
-                  </div>
-
-                  <h4 style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem', margin: '2rem 0 1rem' }}>Fechas del Evento para SEO</h4>
-                  
-                  <div className={styles.grid}>
-                    {/* FECHA INICIO */}
-                    <div style={{ background: 'rgba(255,255,255,0.02)', padding: '1rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                      <label style={{ display: 'block', fontWeight: 'bold', color: '#a9fe00', marginBottom: '1rem', textTransform: 'uppercase', fontSize: '0.8rem' }}>
-                        Fecha de Inicio <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span>
-                      </label>
-                      
-                      <div className={styles.field}>
-                        <label style={{ fontSize: '0.75rem' }}>Tipo de Formato</label>
-                        <select name="schemaTipoFechaInicio" value={formData.schemaTipoFechaInicio || 'completa'} onChange={handleChange}>
-                          <option value="completa">Fecha, Hora y Zona Horaria (Recomendado)</option>
-                          <option value="solo-fecha">Solo Fecha (Todo el día / Sin Hora)</option>
-                        </select>
-                      </div>
-
-                      <div className={styles.field}>
-                        <label style={{ fontSize: '0.75rem' }}>Fecha</label>
-                        <input 
-                          type="date" 
-                          name="schemaFechaInicioVal" 
-                          value={formData.schemaFechaInicioVal || ''} 
-                          onChange={handleChange} 
-                        />
-                      </div>
-
-                      {formData.schemaTipoFechaInicio === 'completa' && (
-                        <>
-                          <div className={styles.field}>
-                            <label style={{ fontSize: '0.75rem' }}>Hora de Inicio (VET)</label>
-                            <input 
-                              type="time" 
-                              name="schemaHoraInicioVal" 
-                              value={formData.schemaHoraInicioVal || ''} 
-                              onChange={handleChange} 
-                            />
-                          </div>
-
-                          <div className={styles.field}>
-                            <label style={{ fontSize: '0.75rem' }}>Zona Horaria (Timezone)</label>
-                            <select name="schemaTimezoneInicio" value={formData.schemaTimezoneInicio || '-04:00'} onChange={handleChange}>
-                              <option value="-04:00">Venezuela (UTC-4 / VET - Caracas)</option>
-                              <option value="-05:00">Colombia, Perú, Panamá (UTC-5 / COT)</option>
-                              <option value="-03:00">Argentina, Chile, Uruguay (UTC-3 / ART)</option>
-                              <option value="-04:00">EE.UU. Este (Miami, NY - UTC-4 / EDT)</option>
-                              <option value="-06:00">México (UTC-6 / CST)</option>
-                              <option value="+00:00">UTC / GMT</option>
-                            </select>
-                          </div>
-                        </>
-                      )}
-
-                      <div style={{ marginTop: '1rem', padding: '0.5rem', background: 'rgba(0,0,0,0.2)', borderRadius: '4px', fontSize: '0.75rem', color: '#888' }}>
-                        Preview ISO: <code style={{ color: '#a9fe00' }}>{previewSchemaInicio || 'Pendiente...'}</code>
-                      </div>
-                    </div>
-
-                    {/* FECHA FIN */}
-                    <div style={{ background: 'rgba(255,255,255,0.02)', padding: '1rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                      <label style={{ display: 'block', fontWeight: 'bold', color: '#a9fe00', marginBottom: '1rem', textTransform: 'uppercase', fontSize: '0.8rem' }}>
-                        Fecha de Finalización <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span>
-                      </label>
-
-                      <div className={styles.field}>
-                        <label style={{ fontSize: '0.75rem' }}>Tipo de Formato</label>
-                        <select name="schemaTipoFechaFin" value={formData.schemaTipoFechaFin || 'completa'} onChange={handleChange}>
-                          <option value="completa">Fecha, Hora y Zona Horaria (Recomendado)</option>
-                          <option value="solo-fecha">Solo Fecha (Todo el día / Sin Hora)</option>
-                        </select>
-                      </div>
-
-                      <div className={styles.field}>
-                        <label style={{ fontSize: '0.75rem' }}>Fecha</label>
-                        <input 
-                          type="date" 
-                          name="schemaFechaFinVal" 
-                          value={formData.schemaFechaFinVal || ''} 
-                          onChange={handleChange} 
-                        />
-                      </div>
-
-                      {formData.schemaTipoFechaFin === 'completa' && (
-                        <>
-                          <div className={styles.field}>
-                            <label style={{ fontSize: '0.75rem' }}>Hora de Finalización (VET)</label>
-                            <input 
-                              type="time" 
-                              name="schemaHoraFinVal" 
-                              value={formData.schemaHoraFinVal || ''} 
-                              onChange={handleChange} 
-                            />
-                          </div>
-
-                          <div className={styles.field}>
-                            <label style={{ fontSize: '0.75rem' }}>Zona Horaria (Timezone)</label>
-                            <select name="schemaTimezoneFin" value={formData.schemaTimezoneFin || '-04:00'} onChange={handleChange}>
-                              <option value="-04:00">Venezuela (UTC-4 / VET - Caracas)</option>
-                              <option value="-05:00">Colombia, Perú, Panamá (UTC-5 / COT)</option>
-                              <option value="-03:00">Argentina, Chile, Uruguay (UTC-3 / ART)</option>
-                              <option value="-04:00">EE.UU. Este (Miami, NY - UTC-4 / EDT)</option>
-                              <option value="-06:00">México (UTC-6 / CST)</option>
-                              <option value="+00:00">UTC / GMT</option>
-                            </select>
-                          </div>
-                        </>
-                      )}
-
-                      <div style={{ marginTop: '1rem', padding: '0.5rem', background: 'rgba(0,0,0,0.2)', borderRadius: '4px', fontSize: '0.75rem', color: '#888' }}>
-                        Preview ISO: <code style={{ color: '#a9fe00' }}>{previewSchemaFin || 'Pendiente...'}</code>
-                      </div>
-                    </div>
-                  </div>
-
-                  <h4 style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem', margin: '2rem 0 1rem' }}>Estado y Modalidad</h4>
-                  
-                  <div className={styles.grid}>
-                    <div className={styles.field}>
-                      <label>Estado del Evento</label>
-                      <select name="schemaEventStatus" value={formData.schemaEventStatus || 'EventScheduled'} onChange={handleChange}>
-                        <option value="EventScheduled">Programado (Scheduled)</option>
-                        <option value="EventCancelled">Cancelado (Cancelled)</option>
-                        <option value="EventPostponed">Pospuesto (Postponed)</option>
-                        <option value="EventRescheduled">Reprogramado (Rescheduled)</option>
-                        <option value="EventMovedOnline">Movido a Online (Moved Online)</option>
-                      </select>
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>Modalidad de Asistencia</label>
-                      <select name="schemaAttendanceMode" value={formData.schemaAttendanceMode || 'OfflineEventAttendanceMode'} onChange={handleChange}>
-                        <option value="OfflineEventAttendanceMode">Presencial (Físico / Offline)</option>
-                        <option value="OnlineEventAttendanceMode">En Línea (Virtual / Online)</option>
-                        <option value="MixedEventAttendanceMode">Mixto (Híbrido / Presencial y Virtual)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <h4 style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem', margin: '2rem 0 1rem' }}>Lugar y Dirección Detallada (Físico)</h4>
-                  
-                  <div className={styles.grid}>
-                    <div className={styles.field}>
-                      <label>Nombre del Lugar <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span></label>
-                      <input 
-                        type="text" 
-                        name="schemaPlaceName" 
-                        value={formData.schemaPlaceName || ''} 
-                        onChange={handleChange} 
-                        placeholder="Ej: Terraza del CCCT" 
-                      />
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>Dirección (Calle/Av) <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span></label>
-                      <input 
-                        type="text" 
-                        name="schemaStreetAddress" 
-                        value={formData.schemaStreetAddress || ''} 
-                        onChange={handleChange} 
-                        placeholder="Ej: Av. La Estancia, Chuao" 
-                      />
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>Ciudad / Localidad</label>
-                      <input 
-                        type="text" 
-                        name="schemaAddressLocality" 
-                        value={formData.schemaAddressLocality || ''} 
-                        onChange={handleChange} 
-                        placeholder="Ej: Caracas" 
-                      />
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>Estado / Provincia</label>
-                      <input 
-                        type="text" 
-                        name="schemaAddressRegion" 
-                        value={formData.schemaAddressRegion || ''} 
-                        onChange={handleChange} 
-                        placeholder="Ej: Miranda o Distrito Capital" 
-                      />
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>Código Postal</label>
-                      <input 
-                        type="text" 
-                        name="schemaPostalCode" 
-                        value={formData.schemaPostalCode || ''} 
-                        onChange={handleChange} 
-                        placeholder="Ej: 1060" 
-                      />
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>País (Código ISO 2 Letras)</label>
-                      <input 
-                        type="text" 
-                        name="schemaAddressCountry" 
-                        value={formData.schemaAddressCountry || ''} 
-                        onChange={handleChange} 
-                        placeholder="Ej: VE" 
-                      />
-                    </div>
-                  </div>
-
-                  <h4 style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem', margin: '2rem 0 1rem' }}>Imágenes del Schema (Aspect Ratios Recomendados)</h4>
-                  <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.5)', marginTop: '-5px', marginBottom: '1rem' }}>
-                    Google recomienda proveer imágenes en proporciones 1:1, 4:3 y 16:9 para adaptarse a diferentes dispositivos.
-                  </p>
-
-                  <div className={styles.field}>
-                    <label>Imagen 1x1 (Proporción Cuadrada) <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span></label>
-                    <div className={styles.inputWithButton}>
-                      <input 
-                        type="text" 
-                        name="schemaImagen1x1" 
-                        value={formData.schemaImagen1x1 || ''} 
-                        onChange={handleChange} 
-                        placeholder="https://..." 
-                      />
-                      <label className={styles.uploadBtn}>
-                        <input 
-                          type="file" 
-                          onChange={(e) => handleFileUpload(e, 'schemaImagen1x1', 'schema')} 
-                          accept="image/*" 
-                          style={{ display: 'none' }} 
-                        />
-                        <span>Subir</span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <div className={styles.field}>
-                    <label>Imagen 4x3 (Proporción Estándar)</label>
-                    <div className={styles.inputWithButton}>
-                      <input 
-                        type="text" 
-                        name="schemaImagen4x3" 
-                        value={formData.schemaImagen4x3 || ''} 
-                        onChange={handleChange} 
-                        placeholder="https://..." 
-                      />
-                      <label className={styles.uploadBtn}>
-                        <input 
-                          type="file" 
-                          onChange={(e) => handleFileUpload(e, 'schemaImagen4x3', 'schema')} 
-                          accept="image/*" 
-                          style={{ display: 'none' }} 
-                        />
-                        <span>Subir</span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <div className={styles.field}>
-                    <label>Imagen 16x9 (Proporción Panorámica)</label>
-                    <div className={styles.inputWithButton}>
-                      <input 
-                        type="text" 
-                        name="schemaImagen16x9" 
-                        value={formData.schemaImagen16x9 || ''} 
-                        onChange={handleChange} 
-                        placeholder="https://..." 
-                      />
-                      <label className={styles.uploadBtn}>
-                        <input 
-                          type="file" 
-                          onChange={(e) => handleFileUpload(e, 'schemaImagen16x9', 'schema')} 
-                          accept="image/*" 
-                          style={{ display: 'none' }} 
-                        />
-                        <span>Subir</span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <h4 style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem', margin: '2rem 0 1rem' }}>Oferta y Venta de Entradas</h4>
-                  
-                  <div className={styles.grid}>
-                    <div className={styles.field}>
-                      <label>URL de Compra de Entradas <span style={{ color: '#ff4444', fontWeight: 'bold' }}>(*)</span></label>
-                      <input 
-                        type="url" 
-                        name="schemaOfferUrl" 
-                        value={formData.schemaOfferUrl || ''} 
-                        onChange={handleChange} 
-                        placeholder="Ej: https://ticketera.com/eventos/caramelos-de-cianuro" 
-                      />
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>Precio Mínimo de Entrada</label>
-                      <input 
-                        type="number" 
-                        step="0.01"
-                        name="schemaOfferPrice" 
-                        value={formData.schemaOfferPrice || ''} 
-                        onChange={handleChange} 
-                        placeholder="Ej: 30" 
-                      />
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>Moneda (ISO Currency)</label>
-                      <input 
-                        type="text" 
-                        name="schemaOfferPriceCurrency" 
-                        value={formData.schemaOfferPriceCurrency || 'USD'} 
-                        onChange={handleChange} 
-                        placeholder="Ej: USD" 
-                      />
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>Disponibilidad</label>
-                      <select name="schemaOfferAvailability" value={formData.schemaOfferAvailability || 'InStock'} onChange={handleChange}>
-                        <option value="InStock">En Stock (In Stock)</option>
-                        <option value="SoldOut">Agotado (Sold Out)</option>
-                        <option value="PreOrder">Preventa (Pre Order)</option>
-                        <option value="OutOfStock">Fuera de Stock (Out Of Stock)</option>
-                      </select>
-                    </div>
-
-                    <div className={styles.field}>
-                      <label>Venta disponible desde</label>
-                      <input 
-                        type="date" 
-                        name="schemaOfferValidFrom" 
-                        value={formData.schemaOfferValidFrom || ''} 
-                        onChange={handleChange} 
-                      />
-                    </div>
-                  </div>
-
-                  <h4 style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem', margin: '2rem 0 1rem' }}>Organizadores del Evento</h4>
-                  
-                  <div style={{ gridColumn: 'span 2' }}>
-                    {(formData.schemaOrganizers || []).map((organizer, index) => (
-                      <div key={index} style={{ 
-                        background: 'rgba(255,255,255,0.02)', 
-                        padding: '1.25rem', 
-                        borderRadius: '8px', 
-                        border: '1px solid rgba(255,255,255,0.05)', 
-                        marginBottom: '1rem',
-                        position: 'relative'
-                      }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                          <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: '#a9fe00', fontWeight: 'bold' }}>
-                            Organizador #{index + 1}
-                          </span>
-                          {(formData.schemaOrganizers || []).length > 1 && (
-                            <button 
-                              type="button" 
-                              onClick={() => removeOrganizer(index)}
-                              style={{ 
-                                background: '#dc3545', 
-                                color: '#fff', 
-                                border: 'none', 
-                                borderRadius: '4px', 
-                                padding: '4px 8px', 
-                                fontSize: '0.75rem',
-                                cursor: 'pointer'
-                              }}
-                            >
-                              Eliminar Organizador
-                            </button>
-                          )}
-                        </div>
-
-                        <div className={styles.grid}>
-                          <div className={styles.field}>
-                            <label style={{ fontSize: '0.75rem' }}>Nombre del Organizador</label>
-                            <input 
-                              type="text" 
-                              value={organizer.name || ''} 
-                              onChange={(e) => handleOrganizerChange(index, 'name', e.target.value)} 
-                              placeholder="Ej: Indus3"
-                            />
-                          </div>
-
-                          <div className={styles.field}>
-                            <label style={{ fontSize: '0.75rem' }}>URL del Organizador</label>
-                            <input 
-                              type="url" 
-                              value={organizer.url || ''} 
-                              onChange={(e) => handleOrganizerChange(index, 'url', e.target.value)} 
-                              placeholder="Ej: https://indus3pro.com"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-
-                    <button 
-                      type="button" 
-                      onClick={addOrganizer}
-                      style={{ 
-                        background: 'rgba(169, 254, 0, 0.1)', 
-                        color: '#a9fe00', 
-                        border: '1px dashed #a9fe00', 
-                        borderRadius: '8px', 
-                        padding: '10px 15px', 
-                        width: '100%', 
-                        cursor: 'pointer',
-                        fontWeight: 'bold',
-                        marginTop: '0.5rem',
-                        textAlign: 'center'
-                      }}
-                    >
-                      + Añadir Otro Organizador
-                    </button>
-                  </div>
-
-                  {/* LIVE SCHEMA PREVIEW */}
-                  <h4 style={{ color: '#a9fe00', borderBottom: '1px solid rgba(169, 254, 0, 0.2)', paddingBottom: '0.5rem', margin: '2.5rem 0 1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ display: 'inline-block', width: '8px', height: '8px', background: '#a9fe00', borderRadius: '50%' }}></span>
-                    Previsualización en tiempo real del JSON-LD (SEO)
-                  </h4>
-                  <div style={{ position: 'relative', marginTop: '1rem' }}>
-                    <pre style={{ 
-                      background: 'rgba(0, 0, 0, 0.4)', 
-                      padding: '1.25rem', 
-                      borderRadius: '8px', 
-                      color: '#a9fe00', 
-                      overflowX: 'auto', 
-                      fontSize: '0.85rem',
-                      border: '1px solid rgba(169, 254, 0, 0.1)',
-                      fontFamily: 'Consolas, Monaco, monospace',
-                      maxHeight: '300px',
-                      overflowY: 'auto'
-                    }}>
-                      {JSON.stringify(cleanedPreview, null, 2)}
-                    </pre>
-                  </div>
-                </>
-              )}
-            </div>
-          );
-        })()}
-
-        <div className={styles.section}>
-          <h3>Estado de Publicación</h3>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>Estado del Evento</label>
-              <select name="status" value={formData.status || 'publicado'} onChange={handleChange} style={{ width: '100%', padding: '12px', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', color: 'white', border: '1px solid rgba(255,255,255,0.1)' }}>
-                <option value="publicado">Publicado</option>
-                <option value="draft">Borrador (Draft)</option>
+            <div className="ef-field">
+              <label>Estado</label>
+              <select
+                value={formData.status}
+                onChange={(e) => setFormData((prev) => ({ ...prev, status: e.target.value }))}
+              >
+                <option value="publicado">🟢 Publicado</option>
+                <option value="draft">📝 Borrador</option>
               </select>
             </div>
           </div>
-        </div>
 
-        <div className={styles.actions}>
-          <button type="submit" className={styles.btnSubmit}>
-            {eventToEdit ? 'Actualizar Evento' : 'Guardar Evento'}
+          <div className="ef-grid-2" style={{ marginTop: '12px' }}>
+            <div className="ef-field">
+              <label>Restricciones de Edad (Opcional)</label>
+              <input
+                type="text"
+                value={formData.restriccionesEdad}
+                onChange={(e) => setFormData((prev) => ({ ...prev, restriccionesEdad: e.target.value }))}
+                placeholder="Ej: Todo público / Mayores de 18 años"
+              />
+            </div>
+            <label className="ef-toggle" style={{ alignSelf: 'end', paddingBottom: '10px' }}>
+              <input
+                type="checkbox"
+                checked={formData.esPasado}
+                onChange={(e) => setFormData((prev) => ({ ...prev, esPasado: e.target.checked }))}
+              />
+              <span>Marcar manualmente como <strong>Evento Pasado</strong> (también se detecta solo al pasar la fecha)</span>
+            </label>
+          </div>
+
+          {/* Lista de Fechas / Funciones */}
+          <div className="ef-subbox">
+            <div className="ef-subhead">
+              <strong>📅 Fechas, Recintos y Entradas ({formData.fechasFunciones.length})</strong>
+              <button
+                type="button"
+                className="ef-btn ef-btn-blue"
+                onClick={() =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    fechasFunciones: [...prev.fechasFunciones, emptyFuncion()]
+                  }))
+                }
+              >
+                + Añadir otra fecha / ciudad
+              </button>
+            </div>
+
+            {formData.fechasFunciones.map((fn, idx) => (
+              <div key={idx} className="ef-fn-row">
+                <div className="ef-fn-head">
+                  <span>Función #{idx + 1}</span>
+                  <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                    <label className="ef-toggle" style={{ margin: 0, fontSize: '0.78rem' }}>
+                      <input
+                        type="checkbox"
+                        checked={Boolean(fn.agotado)}
+                        onChange={(e) => updateFuncion(idx, 'agotado', e.target.checked)}
+                      />
+                      <span>Agotado (Sold Out)</span>
+                    </label>
+                    {formData.fechasFunciones.length > 1 && (
+                      <button
+                        type="button"
+                        className="ef-btn-del"
+                        onClick={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            fechasFunciones: prev.fechasFunciones.filter((_, i) => i !== idx)
+                          }))
+                        }
+                      >
+                        Eliminar
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="ef-grid-4">
+                  <div className="ef-field">
+                    <label>Fecha exacta (SEO + auto-pasado)</label>
+                    <input
+                      type="date"
+                      value={fn.fechaISO || ''}
+                      onChange={(e) => updateFuncion(idx, 'fechaISO', e.target.value)}
+                    />
+                  </div>
+                  <div className="ef-field">
+                    <label>Fecha visible (ej: Sáb 15 Ago 2026)</label>
+                    <input
+                      type="text"
+                      value={fn.fechaTexto || ''}
+                      onChange={(e) => updateFuncion(idx, 'fechaTexto', e.target.value)}
+                      placeholder="Sábado 15 de Agosto 2026"
+                    />
+                  </div>
+                  <div className="ef-field">
+                    <label>Apertura Puertas</label>
+                    <input
+                      type="time"
+                      value={fn.horaApertura || ''}
+                      onChange={(e) => updateFuncion(idx, 'horaApertura', e.target.value)}
+                    />
+                  </div>
+                  <div className="ef-field">
+                    <label>Hora Show</label>
+                    <input
+                      type="time"
+                      value={fn.horaShow || ''}
+                      onChange={(e) => updateFuncion(idx, 'horaShow', e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="ef-grid-3" style={{ marginTop: '8px' }}>
+                  <div className="ef-field">
+                    <label>Recinto / Lugar</label>
+                    <input
+                      type="text"
+                      value={fn.lugar || ''}
+                      onChange={(e) => updateFuncion(idx, 'lugar', e.target.value)}
+                      placeholder="Ej: Poliedro de Caracas"
+                    />
+                  </div>
+                  <div className="ef-field">
+                    <label>Ciudad</label>
+                    <input
+                      type="text"
+                      value={fn.ciudad || ''}
+                      onChange={(e) => updateFuncion(idx, 'ciudad', e.target.value)}
+                      placeholder="Ej: Caracas, Venezuela"
+                    />
+                  </div>
+                  <div className="ef-field">
+                    <label>Link Compra de Entradas</label>
+                    <input
+                      type="url"
+                      value={fn.linkEntradas || ''}
+                      onChange={(e) => updateFuncion(idx, 'linkEntradas', e.target.value)}
+                      placeholder="https://ticketera.com/..."
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ===================== 2. BLOQUES DE CONTENIDO ===================== */}
+        <section className="ef-card ef-required">
+          <div className="ef-head">
+            <div>
+              <h2>2. Descripción y Bloques de Contenido</h2>
+              <p>Intercala párrafos, imágenes (1–3 columnas) y videos MP4 en el orden exacto que necesites.</p>
+            </div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              <button type="button" className="ef-btn ef-btn-blue" onClick={() => addBlock('text')}>
+                + 📝 Párrafo
+              </button>
+              <button type="button" className="ef-btn ef-btn-teal" onClick={() => addBlock('images')}>
+                + 🖼️ Imágenes
+              </button>
+              <button type="button" className="ef-btn ef-btn-purple" onClick={() => addBlock('video')}>
+                + 🎬 Video MP4
+              </button>
+            </div>
+          </div>
+
+          <div className="ef-blocks-list">
+            {formData.bloquesContenido.map((blk, idx) => (
+              <div key={idx} className="ef-block-item">
+                <div className="ef-block-bar">
+                  <span className="ef-block-label">
+                    {blk.type === 'text' && `📝 Bloque #${idx + 1} · Texto / Párrafos`}
+                    {blk.type === 'images' && `🖼️ Bloque #${idx + 1} · Galería de Imágenes`}
+                    {blk.type === 'video' && `🎬 Bloque #${idx + 1} · Video MP4`}
+                  </span>
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    <button type="button" className="ef-btn-xs" onClick={() => moveBlock(idx, -1)} disabled={idx === 0}>↑</button>
+                    <button type="button" className="ef-btn-xs" onClick={() => moveBlock(idx, 1)} disabled={idx === formData.bloquesContenido.length - 1}>↓</button>
+                    <button type="button" className="ef-btn-del" onClick={() => removeBlock(idx)}>Eliminar</button>
+                  </div>
+                </div>
+
+                {blk.type === 'text' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <input
+                      type="text"
+                      value={blk.heading || ''}
+                      onChange={(e) => {
+                        const next = [...formData.bloquesContenido];
+                        next[idx] = { ...next[idx], heading: e.target.value };
+                        setFormData((prev) => ({ ...prev, bloquesContenido: next }));
+                      }}
+                      placeholder="Subtítulo opcional (ej: Una noche inolvidable en Caracas)"
+                    />
+                    <textarea
+                      rows={4}
+                      value={blk.text || ''}
+                      onChange={(e) => {
+                        const next = [...formData.bloquesContenido];
+                        next[idx] = { ...next[idx], text: e.target.value };
+                        setFormData((prev) => ({ ...prev, bloquesContenido: next }));
+                      }}
+                      placeholder="Escribe los párrafos aquí... Admite enlaces [texto](https://...)"
+                    />
+                  </div>
+                )}
+
+                {blk.type === 'images' && (
+                  <div>
+                    <div className="ef-inline" style={{ marginBottom: '10px' }}>
+                      <select
+                        value={blk.columns || '2'}
+                        style={{ maxWidth: '160px' }}
+                        onChange={(e) => {
+                          const next = [...formData.bloquesContenido];
+                          next[idx] = { ...next[idx], columns: e.target.value };
+                          setFormData((prev) => ({ ...prev, bloquesContenido: next }));
+                        }}
+                      >
+                        <option value="1">1 Columna (Ancho completo)</option>
+                        <option value="2">2 Columnas</option>
+                        <option value="3">3 Columnas</option>
+                      </select>
+                      <label className="ef-btn ef-btn-blue">
+                        <input
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          style={{ display: 'none' }}
+                          onChange={(e) => {
+                            handleUploadBlockImages(idx, e.target.files);
+                            e.target.value = '';
+                          }}
+                        />
+                        {uploadingKey === `img-blk-${idx}` ? '⏳ Subiendo...' : '📁 Subir Fotos'}
+                      </label>
+                    </div>
+                    {(blk.images || []).length > 0 && (
+                      <div className="ef-mini-gallery">
+                        {blk.images.map((im, imIdx) => (
+                          <div key={imIdx} className="ef-mini-img">
+                            <img src={im.url} alt={im.alt || ''} />
+                            <input
+                              type="text"
+                              value={im.alt || ''}
+                              placeholder="Alt SEO"
+                              onChange={(e) => {
+                                const next = [...formData.bloquesContenido];
+                                const imgs = [...next[idx].images];
+                                imgs[imIdx] = { ...imgs[imIdx], alt: e.target.value };
+                                next[idx] = { ...next[idx], images: imgs };
+                                setFormData((prev) => ({ ...prev, bloquesContenido: next }));
+                              }}
+                            />
+                            <button
+                              type="button"
+                              className="ef-img-x"
+                              onClick={() => {
+                                const next = [...formData.bloquesContenido];
+                                next[idx] = {
+                                  ...next[idx],
+                                  images: next[idx].images.filter((_, i) => i !== imIdx)
+                                };
+                                setFormData((prev) => ({ ...prev, bloquesContenido: next }));
+                              }}
+                            >
+                              ×
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {blk.type === 'video' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div className="ef-inline">
+                      <select
+                        value={blk.videoOrientation || 'horizontal'}
+                        style={{ maxWidth: '200px' }}
+                        onChange={(e) => {
+                          const next = [...formData.bloquesContenido];
+                          next[idx] = { ...next[idx], videoOrientation: e.target.value };
+                          setFormData((prev) => ({ ...prev, bloquesContenido: next }));
+                        }}
+                      >
+                        <option value="horizontal">📺 Horizontal (16:9)</option>
+                        <option value="vertical">📱 Vertical / Reel (9:16)</option>
+                        <option value="square">🟦 Cuadrado (1:1)</option>
+                      </select>
+                      <label className="ef-btn ef-btn-purple">
+                        <input
+                          type="file"
+                          accept="video/mp4,video/webm,video/quicktime"
+                          style={{ display: 'none' }}
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            if (f) handleUploadBlockVideo(idx, f);
+                            e.target.value = '';
+                          }}
+                        />
+                        {uploadingKey === `vid-${idx}` ? `⏳ ${videoProgress[idx] || 0}%` : '📁 Subir MP4 (Fragmentado)'}
+                      </label>
+                    </div>
+                    <input
+                      type="url"
+                      value={blk.videoUrl || ''}
+                      placeholder="URL de Video MP4 o Link de YouTube (normal o Short)"
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        const isYt = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/|live\/))/i.test(val);
+                        const next = [...formData.bloquesContenido];
+                        next[idx] = {
+                          ...next[idx],
+                          videoUrl: val,
+                          ...(isYt ? { videoOrientation: val.includes('/shorts/') ? 'vertical' : 'horizontal' } : {})
+                        };
+                        setFormData((prev) => ({ ...prev, bloquesContenido: next }));
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ===================== 3. ARTISTAS VINCULADOS A BIOGRAFÍAS ===================== */}
+        <section className="ef-card ef-green-card">
+          <div className="ef-head">
+            <div>
+              <h2>3. Artistas del Evento (Vinculado a Biografías)</h2>
+              <p>Toma automáticamente foto, nombre, origen, géneros, enlace <code>/biografias/slug</code> y performers SEO.</p>
+            </div>
+            <span className="ef-pill ef-pill-green">{formData.artistas.length} vinculado(s)</span>
+          </div>
+
+          <input
+            type="text"
+            value={bioSearch}
+            onChange={(e) => setBioSearch(e.target.value)}
+            placeholder="🔍 Buscar artista por nombre..."
+            style={{ marginBottom: '12px' }}
+          />
+
+          <div className="ef-chips-wrap">
+            {filteredBios.map((bio) => {
+              const active = formData.artistas.includes(bio.id);
+              return (
+                <button
+                  key={bio.id}
+                  type="button"
+                  className={`ef-bio-chip ${active ? 'active' : ''}`}
+                  onClick={() => toggleArtista(bio.id)}
+                >
+                  {bio.squareImg && <img src={bio.squareImg} alt={bio.name} />}
+                  <span>{active ? '✓ ' : '+ '}{bio.name}</span>
+                </button>
+              );
+            })}
+            {filteredBios.length === 0 && (
+              <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>No se encontraron biografías.</span>
+            )}
+          </div>
+        </section>
+
+        {/* ===================== 4. IMÁGENES PRINCIPALES Y PATROCINADORES ===================== */}
+        <section className="ef-card">
+          <div className="ef-head">
+            <div>
+              <h2>4. Imágenes Principales y Aliados</h2>
+              <p>Banner principal para la cabecera/SEO, flyer vertical para cartelera y logos de patrocinadores.</p>
+            </div>
+            <span className="ef-pill ef-pill-opt">Opcional</span>
+          </div>
+
+          <div className="ef-grid-2">
+            <div className="ef-field">
+              <label>Banner Hero / PR (16:9)</label>
+              <div className="ef-inline">
+                <input
+                  type="text"
+                  value={formData.imagenPR}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, imagenPR: e.target.value, imagenBanner: e.target.value }))}
+                  placeholder="https://..."
+                />
+                <label className="ef-btn ef-btn-blue">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={{ display: 'none' }}
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      setUploadingKey('pr');
+                      try {
+                        const url = await uploadEventImage(f);
+                        setFormData((prev) => ({ ...prev, imagenPR: url, imagenBanner: url }));
+                      } catch (err) {
+                        setStatusMsg({ text: err.message, error: true });
+                      } finally {
+                        setUploadingKey('');
+                      }
+                    }}
+                  />
+                  {uploadingKey === 'pr' ? '...' : 'Subir'}
+                </label>
+              </div>
+              {formData.imagenPR && <img src={formData.imagenPR} alt="Banner" className="ef-img-preview" />}
+            </div>
+
+            <div className="ef-field">
+              <label>Flyer Vertical (Cartelera y Sidebar)</label>
+              <div className="ef-inline">
+                <input
+                  type="text"
+                  value={formData.flyerEvento}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, flyerEvento: e.target.value }))}
+                  placeholder="https://..."
+                />
+                <label className="ef-btn ef-btn-blue">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={{ display: 'none' }}
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      setUploadingKey('flyer');
+                      try {
+                        const url = await uploadEventImage(f);
+                        setFormData((prev) => ({ ...prev, flyerEvento: url }));
+                      } catch (err) {
+                        setStatusMsg({ text: err.message, error: true });
+                      } finally {
+                        setUploadingKey('');
+                      }
+                    }}
+                  />
+                  {uploadingKey === 'flyer' ? '...' : 'Subir'}
+                </label>
+              </div>
+              {formData.flyerEvento && <img src={formData.flyerEvento} alt="Flyer" className="ef-img-preview" />}
+            </div>
+          </div>
+
+          {/* Video MP4 o Instagram Reel debajo de la Ficha del Evento (Sidebar) */}
+          <div className="ef-subbox">
+            <div className="ef-subhead">
+              <strong>🎬 Video o Reel debajo de la Ficha del Evento (Opcional)</strong>
+              <span style={{ fontSize: '0.76rem', color: '#94a3b8' }}>
+                Si lo dejas vacío, se mostrará el Flyer Vertical
+              </span>
+            </div>
+            <div className="ef-grid-2">
+              <div className="ef-field">
+                <label>Formato (aplica a Video MP4 y a Instagram Reel ID)</label>
+                <div className="ef-inline">
+                  <select
+                    value={formData.sidebarVideoOrientation}
+                    style={{ maxWidth: '185px' }}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, sidebarVideoOrientation: e.target.value }))}
+                  >
+                    <option value="vertical">📱 Vertical (9:16)</option>
+                    <option value="square">🟦 Cuadrado (1:1)</option>
+                    <option value="horizontal">📺 Horizontal (16:9)</option>
+                  </select>
+                  <label className="ef-btn ef-btn-purple">
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm,video/quicktime"
+                      style={{ display: 'none' }}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) handleUploadSidebarVideo(f);
+                        e.target.value = '';
+                      }}
+                    />
+                    {uploadingKey === 'sidebar-vid' ? `⏳ ${videoProgress.sidebar || 0}%` : '📁 Subir MP4'}
+                  </label>
+                </div>
+                <input
+                  type="url"
+                  value={formData.sidebarVideoUrl}
+                  placeholder="URL Video MP4 o Link de YouTube (normal o Short)"
+                  style={{ marginTop: '6px' }}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    const isYt = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/|live\/))/i.test(val);
+                    setFormData((prev) => ({
+                      ...prev,
+                      sidebarVideoUrl: val,
+                      ...(isYt ? { sidebarVideoOrientation: val.includes('/shorts/') ? 'vertical' : 'horizontal' } : {})
+                    }));
+                  }}
+                />
+              </div>
+
+              <div className="ef-field">
+                <label>o Instagram Reel ID (alternativo)</label>
+                <input
+                  type="text"
+                  value={formData.sidebarInstagramReelId}
+                  placeholder="Ej: DWy3bQTkXWJ"
+                  onChange={(e) => setFormData((prev) => ({ ...prev, sidebarInstagramReelId: e.target.value }))}
+                />
+                <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '4px' }}>
+                  Se recorta automáticamente para mostrar solo el reproductor (igual que en Biografías).
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Patrocinadores */}
+          <div className="ef-subbox">
+            <div className="ef-subhead">
+              <strong>🤝 Patrocinadores / Aliados ({formData.patrocinadores.length})</strong>
+              <button
+                type="button"
+                className="ef-btn"
+                onClick={() =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    patrocinadores: [...prev.patrocinadores, { name: '', url: '' }]
+                  }))
+                }
+              >
+                + Añadir Patrocinador
+              </button>
+            </div>
+            {formData.patrocinadores.map((pat, idx) => (
+              <div key={idx} className="ef-inline" style={{ marginTop: '8px' }}>
+                <input
+                  type="text"
+                  value={pat.name}
+                  placeholder="Nombre (ej: Movilnet_e)"
+                  style={{ maxWidth: '180px' }}
+                  onChange={(e) => {
+                    const next = [...formData.patrocinadores];
+                    next[idx] = { ...next[idx], name: e.target.value };
+                    setFormData((prev) => ({ ...prev, patrocinadores: next }));
+                  }}
+                />
+                <input
+                  type="text"
+                  value={pat.url}
+                  placeholder="URL del logo"
+                  onChange={(e) => {
+                    const next = [...formData.patrocinadores];
+                    next[idx] = { ...next[idx], url: e.target.value };
+                    setFormData((prev) => ({ ...prev, patrocinadores: next }));
+                  }}
+                />
+                <label className="ef-btn ef-btn-blue">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={{ display: 'none' }}
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      try {
+                        const url = await uploadEventImage(f);
+                        const next = [...formData.patrocinadores];
+                        next[idx] = { ...next[idx], url };
+                        setFormData((prev) => ({ ...prev, patrocinadores: next }));
+                      } catch (err) {
+                        setStatusMsg({ text: err.message, error: true });
+                      }
+                    }}
+                  />
+                  Subir
+                </label>
+                <button
+                  type="button"
+                  className="ef-btn-del"
+                  onClick={() =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      patrocinadores: prev.patrocinadores.filter((_, i) => i !== idx)
+                    }))
+                  }
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ===================== 5. PREGUNTAS FRECUENTES (FAQ) ===================== */}
+        <section className="ef-card">
+          <div className="ef-head">
+            <div>
+              <h2>5. Preguntas Frecuentes (FAQ · SEO Google)</h2>
+              <p>Genera acordeón + Schema <code>FAQPage</code> automático. Admite enlaces <code>[texto](url)</code> e imágenes.</p>
+            </div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              <button type="button" className="ef-btn" onClick={addFaqTemplate}>
+                ✨ Plantilla base
+              </button>
+              <button type="button" className="ef-btn" onClick={() => setShowBulkFaq((v) => !v)}>
+                📋 Pegar bloque
+              </button>
+              <button
+                type="button"
+                className="ef-btn ef-btn-green"
+                onClick={() =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    preguntas: [...prev.preguntas, { pregunta: '', respuesta: '', imagenes: [], columnasImagenes: '1' }]
+                  }))
+                }
+              >
+                + Pregunta
+              </button>
+            </div>
+          </div>
+
+          {showBulkFaq && (
+            <div className="ef-subbox" style={{ marginBottom: '12px' }}>
+              <textarea
+                rows={5}
+                value={bulkFaqText}
+                onChange={(e) => setBulkFaqText(e.target.value)}
+                placeholder={'¿Dónde es el evento?\nEn el Poliedro de Caracas...\n\n¿Cómo compro entradas?\nA través de [Maketicket](https://...)'}
+              />
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '8px' }}>
+                <button type="button" className="ef-btn" onClick={() => setShowBulkFaq(false)}>Cancelar</button>
+                <button type="button" className="ef-btn ef-btn-green" onClick={handleParseBulkFaq}>Detectar FAQs</button>
+              </div>
+            </div>
+          )}
+
+          {formData.preguntas.map((q, idx) => (
+            <div key={idx} className="ef-block-item" style={{ marginBottom: '10px' }}>
+              <div className="ef-block-bar">
+                <span className="ef-block-label">Pregunta #{idx + 1}</span>
+                <button
+                  type="button"
+                  className="ef-btn-del"
+                  onClick={() =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      preguntas: prev.preguntas.filter((_, i) => i !== idx)
+                    }))
+                  }
+                >
+                  Eliminar
+                </button>
+              </div>
+              <input
+                type="text"
+                value={q.pregunta || ''}
+                placeholder="¿Pregunta?"
+                style={{ marginBottom: '8px' }}
+                onChange={(e) => {
+                  const next = [...formData.preguntas];
+                  next[idx] = { ...next[idx], pregunta: e.target.value };
+                  setFormData((prev) => ({ ...prev, preguntas: next }));
+                }}
+              />
+              <textarea
+                rows={3}
+                value={q.respuesta || ''}
+                placeholder="Respuesta (admite enlaces [texto](url))..."
+                onChange={(e) => {
+                  const next = [...formData.preguntas];
+                  next[idx] = { ...next[idx], respuesta: e.target.value };
+                  setFormData((prev) => ({ ...prev, preguntas: next }));
+                }}
+              />
+            </div>
+          ))}
+        </section>
+
+        {/* ===================== 6. SEO AVANZADO (COLAPSABLE Y AUTO-LLENADO) ===================== */}
+        <section className="ef-card">
+          <button
+            type="button"
+            className="ef-collapse-trigger"
+            onClick={() => setShowAdvancedSeo((v) => !v)}
+          >
+            <span>⚙️ 6. SEO & EventSchema Avanzado (Opcional — ya se genera automáticamente arriba)</span>
+            <span>{showAdvancedSeo ? '▴ Ocultar' : '▾ Abrir'}</span>
           </button>
-          {status && <p className={styles.status}>{status}</p>}
+
+          {showAdvancedSeo && (
+            <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div className="ef-field">
+                <label>Meta Descripción SEO (140–155 caracteres · si se deja vacía se extrae del 1er párrafo)</label>
+                <input
+                  type="text"
+                  value={formData.seoDescription}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, seoDescription: e.target.value }))}
+                  placeholder="Resumen corto para Google y WhatsApp..."
+                />
+              </div>
+              <div className="ef-grid-3">
+                <div className="ef-field">
+                  <label>Precio desde (USD, opcional)</label>
+                  <input
+                    type="number"
+                    value={formData.schemaOfferPrice}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, schemaOfferPrice: e.target.value }))}
+                    placeholder="Ej: 45"
+                  />
+                </div>
+                <div className="ef-field">
+                  <label>Disponibilidad</label>
+                  <select
+                    value={formData.schemaOfferAvailability}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, schemaOfferAvailability: e.target.value }))}
+                  >
+                    <option value="InStock">Disponible (InStock)</option>
+                    <option value="PreOrder">Preventa (PreOrder)</option>
+                    <option value="SoldOut">Agotado (SoldOut)</option>
+                  </select>
+                </div>
+                <div className="ef-field">
+                  <label>Estado del Evento (Google)</label>
+                  <select
+                    value={formData.schemaEventStatus}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, schemaEventStatus: e.target.value }))}
+                  >
+                    <option value="EventScheduled">Programado</option>
+                    <option value="EventRescheduled">Reprogramado</option>
+                    <option value="EventPostponed">Pospuesto</option>
+                    <option value="EventCancelled">Cancelado</option>
+                  </select>
+                </div>
+              </div>
+              <div className="ef-grid-2">
+                <div className="ef-field">
+                  <label>Dirección exacta (Opcional)</label>
+                  <input
+                    type="text"
+                    value={formData.schemaStreetAddress}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, schemaStreetAddress: e.target.value }))}
+                    placeholder="Ej: Autopista Valle-Coche, La Rinconada"
+                  />
+                </div>
+                <div className="ef-field">
+                  <label>Keywords (Opcional)</label>
+                  <input
+                    type="text"
+                    value={formData.keywords}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, keywords: e.target.value }))}
+                    placeholder="concierto, caracas, 2026..."
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* ===================== GUARDAR ===================== */}
+        <div className="ef-submit-bar">
+          {statusMsg.text && (
+            <div className={`ef-status ${statusMsg.error ? 'err' : 'ok'}`}>{statusMsg.text}</div>
+          )}
+          <button type="submit" className="ef-submit-btn" disabled={saving || Boolean(uploadingKey)}>
+            {saving ? '⏳ Guardando Evento en MySQL...' : '💾 Guardar Evento'}
+          </button>
         </div>
       </form>
+
+      <style>{`
+        .ev-admin-wrap { max-width: 980px; margin: 0 auto; color: #f1f5f9; }
+        .ev-admin-form { display: flex; flex-direction: column; gap: 18px; }
+        .ef-card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 20px; }
+        .ef-required { border-color: rgba(59, 130, 246, 0.35); }
+        .ef-green-card { border-color: rgba(16, 185, 129, 0.35); }
+        .ef-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap; }
+        .ef-head h2 { margin: 0; font-size: 1.12rem; color: #f8fafc; }
+        .ef-head p { margin: 3px 0 0; font-size: 0.8rem; color: #94a3b8; }
+        .ef-pill { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+        .ef-pill-req { background: #1d4ed8; color: #fff; }
+        .ef-pill-opt { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+        .ef-pill-green { background: #065f46; color: #a7f3d0; }
+
+        .ef-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .ef-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .ef-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .ef-field { display: flex; flex-direction: column; gap: 5px; }
+        .ef-field label { font-size: 0.78rem; font-weight: 600; color: #cbd5e1; }
+        .ev-admin-wrap input[type="text"],
+        .ev-admin-wrap input[type="url"],
+        .ev-admin-wrap input[type="date"],
+        .ev-admin-wrap input[type="time"],
+        .ev-admin-wrap input[type="number"],
+        .ev-admin-wrap select,
+        .ev-admin-wrap textarea {
+          background: #0f172a; border: 1px solid #334155; color: #f8fafc;
+          padding: 9px 11px; border-radius: 8px; font-family: inherit; font-size: 0.88rem; width: 100%; box-sizing: border-box;
+        }
+        .ev-admin-wrap input:focus, .ev-admin-wrap select:focus, .ev-admin-wrap textarea:focus { border-color: #3b82f6; outline: none; }
+
+        .ef-subbox { margin-top: 14px; padding: 14px; background: rgba(15, 23, 42, 0.6); border: 1px solid #1e293b; border-radius: 10px; }
+        .ef-subhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+        .ef-fn-row { background: #0b1120; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; margin-top: 10px; }
+        .ef-fn-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.82rem; font-weight: 700; color: #93c5fd; }
+
+        .ef-blocks-list { display: flex; flex-direction: column; gap: 12px; }
+        .ef-block-item { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; }
+        .ef-block-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .ef-block-label { font-size: 0.82rem; font-weight: 700; color: #93c5fd; }
+
+        .ef-inline { display: flex; gap: 8px; align-items: center; }
+        .ef-inline input { flex: 1; }
+        .ef-toggle { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: #cbd5e1; cursor: pointer; }
+        .ef-toggle input { width: auto; }
+
+        .ef-btn { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .ef-btn-blue { background: #2563eb; border-color: #2563eb; color: #fff; }
+        .ef-btn-teal { background: #0f766e; border-color: #0f766e; color: #fff; }
+        .ef-btn-purple { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+        .ef-btn-green { background: #059669; border-color: #059669; color: #fff; }
+        .ef-btn-xs { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 3px 8px; border-radius: 6px; cursor: pointer; }
+        .ef-btn-del { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; }
+
+        .ef-chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+        .ef-bio-chip { display: flex; align-items: center; gap: 8px; background: #0f172a; border: 1px solid #334155; color: #cbd5e1; padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; cursor: pointer; }
+        .ef-bio-chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+        .ef-bio-chip.active { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #a7f3d0; font-weight: 600; }
+
+        .ef-img-preview { margin-top: 8px; max-height: 110px; border-radius: 8px; object-fit: cover; border: 1px solid #334155; }
+        .ef-mini-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+        .ef-mini-img { position: relative; background: #0b1120; border: 1px solid #334155; border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+        .ef-mini-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; }
+        .ef-mini-img input { font-size: 0.74rem !important; padding: 4px 6px !important; }
+        .ef-img-x { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: rgba(239, 68, 68, 0.9); color: #fff; border: none; cursor: pointer; }
+
+        .ef-collapse-trigger { width: 100%; background: none; border: none; color: #bef264; font-size: 0.95rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 0; }
+        .ef-submit-bar { display: flex; flex-direction: column; gap: 10px; }
+        .ef-status { padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
+        .ef-status.ok { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .ef-status.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+        .ef-submit-btn { width: 100%; background: linear-gradient(90deg, #2563eb, #3b82f6); color: #fff; border: none; padding: 15px; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        .ef-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        @media (max-width: 768px) {
+          .ef-grid-2, .ef-grid-3, .ef-grid-4 { grid-template-columns: 1fr; }
+        }
+      `}</style>
     </div>
   );
 };

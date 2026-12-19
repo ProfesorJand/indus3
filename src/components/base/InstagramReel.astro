@@ -1,22 +1,24 @@
 ---
-const { instagramReelTitle, instagramReelId } = Astro.props;
+const { instagramReelTitle, instagramReelId, format = "vertical" } = Astro.props;
 
-// Colores corporativos (puedes ajustarlos)
-const brandPurple = "#6a1b9a";
-const brandPurpleLight = "#9c4dcc";
-const skeletonBg = "rgba(255, 255, 255, 0.05)";
+// Acepta tanto el ID puro ("DWy3bQTkXWJ") como una URL completa de Instagram (/reel/... o /p/...)
+const rawInput = String(instagramReelId || "").trim();
+const urlMatch = rawInput.match(/instagram\.com\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i);
+const cleanId = urlMatch ? urlMatch[1] : rawInput.replace(/^\/+|\/+$/g, "");
+const permalink = `https://www.instagram.com/reel/${cleanId}/`;
+const safeFormat = ["vertical", "square", "horizontal"].includes(format) ? format : "vertical";
 ---
 
 <div class="reel-section">  
-  <div class="reel-wrapper glass">
+  <div class={`reel-wrapper glass format-${safeFormat}`}>
     {instagramReelTitle && <h2 class="section-title">{instagramReelTitle}</h2>}
     <blockquote 
       class="instagram-media" 
-      data-instgrm-permalink={`https://www.instagram.com/reel/${instagramReelId}/?utm_source=ig_embed&amp;utm_campaign=loading`} 
+      data-instgrm-permalink={`${permalink}?utm_source=ig_embed&utm_campaign=loading`} 
       data-instgrm-version="14"
     >
       <div class="skeleton-placeholder"> 
-        <a href={`https://www.instagram.com/reel/${instagramReelId}/`} target="_blank">
+        <a href={permalink} target="_blank" rel="noopener noreferrer">
           <div class="skeleton-header"> 
             <div class="skeleton-avatar"></div>
             <div class="skeleton-text-lines"> 
@@ -34,62 +36,109 @@ const skeletonBg = "rgba(255, 255, 255, 0.05)";
         </a>
       </div>
     </blockquote>
-    <script async src="//www.instagram.com/embed.js"></script>
   </div>
 </div>
 
+<script is:inline>
+  (function () {
+    function processInstagramEmbeds(attempt) {
+      const tries = attempt || 0;
+      const pending = document.querySelector('blockquote.instagram-media');
+      if (!pending) return;
+
+      if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === 'function') {
+        window.instgrm.Embeds.process();
+        return;
+      }
+
+      if (!document.querySelector('script[src*="instagram.com/embed.js"]')) {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.instagram.com/embed.js';
+        s.onload = function () {
+          if (window.instgrm && window.instgrm.Embeds) {
+            window.instgrm.Embeds.process();
+          }
+        };
+        document.head.appendChild(s);
+      }
+
+      if (tries < 20) {
+        setTimeout(function () {
+          processInstagramEmbeds(tries + 1);
+        }, 150);
+      }
+    }
+
+    if (!window.__indus3IgListenerAdded) {
+      window.__indus3IgListenerAdded = true;
+      document.addEventListener('astro:page-load', function () { processInstagramEmbeds(0); });
+      document.addEventListener('astro:after-swap', function () { processInstagramEmbeds(0); });
+    }
+    processInstagramEmbeds(0);
+  })();
+</script>
+
 <style>
   .reel-section {
-    margin: var(--space-6) 0;
+    margin: 0;
+    width: 100%;
   }
 
   .section-title {
     font-size: var(--font-size-2xl);
     font-weight: 800;
-    margin-bottom: var(--space-6);
-    color: white;
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
   }
 
   .reel-wrapper {
-    flex-direction: column;
     position: relative;
-    max-width: 540px;
+    width: 100%;
+    max-width: 336px;
     margin: 0 auto;
-    padding: var(--space-4);
+    padding: 0;
     border-radius: 12px;
-    /* CORTAMOS EL EXCESO: Solo mostramos la altura del video */
-    height: 480px; 
-    overflow: hidden; 
+    /* Recorta cabecera y pie de IG según la orientación elegida */
+    aspect-ratio: 336 / 365;
+    overflow: hidden;
     background: #000;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
   }
 
-  .instagram-media {
-    /* DESPLAZAMIENTO: Subimos el video para ocultar la cabecera de IG */
-    margin-top: -65px !important; 
+  .reel-wrapper.format-vertical {
+    aspect-ratio: 336 / 365;
+  }
+
+  .reel-wrapper.format-square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .reel-wrapper.format-horizontal {
+    aspect-ratio: 16 / 9;
+  }
+
+  .reel-wrapper :global(.instagram-media),
+  .reel-wrapper :global(iframe.instagram-media) {
+    margin-top: -58px !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
+    margin-bottom: 0 !important;
     width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
     border: none !important;
-  }
-
-  /* Ya no necesitamos la máscara ::after porque estamos recortando */
-  .reel-wrapper::after {
-    display: none;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #000 !important;
   }
 
   .glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .instagram-media {
-    margin: 0 !important;
-    width: 100% !important;
-    border: none !important;
-    background: #000 !important;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   /* Estilos del Esqueleto (Loading State) */

@@ -4,9 +4,8 @@ import HeaderSticky from "@components/headers/HeaderSticky.astro";
 import FooterThreeCols from "@components/footers/FooterThreeCols.astro";
 import Section from "@components/base/Section.astro";
 import Container from "@components/base/Container.astro";
-import {getBiografias} from "@stores/biografias.js";
+import { getBiografias } from "@stores/biografias.js";
 import SEO from "@components/seo/SEO.astro";
-import BodyTwoColumns from "@components/body/BodyTwoColumns.astro";
 import { redes } from "@stores/redes";
 import SpotifyPlayer from "@components/base/SpotifyPlayer.astro";
 import PersonSchema from "@components/seo/PersonSchema.astro";
@@ -16,7 +15,7 @@ import OrganizationSchema from "@components/seo/OrganizationSchema.astro";
 import InstagramReel from "@components/base/InstagramReel.astro";
 
 export async function getStaticPaths() {
-  const biografias = (await getBiografias()).filter(b => b.status !== 'draft');
+  const biografias = (await getBiografias()).filter((b) => b.status !== "draft");
   return biografias.map((bio) => ({
     params: { id: bio.id },
     props: { bio },
@@ -24,562 +23,1057 @@ export async function getStaticPaths() {
 }
 
 const { bio } = Astro.props;
-const { pathname, href } = Astro.url;
+const { href } = Astro.url;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || "https://indus3pro.com");
 
-const seoTitle = `${bio.name} - Biografía`;
-const seoDesc = bio?.description || `Conoce la trayectoria de ${bio.name}`;
-const bioType = bio.type?.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const bioType = (bio.type || "artista")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "");
 
-const base = import.meta.env.BASE_URL;
+const isGroup = bioType === "banda" || bioType === "duo" || bioType === "organizacion";
 
+// Párrafos normalizados
+const paragraphs = Array.isArray(bio.description)
+  ? bio.description.map((p) => String(p).trim()).filter(Boolean)
+  : bio.description
+    ? String(bio.description).split("\n").map((p) => p.trim()).filter(Boolean)
+    : [];
+
+// SEO Title y Meta Description limpios (string <= 155 caracteres)
+const plainSummary = paragraphs.join(" ").replace(/\s+/g, " ").trim();
+const autoSeoDesc =
+  plainSummary.length > 155
+    ? plainSummary.slice(0, 152).replace(/\s+\S*$/, "") + "..."
+    : plainSummary || `Conoce la biografía, trayectoria y éxitos de ${bio.name} en Indus3.`;
+
+const seoTitle = bio.seoTitle?.trim() || `${bio.name}: Biografía y Trayectoria | Indus3`;
+const seoDesc = bio.seoDescription?.trim() || autoSeoDesc;
+const mainImage = bio.squareImg || bio.bannerImg || "/indus3-logo.webp";
+
+// Arreglos limpios
 const cleanCanciones = (bio?.cancionesMasEscuchadas || [])
-  .map((s) => typeof s === "string" ? s.trim() : s)
-  .filter((s) => s !== "");
+  .map((s) => (typeof s === "string" ? s.trim() : ""))
+  .filter(Boolean);
 
 const cleanAwards = (bio?.awards || [])
-  .map((a) => typeof a === "string" ? a.trim() : a)
-  .filter((a) => a !== "");
+  .map((a) => (typeof a === "string" ? a.trim() : ""))
+  .filter(Boolean);
 
+const cleanGenres = Array.isArray(bio?.genre)
+  ? bio.genre.map((g) => String(g).trim()).filter(Boolean)
+  : bio?.genre
+    ? [String(bio.genre).trim()]
+    : [];
+
+const cleanMembers = Array.isArray(bio?.members)
+  ? bio.members.filter((m) => m && m.name && String(m.name).trim() !== "")
+  : [];
+
+const cleanGallery = Array.isArray(bio?.gallery)
+  ? bio.gallery.filter((img) => img && img.url && String(img.url).trim() !== "")
+  : [];
+
+const cleanFaqs = Array.isArray(bio?.faqs)
+  ? bio.faqs.filter((f) => f && f.question?.trim() && f.answer?.trim())
+  : [];
+
+const realName = bio.realName?.trim() || bio.alternateName?.trim() || "";
+const showSpotify =
+  typeof bio.showSpotify === "boolean"
+    ? bio.showSpotify && Boolean(bio.idSpotify)
+    : Boolean(bio.idSpotify);
+
+// Video y orientación (soporta MP4, YouTube normal/Short, Instagram Reel ID)
+const parseYouTubeId = (url = "") => {
+  const m = String(url).trim().match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/|live\/))([\w-]{11})/i);
+  return m ? m[1] : null;
+};
+const ytVideoId = parseYouTubeId(bio.instagramReelVideo);
+const hasVideo = Boolean(bio.instagramReelVideo || bio.instagramReelId || bio.imgVertical);
+const videoOrientation =
+  bio.videoOrientation ||
+  (ytVideoId ? (String(bio.instagramReelVideo).includes("/shorts/") ? "vertical" : "horizontal") : "vertical");
+const isHorizontalVideo = hasVideo && videoOrientation === "horizontal" && Boolean(bio.instagramReelVideo);
+const hasSidebarMedia = hasVideo && !isHorizontalVideo;
+
+const hasQuickFacts = Boolean(
+  realName ||
+  bio.foundingDate ||
+  bio.foundingLocation ||
+  cleanGenres.length > 0 ||
+  cleanMembers.length > 0 ||
+  cleanAwards.length > 0
+);
+
+const showSidebar = hasQuickFacts || hasSidebarMedia;
+
+// Schema FAQPage para Google Rich Snippets
+const faqSchema =
+  cleanFaqs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: cleanFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.question.trim(),
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.answer.trim(),
+          },
+        })),
+      }
+    : null;
 ---
 
-<MainLayout title={seoTitle}>
+<MainLayout title={seoTitle} canonical={canonicalUrl}>
   <Fragment slot="seo">
-    <SEO title={seoTitle} description={seoDesc} />
+    <SEO title={seoTitle} description={seoDesc} image={mainImage} canonical={canonicalUrl.href} />
     {bioType === "artista" ? (
-      <PersonSchema 
+      <PersonSchema
         name={bio.name}
-        description={bio.description}
-        image={bio.artistImg || bio.banner}
-        url={href}
-        genres={bio.genre}
+        alternateName={realName || undefined}
+        description={seoDesc}
+        image={mainImage}
+        url={canonicalUrl.href}
+        genres={cleanGenres}
         awards={cleanAwards}
-        birthPlace={bio.artistDetails?.[0]?.birthPlace}
-        birthDate={bio.artistDetails?.[0]?.birthDate}
-        height={bio.artistDetails?.[0]?.height}
+        birthPlace={bio.foundingLocation || undefined}
+        jobTitle={bio.jobTitle || "Artista Musical"}
       />
     ) : bioType === "organizacion" ? (
-      <OrganizationSchema 
+      <OrganizationSchema
         name={bio.name}
-        description={bio.description}
-        image={bio.image || bio.banner || bio.imagenPR}
-        url={href}
+        description={seoDesc}
+        image={mainImage}
+        url={canonicalUrl.href}
         foundingLocation={bio.foundingLocation || bio.lugarEvento}
         foundingDate={bio.foundingDate}
         awards={cleanAwards}
       />
-    ) : (bioType === "banda" || bioType === "duo") ? (
-      <MusicGroupSchema 
+    ) : bioType === "banda" || bioType === "duo" ? (
+      <MusicGroupSchema
         name={bio.name}
-        description={bio.description}
-        image={bio.image || bio.banner}
-        url={href}
-        genres={bio.genre}
+        description={seoDesc}
+        image={mainImage}
+        url={canonicalUrl.href}
+        genres={cleanGenres}
         awards={cleanAwards}
         foundingLocation={bio.foundingLocation}
         foundingDate={bio.foundingDate}
-        members={bio.members}
+        members={cleanMembers}
       />
     ) : bioType === "evento" ? (
-      <EventSchema 
+      <EventSchema
         name={bio.name}
-        description={bio.description}
+        description={seoDesc}
         startDate={bio.details?.eventDate || bio.fechaEvento}
         endDate={bio.details?.endDate || bio.fechaFinEvento}
-        url={href}
+        url={canonicalUrl.href}
         locationName={bio.details?.location || bio.lugarEvento}
         locationAddress={bio.details?.address || bio.direccionEvento}
-        image={bio.image || bio.banner || bio.imagenPR}
+        image={mainImage}
         organizerName={bio.details?.organizer || bio.organizador}
         offersUrl={bio.details?.ticketsUrl || bio.ticketsUrl}
       />
     ) : null}
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   </Fragment>
+
   <HeaderSticky slot="header" />
 
   <main class="bio-page">
+    <Section variant="compact" className="bio-section">
+      <Container variant="mid" flexDirection="column">
+        <div class="bio-container-inner">
+        <!-- Breadcrumb SEO -->
+        <nav class="bio-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Inicio</a>
+          <span>/</span>
+          <a href="/biografias/">Biografías</a>
+          <span>/</span>
+          <span aria-current="page">{bio.name}</span>
+        </nav>
 
-    <!-- 1. INTRODUCCIÓN: Artista y Descripción -->
-    <Section variant="compact" className="intro-section">
-      <Container variant="mid">
-        <div style="display: flex; flex-direction: column; gap: var(--space-4);">
-          {
-            (!bio.instagramReelId && !bio.instagramReelVideo && !bio.imgVertical)? (
-              <div class="intro-text">
-                <div class="intro-text-header">
-                    <div class="mini-img-container">
-                      <img src={bio.squareImg} alt={bio.name} class="artist-main-img" transition:name={`image-${bio.id}`} />
-                    </div>
-                    <div class="container-img-badge">
-                      <h1 class="artist-name" transition:name={`title-${bio.id}`}>{bio.name}</h1>
-                      <div class="bio-badge">{bio?.jobTitle?.toUpperCase()}</div>
-                    </div>
-                </div>
-                {
-                  bio?.relatedEventUrl && bio?.relatedEventName && (
-                    <div class="related-event-banner">
-                      <a href={bio.relatedEventUrl} class="event-link">
-                        🎟️ ¡No te pierdas su próximo evento: <strong>{bio.relatedEventName}</strong>! Conoce más detalles y adquiere tus entradas aquí. 🚀
-                      </a>
-                    </div>
-                  )
-                }
-                <div class="intro-text-history">
-                  <!-- <div class="intro-image-container">
-                    <img src={bio.artistImg} alt={bio.name} class="artist-main-img" transition:name={`image-${bio.id}`} />
-                    </div> -->
-                    <div class="bio-text-container">
-                      <h2>Biografía</h2>
-                      {
-                        Array.isArray(bio.description) ? (
-                          bio.description.map((parrafo) => (
-                            <p class="artist-description">{parrafo}</p>
-                          ))
-                        ) : (
-                          <p class="artist-description">{bio.description}</p>
-                        )
-                      }
-                    </div>
+        <!-- 1. HERO SUPERIOR -->
+        <header class="bio-hero glass-card">
+          <div class="bio-hero-left">
+            <div class="bio-avatar-ring">
+              <img
+                src={mainImage}
+                alt={bio.name}
+                class="bio-avatar-img"
+                transition:name={`image-${bio.id}`}
+              />
+            </div>
+            <div class="bio-hero-meta">
+              {bio.jobTitle && <span class="bio-badge">{bio.jobTitle.toUpperCase()}</span>}
+              <h1 class="bio-title" transition:name={`title-${bio.id}`}>{bio.name}</h1>
+              {(realName || bio.foundingLocation) && (
+                <p class="bio-subtitle">
+                  {[realName, bio.foundingLocation].filter(Boolean).join(" · ")}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {bio?.relatedEventUrl && bio?.relatedEventName && (
+            <a href={bio.relatedEventUrl} class="bio-event-pill">
+              <span class="pill-icon">🎟️</span>
+              <div>
+                <small>Próximo evento</small>
+                <strong>{bio.relatedEventName}</strong>
+              </div>
+              <span class="pill-arrow">→</span>
+            </a>
+          )}
+        </header>
+
+        <!-- 2. CUERPO PRINCIPAL RESPONSIVO (2 COL EN PC / 1 COL EN TABLET Y MOBILE) -->
+        <div class={`bio-layout ${showSidebar ? "has-sidebar" : "no-sidebar"}`}>
+          <!-- SIDEBAR (en Mobile/Tablet sube arriba del texto para mostrar Ficha Rápida primero) -->
+          {showSidebar && (
+            <aside class="bio-sidebar">
+              {hasQuickFacts && (
+                <div class="bio-card glass-card facts-card">
+                  <div class="facts-header">
+                    <h2 class="card-heading">Ficha Rápida</h2>
                   </div>
+                  <dl class="facts-list">
+                    {realName && (
+                      <div class="fact-item">
+                        <dt>Nombre real</dt>
+                        <dd>{realName}</dd>
+                      </div>
+                    )}
+                    {bio.foundingDate && (
+                      <div class="fact-item">
+                        <dt>{isGroup ? "Fundación" : "Inicio de carrera"}</dt>
+                        <dd>{bio.foundingDate}</dd>
+                      </div>
+                    )}
+                    {bio.foundingLocation && (
+                      <div class="fact-item">
+                        <dt>Origen</dt>
+                        <dd>{bio.foundingLocation}</dd>
+                      </div>
+                    )}
+                    {cleanMembers.length > 0 && (
+                      <div class="fact-item">
+                        <dt>Integrantes</dt>
+                        <dd>{cleanMembers.map((m) => `${m.name}${m.rol ? ` (${m.rol})` : ""}`).join(", ")}</dd>
+                      </div>
+                    )}
+                    {cleanAwards.length > 0 && (
+                      <div class="fact-item">
+                        <dt>Premios</dt>
+                        <dd>{cleanAwards.join(" · ")}</dd>
+                      </div>
+                    )}
+                    {cleanGenres.length > 0 && (
+                      <div class="fact-item">
+                        <dt>Género</dt>
+                        <dd class="genre-chips">
+                          {cleanGenres.map((g) => (
+                            <span class="genre-chip">{g}</span>
+                          ))}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
                 </div>
+              )}
 
-              <div class="details-list">
-                {
-                  bio?.alternateName && (
-                    <p class="info-text"><strong>Nombre Alternativo:</strong> {bio.alternateName}</p>
-                  )
-                }
-                {
-                  bio?.foundingDate && (
-                    <p class="info-text"><strong>Fecha de Fundación:</strong> {bio.foundingDate}</p>
-                  )
-                }
-                {
-                  bio?.foundingLocation && (
-                    <p class="info-text"><strong>Origen:</strong> {bio.foundingLocation}</p>
-                  )
-                }
-                {
-                  Array.isArray(bio?.members) && bio.members.length > 0 && (
-                    <p class="info-text"><strong>Integrantes:</strong> {bio.members.map(({name, rol}) => `${name} (${rol})`).join(", ")}</p>
-                  )
-                }
-                {
-                  cleanAwards.length > 0 && (
-                    <p class="info-text"><strong>Premios:</strong> {cleanAwards.join(", ")}</p>
-                  )
-                }
-            
-                {bio?.genre && bio?.genre?.length > 0 && (
-                  <div class="genre-container">
-                    <strong>Género:</strong> {Array.isArray(bio.genre) ? bio.genre.join(", ") : bio.genre}
+              {hasSidebarMedia && (
+                <div class="bio-card glass-card media-card">
+                  {ytVideoId ? (
+                    <div class={`video-frame orient-${videoOrientation}`}>
+                      <iframe
+                        src={`https://www.youtube.com/embed/${ytVideoId}`}
+                        title={`Video de ${bio.name}`}
+                        class="bio-video"
+                        style="border: 0;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : bio.instagramReelVideo ? (
+                    <div class={`video-frame orient-${videoOrientation}`}>
+                      <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                        poster={bio.videoPoster || undefined}
+                        class="bio-video"
+                      >
+                        <source src={bio.instagramReelVideo} type="video/mp4" />
+                        Tu navegador no soporta videos HTML5.
+                      </video>
+                    </div>
+                  ) : bio.instagramReelId ? (
+                    <InstagramReel
+                      instagramReelId={bio.instagramReelId}
+                      instagramReelTitle={bio.instagramReelTitle || ""}
+                      format={videoOrientation}
+                    />
+                  ) : (
+                    <div class="video-frame orient-vertical">
+                      <img src={bio.imgVertical} alt={bio.name} class="bio-video" />
+                    </div>
+                  )}
+                  <p class="see-more">
+                    <a href={redes.instagram} target="_blank" rel="noopener noreferrer">
+                      Ver más en @indus3pro →
+                    </a>
+                  </p>
+                </div>
+              )}
+            </aside>
+          )}
+
+          <!-- COLUMNA PRINCIPAL -->
+          <div class="bio-main-col">
+            <!-- Biografía -->
+            <article class="bio-card glass-card">
+              <h2 class="section-heading">Biografía</h2>
+              <div class="bio-prose">
+                {paragraphs.map((parrafo) => (
+                  <p>{parrafo}</p>
+                ))}
+              </div>
+            </article>
+
+            <!-- Video Horizontal (16:9) a ancho completo si aplica (MP4 o YouTube) -->
+            {isHorizontalVideo && (
+              <section class="bio-card glass-card">
+                <h2 class="section-heading">Video Destacado</h2>
+                <div class="video-frame orient-horizontal">
+                  {ytVideoId ? (
+                    <iframe
+                      src={`https://www.youtube.com/embed/${ytVideoId}`}
+                      title={`Video de ${bio.name}`}
+                      class="bio-video"
+                      style="border: 0;"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen
+                      loading="lazy"
+                    />
+                  ) : (
+                    <video
+                      controls
+                      playsinline
+                      preload="metadata"
+                      poster={bio.videoPoster || undefined}
+                      class="bio-video"
+                    >
+                      <source src={bio.instagramReelVideo} type="video/mp4" />
+                      Tu navegador no soporta videos HTML5.
+                    </video>
+                  )}
+                </div>
+              </section>
+            )}
+
+            <!-- Galería de Imágenes (Opcional) -->
+            {cleanGallery.length > 0 && (
+              <section class="bio-card glass-card">
+                <h2 class="section-heading">Galería de {bio.name}</h2>
+                <div class="bio-gallery-grid">
+                  {cleanGallery.map((img, idx) => (
+                    <button
+                      type="button"
+                      class="gallery-thumb"
+                      data-lightbox-src={img.url}
+                      data-lightbox-alt={img.alt || `${bio.name} - foto ${idx + 1}`}
+                      aria-label={`Ver imagen ampliada ${idx + 1} de ${bio.name}`}
+                    >
+                      <img
+                        src={img.url}
+                        alt={img.alt || `${bio.name} - foto ${idx + 1}`}
+                        loading="lazy"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <!-- Canciones Más Populares + Spotify Opcional -->
+            {(cleanCanciones.length > 0 || showSpotify) && (
+              <section class="bio-card glass-card">
+                <h2 class="section-heading">
+                  {cleanCanciones.length > 0
+                    ? `${cleanCanciones.length} Canciones más populares de ${bio.name}`
+                    : `Escucha a ${bio.name} en Spotify`}
+                </h2>
+
+                {cleanCanciones.length > 0 && (
+                  <ol class="songs-grid">
+                    {cleanCanciones.map((cancion, i) => (
+                      <li class="song-card">
+                        <span class="song-num">{String(i + 1).padStart(2, "0")}</span>
+                        <span class="song-title">{cancion}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+
+                {showSpotify && (
+                  <div class="spotify-wrap">
+                    <SpotifyPlayer
+                      idSpotify={bio.idSpotify}
+                      height={352}
+                      title={`Spotify de ${bio.name}`}
+                    />
                   </div>
                 )}
-              </div>
-            ) : (
-            <BodyTwoColumns flexDirection="column" sidebarLeft={true} gap="var(--space-4)">
-              <div slot="sidebar">
-                  {
-                    bio.instagramReelVideo ? (
-                      <div class="video-wrapper shadow-xl" slot="sidebar">
-                        <video controls loop playsinline class="my-reel">
-                          <source src={`${bio.instagramReelVideo}`} type="video/mp4" />
-                          Tu navegador no soporta videos.
-                        </video>
+              </section>
+            )}
+
+            <!-- Preguntas Frecuentes (FAQ SEO) -->
+            {cleanFaqs.length > 0 && (
+              <section class="bio-card glass-card">
+                <h2 class="section-heading">Preguntas Frecuentes sobre {bio.name}</h2>
+                <div class="faq-accordion">
+                  {cleanFaqs.map((faq, idx) => (
+                    <details class="faq-item" open={idx === 0}>
+                      <summary class="faq-question">
+                        <span>{faq.question}</span>
+                        <span class="faq-chevron" aria-hidden="true">▾</span>
+                      </summary>
+                      <div class="faq-answer">
+                        <p>{faq.answer}</p>
                       </div>
-                    ) : bio.instagramReelId ? (
-                      <InstagramReel instagramReelId={bio.instagramReelId} instagramReelTitle={bio.instagramReelTitle || "Instagram Reel"} />
-                    ) : (
-                      <div class="video-wrapper shadow-xl" slot="sidebar">
-                        <img src={`${bio.imgVertical}`} alt={bio.name} class="flyer-img" transition:name={`image-${bio.id}`} />
-                      </div>
-                    )
-                  }
-                <p class="see-more" style="color: var(--color-primary);">
-                  <a href={redes.instagram} target="_blank">Ver más contenido -> instagram/@indus3pro</a>
-                </p>
-              </div>
-                <div style="display: flex; flex-direction: column; gap: var(--space-4);">
-                    <div class="intro-text-header">
-                        <div class="mini-img-container">
-                          <img src={bio.squareImg} alt={bio.name} class="artist-main-img" transition:name={`image-${bio.id}`} />
-                        </div>
-                      <div class="container-img-badge">
-                        <h1 class="artist-name" transition:name={`title-${bio.id}`}>{bio.name}</h1>
-                        <div class="bio-badge">{bio?.jobTitle?.toUpperCase()}</div>
-                      </div>
-                    </div>
-                    {
-                      bio?.relatedEventUrl && bio?.relatedEventName && (
-                        <div class="related-event-banner">
-                          <a href={bio.relatedEventUrl} class="event-link">
-                            🎟️ ¡No te pierdas su próximo evento: <strong>{bio.relatedEventName}</strong>! Conoce más detalles y adquiere tus entradas aquí. 🚀
-                          </a>
-                        </div>
-                      )
-                    }
-                    <div class="intro-text-history">
-                     {/* <div class="intro-image-container">
-                        <img src={bio.artistImg} alt={bio.name} class="artist-main-img" transition:name={`image-${bio.id}`} />
-                      </div> */}
-                      <div class="bio-text-container">
-                        <h2>Biografía</h2>
-                        {
-                          Array.isArray(bio.description) ? (
-                            bio.description.map((parrafo) => (
-                              <p class="artist-description">{parrafo}</p>
-                            ))
-                          ) : (
-                            <p class="artist-description">{bio.description}</p>
-                          )
-                        }
-                      </div>
-                    </div>
-                  <div class="details-list">
-                    {
-                      bio?.alternateName && (
-                        <p class="info-text"><strong>Nombre Alternativo:</strong> {bio.alternateName}</p>
-                      )
-                    }
-                    {
-                      bio?.foundingDate && (
-                        <p class="info-text"><strong>Fecha de Fundación:</strong> {bio.foundingDate}</p>
-                      )
-                    }
-                    {
-                      bio?.birthPlace && (
-                        <p class="info-text"><strong>Lugar de Nacimiento:</strong> {bio.birthPlace}</p>
-                      )
-                    }
-                    {
-                      bio?.birthDate && (
-                        <p class="info-text"><strong>Fecha de Nacimiento:</strong> {bio.birthDate}</p>
-                      )
-                    }
-                    {
-                      bio?.foundingLocation && (
-                        <p class="info-text"><strong>Origen:</strong> {bio.foundingLocation}</p>
-                      )
-                    }
-                    {
-                      Array.isArray(bio?.members) && bio.members.length > 0 && (
-                        <p class="info-text"><strong>Integrantes:</strong> {bio.members.map(({name, rol}) => `${name} (${rol})`).join(", ")}</p>
-                      )
-                    }
-                    {
-                      cleanAwards.length > 0 && (
-                        <p class="info-text"><strong>Premios:</strong> {cleanAwards.join(", ")}</p>
-                      )
-                    }
-                    {bio?.genre && bio?.genre?.length > 0 && (
-                      <p class="info-text"><strong>Género:</strong> {Array.isArray(bio.genre) ? bio.genre.join(", ") : bio.genre}</p>
-                    )}
-                  </div>
+                    </details>
+                  ))}
                 </div>
-            </BodyTwoColumns>
-            )
-
-          }
-        <!-- Info De la Biografia -->
-        {
-          cleanCanciones.length > 0 && (
-
-          
-            <div style="display: flex; flex-direction: column; gap: var(--space-4);">
-
-          <h2 class="section-title">{cleanCanciones.length} Canciones más populares de {bio.name}</h2>
-          <ol>
-            {
-              cleanCanciones.map((cancion) => (
-                <li>
-                  {cancion}
-                </li>
-              ))
-            }
-          </ol>
-          {bio?.idSpotify && (
-                <div class="music-section glass">
-                  <div class="music-container">
-                    <SpotifyPlayer idSpotify={bio?.idSpotify} height={"100%"} title={`Spotify de ${bio.name}`} />
-                  </div>
-                </div>
-          )}
+              </section>
+            )}
           </div>
-          )}
-          <p >Si buscas la contratación de {bio.name} o una empresa de booking en Venezuela para tu próximo evento, en Indus3 te ofrecemos la solución integral. <a href="/contacto"><span>Contactanos</span></a></p>
+        </div>
+
+        <!-- 3. CTA DE BOOKING / CONTACTO -->
+        <section class="bio-cta glass-card">
+          <div class="bio-cta-text">
+            <h3>¿Quieres contratar a {bio.name} para tu próximo evento?</h3>
+            <p>
+              En Indus3 ofrecemos booking de artistas y producción integral de eventos en Venezuela y Latinoamérica.
+            </p>
+          </div>
+          <a href="/contacto" class="bio-cta-btn">Contáctanos →</a>
+        </section>
         </div>
       </Container>
     </Section>
   </main>
 
+  <!-- Lightbox Modal para la Galería -->
+  {cleanGallery.length > 0 && (
+    <div id="bioLightbox" class="bio-lightbox" aria-hidden="true">
+      <button type="button" id="bioLightboxClose" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+      <img id="bioLightboxImg" src="" alt="" />
+      <p id="bioLightboxCaption" class="lightbox-caption"></p>
+    </div>
+  )}
+
   <FooterThreeCols slot="footer" />
 </MainLayout>
 
+{cleanGallery.length > 0 && (
+  <script is:inline>
+    (function () {
+      function initBioLightbox() {
+        const modal = document.getElementById("bioLightbox");
+        const imgEl = document.getElementById("bioLightboxImg");
+        const capEl = document.getElementById("bioLightboxCaption");
+        const closeBtn = document.getElementById("bioLightboxClose");
+        if (!modal || !imgEl || modal.dataset.bound === "1") return;
+        modal.dataset.bound = "1";
+
+        const close = () => {
+          modal.classList.remove("open");
+          modal.setAttribute("aria-hidden", "true");
+        };
+
+        document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            imgEl.src = btn.getAttribute("data-lightbox-src") || "";
+            const alt = btn.getAttribute("data-lightbox-alt") || "";
+            imgEl.alt = alt;
+            if (capEl) capEl.textContent = alt;
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+          });
+        });
+
+        closeBtn?.addEventListener("click", close);
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) close();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") close();
+        });
+      }
+
+      document.addEventListener("astro:page-load", initBioLightbox);
+      initBioLightbox();
+    })();
+  </script>
+)}
+
 <style>
-  .bio-text-container{
-    display: flex;
-    flex-direction: column;
-  }
-  .artist-description {
-    font-size: var(--font-size-base);
-    line-height: 1.6;
-    margin: 0;
-  }
-  .container-img-badge{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    
-  }
   .bio-page {
     overflow-x: hidden;
+    --bio-card-bg: #ffffff;
+    --bio-card-border: rgba(15, 23, 42, 0.1);
+    --bio-card-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    --bio-subcard-bg: #f8fafc;
+    --bio-subcard-border: rgba(15, 23, 42, 0.09);
+    --bio-fact-divider: rgb(15 23 42 / 23%);
+    --bio-text-body: #334155;
+    --bio-text-muted: #64748b;
+    --bio-chip-bg: rgba(37, 99, 235, 0.1);
+    --bio-chip-border: rgba(37, 99, 235, 0.25);
+    --bio-chip-text: #1d4ed8;
+    --bio-pill-bg: rgba(37, 99, 235, 0.08);
+    --bio-pill-border: rgba(37, 99, 235, 0.3);
+    --bio-pill-label: #1d4ed8;
+    --bio-cta-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.08), #ffffff);
   }
 
-  .intro-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: var(--space-12);
+  :global(html.dark) .bio-page {
+    --bio-card-bg: rgba(255, 255, 255, 0.035);
+    --bio-card-border: rgba(255, 255, 255, 0.09);
+    --bio-card-shadow: none;
+    --bio-subcard-bg: rgba(255, 255, 255, 0.04);
+    --bio-subcard-border: rgba(255, 255, 255, 0.08);
+    --bio-fact-divider: rgba(255, 255, 255, 0.1);
+    --bio-text-body: rgba(255, 255, 255, 0.9);
+    --bio-text-muted: #94a3b8;
+    --bio-chip-bg: rgba(59, 130, 246, 0.18);
+    --bio-chip-border: rgba(59, 130, 246, 0.35);
+    --bio-chip-text: #bfdbfe;
+    --bio-pill-bg: rgba(37, 99, 235, 0.14);
+    --bio-pill-border: rgba(59, 130, 246, 0.45);
+    --bio-pill-label: #93c5fd;
+    --bio-cta-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(15, 23, 42, 0.6));
+  }
+
+  .bio-container-inner {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bio-breadcrumb {
+    display: flex;
     align-items: center;
-    padding-top: var(--space-8);
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--bio-text-muted);
+    margin-bottom: var(--space-4, 1rem);
+    flex-wrap: wrap;
+  }
+  .bio-breadcrumb a {
+    color: var(--bio-text-muted);
+    text-decoration: none;
+  }
+  .bio-breadcrumb a:hover {
+    color: var(--color-primary, #3b82f6);
   }
 
+  .glass-card {
+    background: var(--bio-card-bg);
+    border: 1px solid var(--bio-card-border);
+    box-shadow: var(--bio-card-shadow);
+    border-radius: 18px;
+    backdrop-filter: blur(16px);
+  }
+
+  /* Hero */
+  .bio-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .bio-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .bio-avatar-ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .bio-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bio-hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
   .bio-badge {
-    background: var(--color-primary);
-    color: white;
-    display: inline-block;
+    background: var(--color-primary, #2563eb);
+    color: #fff;
     padding: 4px 12px;
-    border-radius: var(--border-radius-full);
-    font-size: var(--font-size-xs);
+    border-radius: 999px;
+    font-size: 0.72rem;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.08em;
     width: fit-content;
   }
-
-  .related-event-banner {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--color-primary);
-    border-left: 4px solid var(--color-primary);
-    padding: var(--space-4) var(--space-6);
-    border-radius: var(--border-radius-md);
-    margin-top: var(--space-4);
-    margin-bottom: var(--space-2);
-    transition: transform 0.3s ease, background 0.3s ease;
-  }
-  .related-event-banner:hover {
-    transform: translateX(5px);
-    background: rgba(255, 255, 255, 0.08);
-  }
-  .event-link {
-    color: inherit;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: var(--font-size-base);
-  }
-  .event-link strong {
-    color: var(--color-primary);
-    font-weight: 800;
-  }
-
-  .genre{
-    background: var(--color-secondary);
-  }
-
-  .artist-name {
+  .bio-title {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
     font-weight: 900;
     line-height: 1.1;
   }
-  
-  .intro-text-header{
+  .bio-subtitle {
+    margin: 0;
+    color: var(--bio-text-muted);
+    font-size: 0.96rem;
+  }
+
+  .bio-event-pill {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
-    flex-direction: row;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--bio-pill-bg);
+    border: 1px solid var(--bio-pill-border);
+    color: var(--color-text);
+    text-decoration: none;
+    max-width: 340px;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .bio-event-pill:hover {
+    transform: translateY(-2px);
+    background: rgba(37, 99, 235, 0.18);
+  }
+  .bio-event-pill small {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--bio-pill-label);
+    font-weight: 700;
+  }
+  .bio-event-pill strong {
+    font-size: 0.9rem;
+    line-height: 1.3;
+    display: block;
+  }
+  .pill-icon { font-size: 1.3rem; }
+  .pill-arrow { font-size: 1.1rem; font-weight: 700; color: #60a5fa; }
+
+  /* Layout 2 columnas */
+  .bio-layout {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+  .bio-layout.has-sidebar {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+  .bio-layout.no-sidebar {
+    grid-template-columns: 1fr;
   }
 
-  .intro-text-history{
-    display: flex;
-    gap: var(--space-4);
-    align-items: flex-start;
-  }
-  
-  .mini-img-container{
-    min-width: 100px;
-    min-height: 100px;
-    max-width: 140px;
-    aspect-ratio:1/1;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 5px solid rgba(255,255,255,0.1);
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    
-  }
-  .artist-main-img{
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .artist-main-img {
-    width: 100%;
-    border-radius: var(--border-radius-2xl);
-    box-shadow: var(--shadow-2xl);
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .details-list {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction:column;
-    gap: var(--space-4);
-  }
-
-  .detail-card {
-    padding: var(--space-6);
-    flex: 1 1 250px;
-    border: 1px solid rgba(255,255,255,0.05);
-  }
-
-  .detail-card h3 {
-    font-size: var(--font-size-xl);
-    margin-bottom: var(--space-3);
-    color: var(--color-primary);
-  }
-
-  .detail-card ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .detail-card li {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-light);
-    margin-bottom: 4px;
-  }
-
-  .glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px);
-    border-radius: var(--border-radius-xl);
-  }
-
-  .music-section {
-    height: 100%;
-    padding: var(--space-4);
-    border: 1px solid rgba(255,255,255,0.1);
+  .bio-main-col {
+    order: 1;
     display: flex;
     flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+  }
+  .bio-sidebar {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 96px;
   }
 
-  .section-title {
-    font-size: var(--font-size-2xl);
+  .bio-card {
+    padding: 26px;
+  }
+  .section-heading {
+    margin: 0 0 16px;
+    font-size: 1.45rem;
+    font-weight: 800;
+  }
+  .card-heading {
+    margin: 0 0 14px;
+    font-size: 1.1rem;
     font-weight: 800;
   }
 
-  .section-title.centered {
-    text-align: center;
-    margin-bottom: var(--space-4);
-  }
-
-  .music-container{
+  /* Prosa */
+  .bio-prose {
     display: flex;
-    position:relative;
-    height: 550px;
-    width:100%;
+    flex-direction: column;
+    gap: 14px;
   }
-  .awards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(50%, 1fr));
-    gap: var(--space-6);
+  .bio-prose p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.78;
+    color: var(--bio-text-body);
   }
 
-  .award-item {
+  /* Ficha Rápida */
+  .facts-card {
+    padding: 0;
+    overflow: hidden;
+    border-top: 3px solid var(--color-primary, #3b82f6);
+  }
+  .facts-header {
+    padding: 14px 22px;
+    background: var(--bio-subcard-bg);
+    border-bottom: 1px solid var(--bio-subcard-border);
+  }
+  .facts-header .card-heading {
+    margin: 0;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text);
+  }
+  .facts-list {
+    margin: 0;
+    padding: 8px 22px 16px;
     display: flex;
-    align-items: center;
-    gap: var(--space-6);
-    padding: var(--space-8);
-    transition: transform 0.3s ease;
+    flex-direction: column;
   }
-
-  .award-item:hover {
-    transform: translateY(-5px);
-    background: rgba(255,255,255,0.06);
+  .fact-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--bio-fact-divider);
   }
-
-  .icon-box {
-    background: rgba(255, 255, 255, 0.05);
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
+  .fact-item:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+  .fact-item dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--bio-text-muted);
+    margin-bottom: 4px;
+  }
+  .fact-item dd {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--color-text);
+  }
+  .genre-chips {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .genre-chip {
+    background: var(--bio-chip-bg);
+    border: 1px solid var(--bio-chip-border);
+    color: var(--bio-chip-text);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
   }
 
-  .icon-box i {
-    color: var(--color-primary);
-    font-size: 1.25rem;
+  /* Video adaptativo */
+  .media-card {
+    padding: 12px;
   }
-
-  .video-wrapper {
-    max-width: 450px;
-    margin: 0 auto;
-    border-radius: 16px;
+  .video-frame {
+    width: 100%;
+    border-radius: 12px;
     overflow: hidden;
     background: #000;
     line-height: 0;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
   }
-
-  .my-reel {
+  .video-frame.orient-vertical {
+    max-width: 340px;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+  }
+  .video-frame.orient-square {
+    max-width: 340px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;
+  }
+  .video-frame.orient-horizontal {
     width: 100%;
-    height: auto;
+    aspect-ratio: 16 / 9;
   }
-
-  .see-more {
-    text-align: center;
-    font-size: var(--font-size-sm);
-    margin: var(--space-2);
-  }
-
-  /* .background{
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: -1;
-    height: 100vh;
-    width: 100%;
-  }
-
-  .background-image{
+  .bio-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-  } */
+    display: block;
+  }
+  .see-more {
+    text-align: center;
+    margin: 10px 0 0;
+    font-size: 0.85rem;
+  }
+  .see-more a {
+    color: var(--color-primary, #60a5fa);
+    text-decoration: none;
+    font-weight: 600;
+  }
 
-  @media (max-width: 1024px) {
-    .intro-grid {
+  /* Galería */
+  .bio-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+  }
+  .gallery-thumb {
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .gallery-thumb:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary, #3b82f6);
+  }
+  .gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Top Canciones */
+  .songs-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .song-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bio-subcard-bg);
+    border: 1px solid var(--bio-subcard-border);
+  }
+  .song-num {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-primary, #3b82f6);
+    font-variant-numeric: tabular-nums;
+  }
+  .song-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .spotify-wrap {
+    margin-top: 18px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* FAQs Acordeón */
+  .faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--bio-subcard-bg);
+    border: 1px solid var(--bio-subcard-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .faq-question {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--color-text);
+  }
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+  .faq-chevron {
+    color: var(--color-primary, #3b82f6);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+  .faq-answer {
+    padding: 0 18px 16px;
+    color: var(--bio-text-body);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+  .faq-answer p {
+    margin: 0;
+  }
+
+  /* CTA Booking */
+  .bio-cta {
+    margin-top: 24px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-color: var(--bio-pill-border);
+    background: var(--bio-cta-bg);
+  }
+  .bio-cta h3 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+    color: var(--color-text);
+  }
+  .bio-cta p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--bio-text-body);
+  }
+  .bio-cta-btn {
+    background: var(--color-primary, #2563eb);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .bio-cta-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
+
+  /* Lightbox */
+  .bio-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 24px;
+  }
+  .bio-lightbox.open {
+    display: flex;
+  }
+  .bio-lightbox img {
+    max-width: 92vw;
+    max-height: 80vh;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+  .lightbox-caption {
+    margin-top: 12px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+
+  /* Tablet y Mobile */
+  @media (max-width: 960px) {
+    .bio-layout.has-sidebar {
       grid-template-columns: 1fr;
+    }
+    .bio-sidebar {
+      order: 1;
+      position: static;
+    }
+    .bio-main-col {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bio-hero {
+      padding: 20px;
+      justify-content: center;
       text-align: center;
     }
-    .intro-text {
-      display: flex;
+    .bio-hero-left {
       flex-direction: column;
+      gap: 14px;
+    }
+    .bio-hero-meta {
       align-items: center;
     }
-    .details-list {
+    .bio-avatar-ring {
+      width: 96px;
+      height: 96px;
+    }
+    .bio-event-pill {
+      width: 100%;
+      max-width: none;
+      text-align: left;
+    }
+    .bio-card {
+      padding: 18px;
+    }
+    .bio-cta {
+      padding: 20px;
+      text-align: center;
       justify-content: center;
     }
-    .intro-image-container {
-      
-      max-width: 500px;
-      margin: 0 auto;
+    .bio-cta-btn {
+      width: 100%;
+      text-align: center;
     }
   }
 </style>

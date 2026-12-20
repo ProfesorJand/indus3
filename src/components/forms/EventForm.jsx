@@ -97,6 +97,7 @@ const EventForm = ({ eventToEdit = null, onSuccess }) => {
     fechasFunciones: buildInitialFunciones(eventToEdit),
     bloquesContenido: buildInitialBlocks(eventToEdit),
     artistas: Array.isArray(eventToEdit?.artistas) ? eventToEdit.artistas : [],
+    artistasTitulo: eventToEdit?.artistasTitulo || 'principal', // 'principal' | 'invitado' | 'lineup'
     imagenPR: eventToEdit?.imagenPR || eventToEdit?.imagenBanner || '',
     imagenBanner: eventToEdit?.imagenBanner || eventToEdit?.imagenPR || '',
     flyerEvento: eventToEdit?.flyerEvento || '',
@@ -494,6 +495,7 @@ const EventForm = ({ eventToEdit = null, onSuccess }) => {
       bloquesContenido: formData.bloquesContenido,
       fechasFunciones: cleanFunciones,
       artistas: formData.artistas,
+      artistasTitulo: formData.artistasTitulo || 'principal',
       imagenPR: formData.imagenPR.trim() || formData.imagenBanner.trim(),
       imagenBanner: formData.imagenBanner.trim() || formData.imagenPR.trim(),
       flyerEvento: formData.flyerEvento.trim(),
@@ -944,13 +946,23 @@ const EventForm = ({ eventToEdit = null, onSuccess }) => {
             <span className="ef-pill ef-pill-green">{formData.artistas.length} vinculado(s)</span>
           </div>
 
-          <input
-            type="text"
-            value={bioSearch}
-            onChange={(e) => setBioSearch(e.target.value)}
-            placeholder="🔍 Buscar artista por nombre..."
-            style={{ marginBottom: '12px' }}
-          />
+          <div className="ef-grid-2" style={{ marginBottom: '12px' }}>
+            <input
+              type="text"
+              value={bioSearch}
+              onChange={(e) => setBioSearch(e.target.value)}
+              placeholder="🔍 Buscar artista por nombre..."
+            />
+            <select
+              value={formData.artistasTitulo}
+              onChange={(e) => setFormData((prev) => ({ ...prev, artistasTitulo: e.target.value }))}
+              title="Cómo se titulará esta sección en la página del evento"
+            >
+              <option value="principal">Título: Sobre el Artista / Artistas Principales (ej: Farruko)</option>
+              <option value="invitado">Título: Artista(s) Invitado(s) (ej: VGS, BRESH)</option>
+              <option value="lineup">Título: Lineup / Talento Confirmado</option>
+            </select>
+          </div>
 
           <div className="ef-chips-wrap">
             {filteredBios.map((bio) => {

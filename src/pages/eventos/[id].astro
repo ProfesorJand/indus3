@@ -512,42 +512,56 @@ const faqSchema =
               )}
 
               <!-- ARTISTAS VINCULADOS DESDE BIOGRAFÍAS -->
-              {datosArtistas.length > 0 && (
+              {datosArtistas.length > 0 && (() => {
+                const modoTitulo = event.artistasTitulo || "principal";
+                const headingArtistas =
+                  modoTitulo === "invitado"
+                    ? (datosArtistas.length === 1 ? "Artista Invitado" : "Artistas Invitados")
+                    : modoTitulo === "lineup"
+                      ? "Lineup y Talento Confirmado"
+                      : (datosArtistas.length === 1 ? `Sobre ${datosArtistas[0].name}` : "Artistas Principales");
+                return (
                 <section class="ev-card">
-                  <h2 class="section-heading">
-                    {datosArtistas.length === 1 ? "Artista Invitado" : "Artistas Confirmados"}
-                  </h2>
+                  <h2 class="section-heading">{headingArtistas}</h2>
                   <div class="linked-artists-list">
                     {datosArtistas.map((artista) => {
                       const bioExcerpt = Array.isArray(artista.description)
                         ? artista.description[0] || ""
                         : artista.description || "";
-                      const shortBio = bioExcerpt.length > 160 ? bioExcerpt.slice(0, 157) + "..." : bioExcerpt;
+                      const shortBio = bioExcerpt.length > 180 ? bioExcerpt.slice(0, 177) + "..." : bioExcerpt;
                       return (
                         <div class="linked-artist-card">
-                          <div class="la-left">
-                            {artista.squareImg && (
-                              <img src={artista.squareImg} alt={artista.name} class="la-avatar" loading="lazy" />
-                            )}
-                            <div class="la-info">
-                              <h3>{artista.name}</h3>
-                              {(artista.foundingLocation || (artista.genre && artista.genre.length > 0)) && (
-                                <p class="la-meta">
-                                  {[artista.foundingLocation, ...(artista.genre || []).slice(0, 3)].filter(Boolean).join(" · ")}
-                                </p>
+                          <div class="la-header">
+                            <div class="la-identity">
+                              {artista.squareImg && (
+                                <img src={artista.squareImg} alt={artista.name} class="la-avatar" loading="lazy" />
                               )}
-                              {shortBio && <p class="la-desc">{shortBio}</p>}
+                              <div class="la-titles">
+                                <h3>{artista.name}</h3>
+                                {artista.foundingLocation && (
+                                  <span class="la-origin">📍 {artista.foundingLocation}</span>
+                                )}
+                                {Array.isArray(artista.genre) && artista.genre.length > 0 && (
+                                  <div class="la-genres">
+                                    {artista.genre.slice(0, 4).map((g) => (
+                                      <span class="la-genre-chip">{g}</span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
                             </div>
                           </div>
-                          <a href={`${base}biografias/${artista.id}/`} class="la-btn">
-                            Ver Biografía →
+                          {shortBio && <p class="la-desc">{shortBio}</p>}
+                          <a href={`${base}biografias/${artista.id}/`} class="la-link">
+                            Ver biografía de {artista.name} →
                           </a>
                         </div>
                       );
                     })}
                   </div>
                 </section>
-              )}
+                );
+              })()}
 
               <!-- PREGUNTAS FRECUENTES (FAQ ACORDEÓN) -->
               {cleanPreguntas.length > 0 && (
@@ -918,28 +932,117 @@ const faqSchema =
   .ev-videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 
   /* Artistas vinculados */
-  .linked-artists-list { display: flex; flex-direction: column; gap: 14px; }
+  .linked-artists-list { display: flex; flex-direction: column; gap: 16px; }
   .linked-artist-card {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    padding: 16px; border-radius: 14px;
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 20px; border-radius: 14px;
     background: var(--ev-subcard-bg); border: 1px solid var(--ev-subcard-border);
   }
-  .la-left { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 220px; }
-  .la-avatar { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--color-primary, #3b82f6); }
-  .la-info h3 { margin: 0 0 4px; font-size: 1.15rem; }
-  .la-meta { margin: 0 0 6px; font-size: 0.82rem; color: var(--color-primary, #3b82f6); font-weight: 600; }
-  .la-desc { margin: 0; font-size: 0.88rem; color: var(--ev-text-body); line-height: 1.5; }
-  .la-btn { background: var(--color-primary, #2563eb); color: #fff; padding: 9px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.86rem; white-space: nowrap; }
+  .la-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .la-identity { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 220px; }
+  .la-avatar {
+    width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    border: 2px solid var(--color-primary, #3b82f6);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+  .la-titles { display: flex; flex-direction: column; gap: 4px; }
+  .la-titles h3 { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.2; color: var(--color-text); }
+  .la-origin { font-size: 0.84rem; color: var(--ev-text-muted); font-weight: 500; }
+  .la-genres { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .la-genre-chip {
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: var(--color-primary, #3b82f6);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  :global(html.dark) .la-genre-chip { color: #93c5fd; }
+  .la-desc {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--ev-divider);
+    font-size: 0.9rem !important;
+    color: var(--ev-text-body) !important;
+    line-height: 1.62 !important;
+    text-align: left !important;
+  }
+  .la-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-primary, #2563eb);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    width: fit-content;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .la-link:hover {
+    text-decoration: underline;
+    transform: translateX(3px);
+  }
+  :global(html.dark) .la-link {
+    color: #60a5fa;
+  }
 
   /* FAQ */
-  .faq-accordion { display: flex; flex-direction: column; gap: 10px; }
-  .faq-item { background: var(--ev-subcard-bg); border: 1px solid var(--ev-subcard-border); border-radius: 12px; overflow: hidden; }
-  .faq-question { list-style: none; cursor: pointer; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; font-size: 0.98rem; color: var(--color-text); }
+  .faq-accordion { display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: var(--ev-subcard-bg);
+    border: 1px solid var(--ev-subcard-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .faq-item[open] {
+    border-color: rgba(59, 130, 246, 0.45);
+  }
+  .faq-question {
+    list-style: none; cursor: pointer; padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    font-weight: 700; font-size: 1.02rem; line-height: 1.4;
+    color: var(--color-text);
+    text-align: left !important;
+    transition: background 0.2s ease;
+  }
+  .faq-item[open] .faq-question {
+    background: rgba(59, 130, 246, 0.09);
+    border-bottom: 1px solid var(--ev-divider);
+    color: var(--color-primary, #2563eb);
+  }
+  :global(html.dark) .faq-item[open] .faq-question {
+    background: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
+  }
   .faq-question::-webkit-details-marker { display: none; }
-  .faq-chevron { color: var(--color-primary, #3b82f6); transition: transform 0.2s; }
+  .faq-chevron { color: var(--color-primary, #3b82f6); transition: transform 0.2s; font-size: 1.1rem; flex-shrink: 0; }
   .faq-item[open] .faq-chevron { transform: rotate(180deg); }
-  .faq-answer { padding: 0 18px 16px; color: var(--ev-text-body); font-size: 0.94rem; line-height: 1.65; display: flex; flex-direction: column; gap: 10px; }
-  .faq-answer p { margin: 0; }
+  .faq-answer {
+    padding: 16px 20px 18px;
+    background: #ffffff;
+    color: var(--ev-text-body);
+    font-size: 0.9rem;
+    line-height: 1.68;
+    display: flex; flex-direction: column; gap: 10px;
+    text-align: left !important;
+  }
+  :global(html.dark) .faq-answer {
+    background: rgba(0, 0, 0, 0.28);
+  }
+  .faq-answer p {
+    margin: 0;
+    font-size: 0.9rem !important;
+    line-height: 1.68 !important;
+    color: #111827 !important;
+    text-align: left !important;
+  }
+  :global(html.dark) .faq-answer p {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
 
   /* Patrocinadores */
   .sponsors-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; }

@@ -908,25 +908,41 @@ const faqSchema =
   .faq-accordion {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
   .faq-item {
     background: var(--bio-subcard-bg);
     border: 1px solid var(--bio-subcard-border);
     border-radius: 12px;
     overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .faq-item[open] {
+    border-color: rgba(59, 130, 246, 0.45);
   }
   .faq-question {
     list-style: none;
     cursor: pointer;
-    padding: 14px 18px;
+    padding: 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     font-weight: 700;
-    font-size: 0.98rem;
+    font-size: 1.02rem;
+    line-height: 1.4;
     color: var(--color-text);
+    text-align: left !important;
+    transition: background 0.2s ease;
+  }
+  .faq-item[open] .faq-question {
+    background: rgba(59, 130, 246, 0.09);
+    border-bottom: 1px solid var(--bio-fact-divider);
+    color: var(--color-primary, #2563eb);
+  }
+  :global(html.dark) .faq-item[open] .faq-question {
+    background: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
   }
   .faq-question::-webkit-details-marker {
     display: none;
@@ -935,18 +951,31 @@ const faqSchema =
     color: var(--color-primary, #3b82f6);
     transition: transform 0.2s ease;
     flex-shrink: 0;
+    font-size: 1.1rem;
   }
   .faq-item[open] .faq-chevron {
     transform: rotate(180deg);
   }
   .faq-answer {
-    padding: 0 18px 16px;
+    padding: 16px 20px 18px;
+    background: #ffffff;
     color: var(--bio-text-body);
-    font-size: 0.94rem;
-    line-height: 1.65;
+    font-size: 0.9rem;
+    line-height: 1.68;
+    text-align: left !important;
+  }
+  :global(html.dark) .faq-answer {
+    background: rgba(0, 0, 0, 0.28);
   }
   .faq-answer p {
     margin: 0;
+    font-size: 0.9rem !important;
+    line-height: 1.68 !important;
+    color: #111827 !important;
+    text-align: left !important;
+  }
+  :global(html.dark) .faq-answer p {
+    color: rgba(255, 255, 255, 0.9) !important;
   }
 
   /* CTA Booking */

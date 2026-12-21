@@ -1,756 +1,908 @@
 [
-  {
-    "id": "road-to-vgs",
-    "nombreEvento": "Road To VGS 2026",
-    "fechaEvento": "Jueves 25 de Julio 2026",
-    "descripcionEvento": "Es el circuito competitivo oficial venezolano que sirve como antesala al evento de GAMING, ESPORTS y COSPLAY más gande del país, el Venezuela Game Show",
-    "imagenBanner": "https://api.indus3pro.com/eventos/banners/lgaplay.webp",
-    "imagenPR": "https://api.indus3pro.com/eventos/banners/lgaplay.webp",
-    "aperturaPuertas": "",
-    "comienzoShow": "",
-    "lugarEvento": "Caracas, Venezuela",
-    "flyerEvento": "",
-    "patrocinadores": [],
-    "preguntas": [
-      {
-        "pregunta": "¿Qué es Road to VGS?",
-        "respuesta": "Es el circuito competitivo oficial venezolano que sirve como antesala al evento de GAMING, ESPORTS y COSPLAY más gande del país, el Venezuela Game Show\n\nEsencialmente, es la etapa donde los jugadores pasan de ser aficionados a competir en un entorno profesional para asegurar su lugar en el escenario principal de la VGS.\n\nPilares principales:\n\n1. El Filtro Competitivo\nA través de los Circuitos Nacionales organizados por LGAplay e Indus3, el Road to VGS reúne a los mejores talentos en distintas disciplinas para competir en ligas estructuradas. Para 2026, los juegos principales incluyen:\n\nLeague of Legends con la Spiritual Rift Series.\n\nValorant con la Spike Pro League\n\nCounter-Strike 2 con la (Star Pro League.\n\nMobile Legends: La gran incorporación de este año para el sector móvil.\n\n2. Profesionalización y Alcance\nNo es solo un torneo; es una plataforma de visibilidad. Las eliminatorias superaron el medio millón de visualizaciones y contó con más de 1.000 jugadores inscritos.\n\nEl objetivo es elevar el nivel de Esports de Venezuela: Brindar una estructura de liga profesional con casters, transmisiones de alta calidad y reglamentos oficiales.\n\nConectar con marcas: Servir de puente para que aliados como Movilnet_e y Golden conecten con la Generación Z y otros que se quieran sumar.\n\n3. El Camino a la Gran Final\nEl \"Road\" marca la cuenta regresiva. Los equipos que logran destacar en estas ligas son los que finalmente se enfrentarán en vivo durante los días del evento principal en Caracas, compitiendo por bolsas de premios.\n\nEn resumen, es la fase de ligas y clasificación nacional que define quiénes son los verdaderos profesionales que representarán a la comunidad gamer en la tarima del VGS."
-      },
-      {
-        "pregunta": "¿Dónde es el Road To VGS?",
-        "respuesta": "La fase de liga y ciruito nacional será online.\nLa final presencial será en Caracas - Venezuela."
-      },
-      {
-        "pregunta": "¿Cuándo es el Road to VGS?",
-        "respuesta": "La fase de ligas y circuitos nacionales arranca el Lunes 27 de Abril 2026.\nLa final presencial el Jueves 25 de Julio 2026"
-      },
-      {
-        "pregunta": "¿Qué (artistas/Equipos) se presentan/compiten?",
-        "respuesta": "Por definir"
-      },
-      {
-        "pregunta": "¿Quién hace el Road to VGS?",
-        "respuesta": "Es parte del [Venezuela Game Show](https://www.instagram.com/venezuelagameshow/) producido en asociación por [Indus3](https://www.instagram.com/indus3pro/) y [LGAPlay](https://www.instagram.com/lgaplay/)."
-      },
-      {
-        "pregunta": "¿Quién patrocina el Road To VGS?",
-        "respuesta": "Las marcas [Movilnet_e](https://www.instagram.com/movilnet_e/), Golden."
-      },
-      {
-        "pregunta": "¿Cómo y dónde compro las entradas al Road to VGS?",
-        "respuesta": "La etapa de ligas la puedes ver de forma gratuita por los canales de transmisión oficiales.\nLas finales presenciales están por definirse."
-      }
-    ],
-    "linkBiografia": "",
-    "restriccionesEdad": "",
-    "logisticaHigienicos": "",
-    "imagenTicketera": "https://api.indus3pro.com/eventos/banners/lgaplay.webp",
-    "imagenBiografia": "",
-    "quienEsArtista": "",
-    "mejoresCanciones": [
-      ""
-    ],
-    "historiaArtista": "",
-    "ventaEntradas": "",
-    "datosCuriosos": "",
-    "keywords": "road to vgs, eventos de juegos en linea venezuela, eventos de juegos online en venezuela, Esports Venezuela, Venezuela Game Show, Circuito competitivo en Venezuela",
-    "schemaActivo": false,
-    "schemaNombre": "",
-    "schemaDescripcion": "",
-    "schemaTipoFechaInicio": "completa",
-    "schemaFechaInicioVal": "",
-    "schemaHoraInicioVal": "",
-    "schemaTimezoneInicio": "-04:00",
-    "schemaTipoFechaFin": "completa",
-    "schemaFechaFinVal": "",
-    "schemaHoraFinVal": "",
-    "schemaTimezoneFin": "-04:00",
-    "schemaEventStatus": "EventScheduled",
-    "schemaAttendanceMode": "OfflineEventAttendanceMode",
-    "schemaPlaceName": "",
-    "schemaStreetAddress": "",
-    "schemaAddressLocality": "Caracas",
-    "schemaPostalCode": "1060",
-    "schemaAddressRegion": "Miranda",
-    "schemaAddressCountry": "VE",
-    "schemaImagen1x1": "",
-    "schemaImagen4x3": "",
-    "schemaImagen16x9": "",
-    "schemaOfferUrl": "",
-    "schemaOfferPrice": "",
-    "schemaOfferPriceCurrency": "USD",
-    "schemaOfferAvailability": "InStock",
-    "schemaOfferValidFrom": "",
-    "schemaPerformerType": "PerformingGroup",
-    "schemaPerformerName": "",
-    "schemaPerformers": [
-      {
-        "type": "PerformingGroup",
-        "name": "",
-        "sport": "",
-        "jobTitle": ""
-      }
-    ],
-    "schemaOrganizerName": "Indus3",
-    "schemaOrganizerUrl": "https://indus3pro.com",
-    "schemaOrganizers": [
-      {
-        "name": "Indus3",
-        "url": "https://indus3pro.com"
-      }
-    ],
-    "schemaFechaInicio": "",
-    "schemaFechaFin": "",
-    "imagenDespuesDescripcion": "",
-    "videoDespuesDescripcion": "https://api.indus3pro.com/eventos/imagenes/video-road-to-vgs-2026.mp4",
-    "status": "publicado"
-  },
-  {
-    "id": "dante",
-    "nombreEvento": "Dante Gebel - Presidante World Tour Despedida",
-    "fechaEvento": "Miercoles 3 y Jueves 4 de Junio 2026",
-    "descripcionEvento": "",
-    "imagenDespuesDescripcion": "",
-    "videoDespuesDescripcion": "",
-    "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-dante-gebel---presidente-world-tour-despedida.webp",
-    "imagenPR": "https://api.indus3pro.com/eventos/imagenes/pr-dante-gebel---presidente-world-tour-despedida.webp",
-    "aperturaPuertas": "",
-    "comienzoShow": "19:30",
-    "lugarEvento": "Aula Magna Universidad Central de Venezuela, Caracas, Venezuela",
-    "flyerEvento": "https://api.indus3pro.com/eventos/imagenes/flyer-dante-gebel---presidente-world-tour-despedida.webp",
-    "patrocinadores": [],
-    "preguntas": [
-      {
-        "pregunta": "¿Qué es Presidante World Tour Despedida 2026?",
-        "respuesta": "En este espectáculo, Dante Gebel comparte historias que van desde la risa hasta las lágrimas, abordando temas como la vida, el barrio, la muerte, la nostalgia y relatos cotidianos que nos llevan a reflexiones profundas del alma."
-      },
-      {
-        "pregunta": "¿Dónde se presenta Dante Gebel - Presidante World Tour Despedida 2026 en Venezuela?",
-        "respuesta": "Aula Magna Universidad Central de Venezuela, Caracas, Venezuela"
-      },
-      {
-        "pregunta": "¿Cúando es el Dante Gebel - Presidante World Tour Despedida 2026 en Venezuela?",
-        "respuesta": "Miercoles 3 y Jueves 4 de Junio 2026"
-      },
-      {
-        "pregunta": "¿Cómo y dónde compro las entradas al Presidante World Tour Despedida 2026?",
-        "respuesta": "Ya se encuentran agotadas las entradas al Presidante World Tour Despedida 2026 en Venezuela [tickets.liveri.com.ve](https://tickets.liveri.com.ve/main-event/6998acf784c5de49f345262d). Acá puedes encontrar otras opciones [ticketera presidantetour](https://presidantetour.com/)"
-      },
-      {
-        "pregunta": "¿Pueden ir menores de edad al Presidante World Tour Despedida 2026?",
-        "respuesta": "No se permite el ingreso a menores de 8 años."
-      }
-    ],
-    "linkBiografia": "",
-    "restriccionesEdad": "",
-    "logisticaHigienicos": "",
-    "imagenTicketera": "https://api.indus3pro.com/eventos/imagenes/ticketera-dante-gebel---presidente-world-tour-despedida.webp",
-    "imagenBiografia": "",
-    "quienEsArtista": "",
-    "mejoresCanciones": [
-      ""
-    ],
-    "historiaArtista": "",
-    "ventaEntradas": "https://presidantetour.com/",
-    "datosCuriosos": "",
-    "keywords": "Evento de Dante Gebel Presidante en Venezuela, Dante Gebel en Caracas, Dante Gebel 2026",
-    "schemaActivo": false,
-    "schemaNombre": "",
-    "schemaDescripcion": "",
-    "schemaTipoFechaInicio": "completa",
-    "schemaFechaInicioVal": "",
-    "schemaHoraInicioVal": "",
-    "schemaTimezoneInicio": "-04:00",
-    "schemaTipoFechaFin": "completa",
-    "schemaFechaFinVal": "",
-    "schemaHoraFinVal": "",
-    "schemaTimezoneFin": "-04:00",
-    "schemaEventStatus": "EventScheduled",
-    "schemaAttendanceMode": "OfflineEventAttendanceMode",
-    "schemaPlaceName": "",
-    "schemaStreetAddress": "",
-    "schemaAddressLocality": "Caracas",
-    "schemaPostalCode": "1060",
-    "schemaAddressRegion": "Miranda",
-    "schemaAddressCountry": "VE",
-    "schemaImagen1x1": "",
-    "schemaImagen4x3": "",
-    "schemaImagen16x9": "",
-    "schemaOfferUrl": "",
-    "schemaOfferPrice": "",
-    "schemaOfferPriceCurrency": "USD",
-    "schemaOfferAvailability": "InStock",
-    "schemaOfferValidFrom": "",
-    "schemaPerformerType": "PerformingGroup",
-    "schemaPerformerName": "",
-    "schemaPerformers": [
-      {
-        "type": "PerformingGroup",
-        "name": "",
-        "sport": "",
-        "jobTitle": ""
-      }
-    ],
-    "schemaOrganizerName": "Indus3",
-    "schemaOrganizerUrl": "https://indus3pro.com",
-    "schemaOrganizers": [
-      {
-        "name": "Indus3",
-        "url": "https://indus3pro.com"
-      }
-    ],
-    "schemaFechaInicio": "",
-    "schemaFechaFin": "",
-    "status": "publicado",
-    "esPasado": true
-  },
-  {
-    "id": "sanluis",
-    "nombreEvento": "SanLuis en Caracas / Venezuela 2026 – Aunque Sea Todo World Tour",
-    "fechaEvento": "24 de Novimienbre 2026",
-    "descripcionEvento": "SanLuis regresa a Caracas con el #AunqueSeaTodoWorldTour este próximo 24 de noviembre en el Teatro Teresa Carreño, en un concierto que promete reunir emoción, recuerdos y todas esas canciones que han acompañado a su público durante años. ✨\n\nSanti y Luigi volverán a encontrarse con sus fanáticos venezolanos en una noche especial donde sonarán éxitos como Se Acabó, Mis Ilusiones, Como Yo y muchos más, en un show pensado para cantar de principio a fin y vivir una experiencia inolvidable en vivo.",
-    "imagenDespuesDescripcion": "",
-    "videoDespuesDescripcion": "",
-    "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-aunque-sea-todo-world-tour---sanluis.webp",
-    "imagenPR": "https://api.indus3pro.com/eventos/imagenes/pr-aunque-sea-todo-world-tour---sanluis.webp",
-    "aperturaPuertas": "",
-    "comienzoShow": "",
-    "lugarEvento": "Teatro Teresa Carreño, Caracas, Venezuela",
-    "flyerEvento": "https://api.indus3pro.com/eventos/imagenes/flyer-aunque-sea-todo-world-tour---sanluis.webp",
-    "patrocinadores": [],
-    "preguntas": [
-      {
-        "pregunta": "¿Cuándo es el concierto de SanLuis en Caracas?",
-        "respuesta": "24 de Noviembre de 2026"
-      },
-      {
-        "pregunta": "¿Dónde será el concierto de SanLuis en Venezuela?",
-        "respuesta": "Teatro Teresa Carreño, Caracas, Venezuela."
-      },
-      {
-        "pregunta": "¿Cómo comprar entradas para SanLuis en Caracas?",
-        "respuesta": "Entradas disponibles en [ticketplate.com](https://ticketplate.com/checkout/san-luis-aunque-sea-todo-world-tour-Caracas-2611142000)\nInformación importante:\n-Hora de acceso: 7:00 pm\n-Inicio del show: 8:00 pm\n-Edad mínima permitida: 14 años",
-        "imagen": "",
-        "imagenes": [
-          "https://api.indus3pro.com/eventos/imagenes/pregunta-sanluis-en-caracas-2026--aunque-sea-todo-world-tour.webp",
-          "https://api.indus3pro.com/eventos/imagenes/vertical-sanluis-en-caracas-2026--aunque-sea-todo-world-tour.webp"
+    {
+        "sidebarVideoUrl": "",
+        "sidebarVideoOrientation": "vertical",
+        "sidebarVideoPoster": "",
+        "sidebarInstagramReelId": "",
+        "artistasTitulo": "principal",
+        "schemaActivo": true,
+        "schemaNombre": "Farruko \"RESURGE TOUR 2027\" Caracas - Venezuela",
+        "schemaDescripcion": "Farruko llega a la Terraza del CCCT en Caracas el 5 de junio de 2027 con RESURGE Tour 2027. Horarios, precios desde 66 EUR y detalles de entradas.",
+        "schemaFechaInicioVal": "2027-05-05",
+        "schemaFechaInicio": "2027-05-05T21:00:00-04:00",
+        "schemaFechaFinVal": "2027-05-05",
+        "schemaFechaFin": "2027-05-05T23:59:00-04:00",
+        "schemaEventStatus": "EventScheduled",
+        "schemaPlaceName": "Terraza del CCCT",
+        "schemaStreetAddress": "Avenida La Estancia, entre la Calle Ernesto Blohm y la Avenida Tamanaco, en la urbanización Chuao, Municipio Baruta/Chacao, Caracas, Venezuela · Caracas, Venezuela",
+        "schemaAddressLocality": "Caracas, Venezuela",
+        "schemaAddressCountry": "VE",
+        "schemaOfferUrl": "https://tuentradaweb.com/eventos/farruko/entradas?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf1CZtjSRKpF_BcvyJNGtxpdCkm5bQ5rPB6RX8irk8E6_fk9TbzW57zcCjtsA_aem_w_wGh91_SAHxTd0FkZoFUA",
+        "schemaOfferPrice": "66",
+        "schemaOfferPriceCurrency": "USD",
+        "schemaOfferAvailability": "InStock",
+        "schemaPerformers": [
+            {
+                "type": "Person",
+                "name": "Farruko"
+            }
         ],
-        "columnasImagenes": "2"
-      },
-      {
-        "pregunta": "¿Qué es el Aunque Sea Todo World Tour de SanLuis?",
-        "respuesta": "Es una gira del grupo musical SanLuis, con un itinerario que contempla 40 fechas confirmadas a través de más de 10 países, abarcando territorios en Latinoamérica, Estados Unidos y Europa."
-      },
-      {
-        "pregunta": "¿Quienes producen el evento de SanLuis Aunque Sea Todo World Tour en Caracas?",
-        "respuesta": "[Indus3](https://www.instagram.com/indus3pro/) y [Oz Shows](https://www.instagram.com/ozshows/).",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      }
-    ],
-    "linkBiografia": "",
-    "restriccionesEdad": "",
-    "logisticaHigienicos": "",
-    "imagenTicketera": "",
-    "imagenBiografia": "",
-    "quienEsArtista": "",
-    "mejoresCanciones": [
-      ""
-    ],
-    "historiaArtista": "",
-    "ventaEntradas": "https://ticketplate.com/checkout/san-luis-aunque-sea-todo-world-tour-Caracas-2611142000",
-    "datosCuriosos": "",
-    "keywords": "Sanluis en Venezuela, Sanluis en Caracas, Evento de Sanluis en Venezuela, Evento Sanluis, Sanluis Venezuela 2026, Sanluis Aunque Sea Todo World Tour, Sanluis en Teatro Teresa Carreño, Concierto Sanluis",
-    "schemaActivo": true,
-    "schemaNombre": "SanLuis en Caracas / Venezuela 2026 – Aunque Sea Todo World Tour",
-    "schemaDescripcion": "SanLuis regresa a Caracas con el #AunqueSeaTodoWorldTour este próximo 24 de noviembre en el Teatro Teresa Carreño, en un concierto que promete reunir emoción, recuerdos y todas esas canciones que han acompañado a su público durante años.",
-    "schemaTipoFechaInicio": "completa",
-    "schemaFechaInicioVal": "2026-11-24",
-    "schemaHoraInicioVal": "20:00",
-    "schemaTimezoneInicio": "-04:00",
-    "schemaTipoFechaFin": "completa",
-    "schemaFechaFinVal": "2026-11-24",
-    "schemaHoraFinVal": "22:30",
-    "schemaTimezoneFin": "-04:00",
-    "schemaEventStatus": "EventScheduled",
-    "schemaAttendanceMode": "OfflineEventAttendanceMode",
-    "schemaPlaceName": "Teatro Teresa Carreño",
-    "schemaStreetAddress": "Final Av Paseo Colón, Calle Las Artes, Nivel PB",
-    "schemaAddressLocality": "Caracas",
-    "schemaPostalCode": "1010",
-    "schemaAddressRegion": "Distrito Capital",
-    "schemaAddressCountry": "VE",
-    "schemaImagen1x1": "",
-    "schemaImagen4x3": "https://api.indus3pro.com/eventos/imagenes/pregunta-sanluis-en-caracas-2026--aunque-sea-todo-world-tour.webp",
-    "schemaImagen16x9": "https://api.indus3pro.com/eventos/imagenes/vertical-sanluis-en-caracas-2026--aunque-sea-todo-world-tour.webp",
-    "schemaOfferUrl": "https://ticketplate.com/checkout/san-luis-aunque-sea-todo-world-tour-Caracas-2611142000",
-    "schemaOfferPrice": "54",
-    "schemaOfferPriceCurrency": "EUR",
-    "schemaOfferAvailability": "PreOrder",
-    "schemaOfferValidFrom": "2026-05-18",
-    "schemaPerformerType": "PerformingGroup",
-    "schemaPerformerName": "",
-    "schemaPerformers": [
-      {
-        "type": "PerformingGroup",
-        "name": "SanLuis",
-        "sport": "",
-        "jobTitle": ""
-      }
-    ],
-    "schemaOrganizerName": "Indus3",
-    "schemaOrganizerUrl": "https://indus3pro.com",
-    "schemaOrganizers": [
-      {
-        "name": "Indus3",
-        "url": "https://indus3pro.com"
-      }
-    ],
-    "schemaFechaInicio": "2026-11-24T20:00:00-04:00",
-    "schemaFechaFin": "2026-11-24T22:30:00-04:00",
-    "status": "publicado"
-  },
-  {
-    "id": "greeicy",
-    "nombreEvento": "Greeicy en Caracas y Maracaibo / Venezuela 2026 – Candela World Tour",
-    "fechaEvento": "Sabado 24 y Domingo 25 de Octubre 2026",
-    "descripcionEvento": "Venezuela tendrá dos fechas en su gira mundial, así que pendientes que pronto inicia la venta de entradas y más sorpresas de lo que nos trae en está oportunidad nuestra consentida.",
-    "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp",
-    "imagenPR": "https://api.indus3pro.com/eventos/imagenes/banner-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp",
-    "aperturaPuertas": "",
-    "comienzoShow": "",
-    "lugarEvento": "Poliedro de Caracas y Palacio de los Eventos",
-    "flyerEvento": "https://api.indus3pro.com/eventos/imagenes/banner-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp",
-    "patrocinadores": [],
-    "preguntas": [
-      {
-        "pregunta": "¿Dónde y Cuándo es Greeicy Candela World Tour en Venezuela?",
-        "respuesta": "El 24 de Octubre del 2026, Poliedro de Caracas, Caracas, Venezuela.\nEl 25 de Octubre del 2026, Palacio de Eventos, Maracaibo, Venezuela.",
-        "imagenes": [
-          "https://api.indus3pro.com/eventos/imagenes/flyer-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp",
-          "https://api.indus3pro.com/eventos/imagenes/pregunta-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp"
+        "schemaOrganizerName": "Indus3",
+        "schemaOrganizerUrl": "https://indus3pro.com",
+        "id": "farruko-resurge-tour-2027",
+        "nombreEvento": "Farruko \"RESURGE TOUR 2027\" Caracas - Venezuela",
+        "fechaEvento": "Sabado 5 de Junio 2027",
+        "lugarEvento": "Terraza del CCCT, Caracas, Venezuela",
+        "aperturaPuertas": "17:00",
+        "comienzoShow": "21:00",
+        "descripcionEvento": "Caracas se prepara para recibir el regreso de Farruko con su gira «RESURGE TOUR 2027», una noche de música urbana y electrónica en vivo que tomará la Terraza del CCCT el próximo sábado 5 de junio de 2027. Con casi veinte años de carrera y una evolución artística que lo ha llevado a dominar distintos ritmos latinos, el artista puertorriqueño aterrizará en Venezuela con un montaje renovado pensado para recorrer todas las etapas de su repertorio.\n\nEl público caraqueño podrá disfrutar de un recorrido cargado de energía que combina himnos que marcaron generaciones como «Pepas», «Calma (Remix)», «6 AM», «Diles» y «Chillax» junto a su nueva etapa musical y lanzamientos recientes como «YAPAQUE». Las puertas abrirán a las 5:00 p. m. (17:00) para dar inicio al show principal a las 9:00 p. m. (21:00).",
+        "seoDescription": "Farruko llega a la Terraza del CCCT en Caracas el 5 de junio de 2027 con RESURGE Tour 2027. Horarios, precios desde 66 EUR y detalles de entradas.",
+        "keywords": "Farruko Caracas, Concierto Farruko Venezuela, Farruko en Venezuela, Farruko CCCT, evento Farruko, Entradas Farruko Caracas, Farruko Resurge Tour 2027, Resurge Tour 2027, Eventos Indus3",
+        "bloquesContenido": [
+            {
+                "type": "text",
+                "heading": "",
+                "text": "Caracas se prepara para recibir el regreso de Farruko con su gira «RESURGE TOUR 2027», una noche de música urbana y electrónica en vivo que tomará la Terraza del CCCT el próximo sábado 5 de junio de 2027. Con casi veinte años de carrera y una evolución artística que lo ha llevado a dominar distintos ritmos latinos, el artista puertorriqueño aterrizará en Venezuela con un montaje renovado pensado para recorrer todas las etapas de su repertorio.\n\nEl público caraqueño podrá disfrutar de un recorrido cargado de energía que combina himnos que marcaron generaciones como «Pepas», «Calma (Remix)», «6 AM», «Diles» y «Chillax» junto a su nueva etapa musical y lanzamientos recientes como «YAPAQUE». Las puertas abrirán a las 5:00 p. m. (17:00) para dar inicio al show principal a las 9:00 p. m. (21:00)."
+            }
         ],
-        "columnasImagenes": "2",
-        "imagen": ""
-      },
-      {
-        "pregunta": "¿Quienes producen el evento de Greeicy Candela World Tour en Venezuela?",
-        "respuesta": "[Indus3](https://www.instagram.com/indus3pro/), [Oz Shows](https://www.instagram.com/ozshows/), [Massivo](https://www.instagram.com/massivo_/) y [Daher Live](https://www.instagram.com/daherlive/).",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Cómo y dónde compro las entradas al concierto de Greeicy en Caracas y Maracaibo en Venezuela?",
-        "respuesta": "Caracas [tickets.liveri.com.ve](https://tickets.liveri.com.ve/tickets/6a1e4141d2e51ea331288a57)\nMaracaibo [MDTicket.com](https://www.mdticket.com/tienda/evento/greeicycandelaworldtour/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGn_0WDRfjxehiyGfRZfaLbdXAvhd8apS_a1kSnxCaavrUWFvfp6O0K0anngVo_aem_JleQELZI4pbH0jt6Y4BQLA)",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      }
-    ],
-    "linkBiografia": "",
-    "restriccionesEdad": "",
-    "logisticaHigienicos": "",
-    "imagenTicketera": "https://api.indus3pro.com/eventos/imagenes/banner-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp",
-    "imagenBiografia": "",
-    "quienEsArtista": "",
-    "mejoresCanciones": [
-      ""
-    ],
-    "historiaArtista": "",
-    "ventaEntradas": "",
-    "datosCuriosos": "",
-    "keywords": "Greeicy, Greeicy en Caracas, Evento Greeicy, Indus3 Greeicy",
-    "schemaActivo": false,
-    "schemaNombre": "",
-    "schemaDescripcion": "",
-    "schemaTipoFechaInicio": "completa",
-    "schemaFechaInicioVal": "",
-    "schemaHoraInicioVal": "",
-    "schemaTimezoneInicio": "-04:00",
-    "schemaTipoFechaFin": "completa",
-    "schemaFechaFinVal": "",
-    "schemaHoraFinVal": "",
-    "schemaTimezoneFin": "-04:00",
-    "schemaEventStatus": "EventScheduled",
-    "schemaAttendanceMode": "OfflineEventAttendanceMode",
-    "schemaPlaceName": "",
-    "schemaStreetAddress": "",
-    "schemaAddressLocality": "Caracas",
-    "schemaPostalCode": "1060",
-    "schemaAddressRegion": "Miranda",
-    "schemaAddressCountry": "VE",
-    "schemaImagen1x1": "",
-    "schemaImagen4x3": "",
-    "schemaImagen16x9": "",
-    "schemaOfferUrl": "",
-    "schemaOfferPrice": "",
-    "schemaOfferPriceCurrency": "USD",
-    "schemaOfferAvailability": "InStock",
-    "schemaOfferValidFrom": "",
-    "schemaPerformerType": "PerformingGroup",
-    "schemaPerformerName": "",
-    "schemaPerformers": [
-      {
-        "type": "PerformingGroup",
-        "name": "",
-        "sport": "",
-        "jobTitle": ""
-      }
-    ],
-    "schemaOrganizerName": "Indus3",
-    "schemaOrganizerUrl": "https://indus3pro.com",
-    "schemaOrganizers": [
-      {
-        "name": "Indus3",
-        "url": "https://indus3pro.com"
-      }
-    ],
-    "schemaFechaInicio": "",
-    "schemaFechaFin": "",
-    "imagenDespuesDescripcion": "",
-    "videoDespuesDescripcion": "",
-    "status": "publicado"
-  },
-  {
-    "id": "vgs",
-    "nombreEvento": "Venezuela Game Show 2026",
-    "fechaEvento": "16, 17 y 18 de Octubre 2026",
-    "descripcionEvento": "La 6ta edición del Venezuela Game Show",
-    "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-venezuela-game-show-2026.webp",
-    "imagenPR": "https://api.indus3pro.com/eventos/imagenes/banner-venezuela-game-show-2026.webp",
-    "aperturaPuertas": "",
-    "comienzoShow": "",
-    "lugarEvento": "Centro Comercial Parque Cerro Verde",
-    "flyerEvento": "",
-    "patrocinadores": [],
-    "preguntas": [
-      {
-        "pregunta": "¿Qué es el Venezuela Game Show?",
-        "respuesta": "El evento GAMER, ESPORTS & COSPLAY más grande de Venezuela.",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Donde es el Venezuela Game Show 2026?",
-        "respuesta": "Centro Comercial Parque Cerro Verde.",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Cúando es el Venezuela Game Show 2026?",
-        "respuesta": "16, 17 y 18 de Octubre 2026",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Quien hace/produce la Venezuela Game Show 2026?",
-        "respuesta": "[Indus3](https://www.instagram.com/indus3pro/) y [Daher Live](https://www.instagram.com/daherlive/).",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      }
-    ],
-    "linkBiografia": "",
-    "restriccionesEdad": "",
-    "logisticaHigienicos": "",
-    "imagenTicketera": "https://api.indus3pro.com/eventos/imagenes/banner-venezuela-game-show-2026.webp",
-    "imagenBiografia": "",
-    "quienEsArtista": "",
-    "mejoresCanciones": [
-      ""
-    ],
-    "historiaArtista": "",
-    "ventaEntradas": "",
-    "datosCuriosos": "",
-    "keywords": "Venezuela Game Show, Cosplay, VGS, VGS E6",
-    "schemaActivo": false,
-    "schemaNombre": "",
-    "schemaDescripcion": "",
-    "schemaTipoFechaInicio": "completa",
-    "schemaFechaInicioVal": "",
-    "schemaHoraInicioVal": "",
-    "schemaTimezoneInicio": "-04:00",
-    "schemaTipoFechaFin": "completa",
-    "schemaFechaFinVal": "",
-    "schemaHoraFinVal": "",
-    "schemaTimezoneFin": "-04:00",
-    "schemaEventStatus": "EventScheduled",
-    "schemaAttendanceMode": "OfflineEventAttendanceMode",
-    "schemaPlaceName": "",
-    "schemaStreetAddress": "",
-    "schemaAddressLocality": "Caracas",
-    "schemaPostalCode": "1060",
-    "schemaAddressRegion": "Miranda",
-    "schemaAddressCountry": "VE",
-    "schemaImagen1x1": "",
-    "schemaImagen4x3": "",
-    "schemaImagen16x9": "",
-    "schemaOfferUrl": "",
-    "schemaOfferPrice": "",
-    "schemaOfferPriceCurrency": "USD",
-    "schemaOfferAvailability": "InStock",
-    "schemaOfferValidFrom": "",
-    "schemaPerformerType": "PerformingGroup",
-    "schemaPerformerName": "",
-    "schemaPerformers": [
-      {
-        "type": "PerformingGroup",
-        "name": "",
-        "sport": "",
-        "jobTitle": ""
-      }
-    ],
-    "schemaOrganizerName": "Indus3",
-    "schemaOrganizerUrl": "https://indus3pro.com",
-    "schemaOrganizers": [
-      {
-        "name": "Indus3",
-        "url": "https://indus3pro.com"
-      }
-    ],
-    "schemaFechaInicio": "",
-    "schemaFechaFin": ""
-  },
-  {
-    "id": "bresh",
-    "nombreEvento": "BRESH Caracas Edición Especial Halloween",
-    "fechaEvento": "31 de Octubre 2026",
-    "descripcionEvento": "Edición Especial Halloween.",
-    "imagenDespuesDescripcion": "",
-    "videoDespuesDescripcion": "",
-    "videosAdicionales": [
-      {
-        "url": "https://api.indus3pro.com/eventos/imagenes/video-bresh-caracas-edicin-especial-halloween.mp4"
-      },
-      {
-        "url": "https://api.indus3pro.com/eventos/imagenes/video-bresh-caracas-edicin-especial-halloween-adicional-2.mp4"
-      }
-    ],
-    "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-bresh-caracas-edicin-especial-halloween.jpg",
-    "imagenPR": "https://api.indus3pro.com/eventos/imagenes/banner-bresh-caracas-edicin-especial-halloween.jpg",
-    "aperturaPuertas": "21:30",
-    "comienzoShow": "22:00",
-    "lugarEvento": "Caracas, Centro Comercial Parque Cerro Verde",
-    "flyerEvento": "https://api.indus3pro.com/eventos/imagenes/flyer-bresh-caracas-edicin-especial-halloween.jpg",
-    "patrocinadores": [],
-    "preguntas": [
-      {
-        "pregunta": "¿Qué es Bresh?",
-        "respuesta": "BRESH es mucho más que una fiesta. Es un movimiento que nació para vivir la música, disfrutar el momento y conectar con los demás sin prejuicios.\n\nLa idea es simple: conectar de verdad, sentirte parte de la comunidad y disfrutar en un espacio donde puedas ser tú mismo.\n\nTodo comenzó en Buenos Aires en 2016, como una fiesta que quería romper las reglas de cómo celebramos.\n\nY lo que empezó en Buenos Aires no tardó en convertirse en un fenómeno internacional.\n\nHoy BRESH está presente en más de 30 países, más de 200 ciudades y reúne a más de 8 millones de asistentes.\n\nPor eso BRESH no es solamente una noche de fiesta. Es una comunidad que sigue creciendo alrededor de la música y la libertad.",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Dónde es BRESH Caracas Edicion Especial Halloween?",
-        "respuesta": "Centro Comercial Parque Cerro Verde, Caracas, Venezuela.",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Cuándo es BRESH Caracas Edicion Especial Halloween?",
-        "respuesta": "El 31 de Ocubre 2026 , 10:00 PM.",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Dónde compro las entradas de BRESH Caracas Edicion Especial Halloween?",
-        "respuesta": "[tickets.liveri.com.ve](https://tickets.liveri.com.ve/event/6a8da96e156dc8ef7243ba8b)",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Quién hace BRESH Caracas Edicion Especial Halloween?",
-        "respuesta": "-[Indus3](https://www.instagram.com/indus3pro/)\n-[Oz shows](https://www.instagram.com/ozshows/)\n-Víctor Porfirio\n-Clock events",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      }
-    ],
-    "linkBiografia": "",
-    "restriccionesEdad": "18",
-    "logisticaHigienicos": "",
-    "imagenTicketera": "https://api.indus3pro.com/eventos/imagenes/banner-bresh-caracas-edicin-especial-halloween.jpg",
-    "imagenBiografia": "",
-    "quienEsArtista": "",
-    "mejoresCanciones": [
-      ""
-    ],
-    "historiaArtista": "",
-    "ventaEntradas": "https://tickets.liveri.com.ve/event/6a8da96e156dc8ef7243ba8b",
-    "datosCuriosos": "",
-    "keywords": "bresh, bresh venezuela, evento bresh en venezuela, ",
-    "schemaActivo": false,
-    "schemaNombre": "Bresh Caracas Edición Especial Halloween",
-    "schemaDescripcion": "",
-    "schemaTipoFechaInicio": "completa",
-    "schemaFechaInicioVal": "",
-    "schemaHoraInicioVal": "",
-    "schemaTimezoneInicio": "-04:00",
-    "schemaTipoFechaFin": "completa",
-    "schemaFechaFinVal": "",
-    "schemaHoraFinVal": "",
-    "schemaTimezoneFin": "-04:00",
-    "schemaEventStatus": "EventScheduled",
-    "schemaAttendanceMode": "OfflineEventAttendanceMode",
-    "schemaPlaceName": "Centro Comercial Parque Cerro Verde",
-    "schemaStreetAddress": "en la subida de Los Naranjos del Cafetal, Municipio El Hatillo, Caracas, Venezuela",
-    "schemaAddressLocality": "Caracas",
-    "schemaPostalCode": "1060",
-    "schemaAddressRegion": "Miranda",
-    "schemaAddressCountry": "VE",
-    "schemaImagen1x1": "",
-    "schemaImagen4x3": "",
-    "schemaImagen16x9": "",
-    "schemaOfferUrl": "",
-    "schemaOfferPrice": "",
-    "schemaOfferPriceCurrency": "USD",
-    "schemaOfferAvailability": "InStock",
-    "schemaOfferValidFrom": "",
-    "schemaPerformerType": "PerformingGroup",
-    "schemaPerformerName": "",
-    "schemaPerformers": [
-      {
-        "type": "Person",
-        "name": "",
-        "sport": "",
-        "jobTitle": ""
-      }
-    ],
-    "schemaOrganizerName": "Indus3",
-    "schemaOrganizerUrl": "https://indus3pro.com",
-    "schemaOrganizers": [
-      {
-        "name": "Indus3",
-        "url": "https://indus3pro.com"
-      }
-    ],
-    "schemaFechaInicio": "",
-    "schemaFechaFin": "",
-    "status": "publicado",
-    "linksInstagram": [
-      "https://www.instagram.com/p/DdROnrZRtvp/",
-      "https://www.instagram.com/p/Ddlls2KxMU9/"
-    ],
-    "linkInstagram": "https://www.instagram.com/p/DdROnrZRtvp/",
-    "oculto": false
-  },
-  {
-    "id": "the-tenors",
-    "nombreEvento": "The Tenors en Caracas / Venezuela 2026 - Season of Hope",
-    "fechaEvento": "15 de Diciembre del 2026",
-    "descripcionEvento": "El aclamado cuarteto vocal The Tenors aterrizará en la capital venezolana para presentar su gira “Season of Hope”, un evento inolvidable que cerrará por todo lo alto la agenda de conciertos del 2026 trayendo la navidad al Teatro Teresa Carreño. Una oportunidad única para compartir en familia, celebrar las fiestas y regalarse una experiencia artística de nivel internacional.",
-    "imagenDespuesDescripcion": "https://api.indus3pro.com/eventos/imagenes/vertical-the-tenors-en-caracas--venezuela-2026---season-of-hope.jpg",
-    "videoDespuesDescripcion": "",
-    "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-the-tenors-en-caracas--venezuela-2026---season-of-hope.jpg",
-    "imagenPR": "https://api.indus3pro.com/eventos/imagenes/banner-the-tenors-en-caracas--venezuela-2026---season-of-hope.jpg",
-    "aperturaPuertas": "19:00",
-    "comienzoShow": "19:30",
-    "lugarEvento": "Teatro Teresa Carreño, Caracas, Venezuela",
-    "flyerEvento": "https://api.indus3pro.com/eventos/imagenes/flyer-the-tenors-en-caracas--venezuela-2026---season-of-hope.jpg",
-    "patrocinadores": [],
-    "preguntas": [
-      {
-        "pregunta": "¿Qué es The Tenors Season of Hope?",
-        "respuesta": "Con sus potentes canciones, armonías excepcionales y un encanto innegable, The\nTenors transportarán al público en un viaje musical a través de entrañables clásicos\nnavideños, inspiradoras canciones originales y temas favoritos de la temporada. La gira\n“Season of Hope” celebra las tradiciones que nos unen, ofreciendo una velada llena de\ncalidez, risas y alegría para disfrutar en familia, con amigos y seres queridos, capturando\nla verdadera magia de la época.",
-        "imagenes": [],
-        "columnasImagenes": "1",
-        "imagen": ""
-      },
-      {
-        "pregunta": "¿Donde es The Tenors Season of Hope?",
-        "respuesta": "Teatro Teresa Carreño, Caracas, Venezuela",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Cúando es el The Tenors Season of Hope?",
-        "respuesta": "15 de Diciembre del 2026",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      },
-      {
-        "pregunta": "¿Donde comprar las entradas de The Tenors Season of Hope?",
-        "respuesta": "[https://tickets.liveri.com.ve](https://tickets.liveri.com.ve/event/6aaaeda70fdb88afab1a19f6)",
-        "imagenes": [],
-        "columnasImagenes": "1"
-      }
-    ],
-    "linkBiografia": "",
-    "restriccionesEdad": "",
-    "logisticaHigienicos": "",
-    "imagenTicketera": "",
-    "imagenBiografia": "",
-    "quienEsArtista": "",
-    "mejoresCanciones": [
-      ""
-    ],
-    "historiaArtista": "",
-    "ventaEntradas": "https://tickets.liveri.com.ve/event/6aaaeda70fdb88afab1a19f6",
-    "datosCuriosos": "",
-    "keywords": "The Tenors, The Tenors Caracas, The Tenors Venezuela, The Tenors Season of Hope, The Tenors Teatro Teresa Carreño, The Tenors 2026",
-    "schemaActivo": false,
-    "schemaNombre": "",
-    "schemaDescripcion": "",
-    "schemaTipoFechaInicio": "completa",
-    "schemaFechaInicioVal": "",
-    "schemaHoraInicioVal": "",
-    "schemaTimezoneInicio": "-04:00",
-    "schemaTipoFechaFin": "completa",
-    "schemaFechaFinVal": "",
-    "schemaHoraFinVal": "",
-    "schemaTimezoneFin": "-04:00",
-    "schemaEventStatus": "EventScheduled",
-    "schemaAttendanceMode": "OfflineEventAttendanceMode",
-    "schemaPlaceName": "",
-    "schemaStreetAddress": "",
-    "schemaAddressLocality": "Caracas",
-    "schemaPostalCode": "1060",
-    "schemaAddressRegion": "Miranda",
-    "schemaAddressCountry": "VE",
-    "schemaImagen1x1": "",
-    "schemaImagen4x3": "",
-    "schemaImagen16x9": "",
-    "schemaOfferUrl": "",
-    "schemaOfferPrice": "",
-    "schemaOfferPriceCurrency": "USD",
-    "schemaOfferAvailability": "InStock",
-    "schemaOfferValidFrom": "",
-    "schemaPerformerType": "PerformingGroup",
-    "schemaPerformerName": "",
-    "schemaPerformers": [
-      {
-        "type": "PerformingGroup",
-        "name": "",
-        "sport": "",
-        "jobTitle": ""
-      }
-    ],
-    "schemaOrganizerName": "Indus3",
-    "schemaOrganizerUrl": "https://indus3pro.com",
-    "schemaOrganizers": [
-      {
-        "name": "Indus3",
-        "url": "https://indus3pro.com"
-      }
-    ],
-    "schemaFechaInicio": "",
-    "schemaFechaFin": "",
-    "status": "publicado"
-  },
-  {
-    "id": "__indus3_news_ticker__",
-    "nombreEvento": "__indus3_news_ticker__",
-    "status": "draft",
-    "oculto": true,
-    "newsData": {
-      "enabled": true,
-      "items": [
-        {
-          "id": "1",
-          "text": "¡Ya están disponibles las entradas para The Tenors en Caracas Season of Hope!",
-          "url": "https://tickets.liveri.com.ve/event/6aaaeda70fdb88afab1a19f6",
-          "openInNewTab": true,
-          "enabled": true
-        }
-      ],
-      "speed": "slow"
+        "fechasFunciones": [
+            {
+                "fechaISO": "2027-05-05",
+                "fechaTexto": "Sabado 5 de Junio 2027",
+                "horaApertura": "17:00",
+                "horaShow": "21:00",
+                "lugar": "Terraza del CCCT",
+                "ciudad": "Caracas, Venezuela",
+                "linkEntradas": "https://tuentradaweb.com/eventos/farruko/entradas?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf1CZtjSRKpF_BcvyJNGtxpdCkm5bQ5rPB6RX8irk8E6_fk9TbzW57zcCjtsA_aem_w_wGh91_SAHxTd0FkZoFUA",
+                "agotado": false
+            }
+        ],
+        "artistas": [
+            "farruko"
+        ],
+        "imagenBanner": "https://api.indus3pro.com/eventos/galeria/farruko-resurge-tour-2027/1797774960_Farruko-portada-horizontal.webp",
+        "imagenPR": "https://api.indus3pro.com/eventos/galeria/farruko-resurge-tour-2027/1797774960_Farruko-portada-horizontal.webp",
+        "flyerEvento": "https://api.indus3pro.com/eventos/galeria/farruko-resurge-tour-2027/1797774821_Farruko-llega-a-Caracas-con-su-Resurge-Tour-2027El-cono-puertorriqueo-se-presentar-el-5-de.webp",
+        "imagenTicketera": "",
+        "ventaEntradas": "https://tuentradaweb.com/eventos/farruko/entradas?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf1CZtjSRKpF_BcvyJNGtxpdCkm5bQ5rPB6RX8irk8E6_fk9TbzW57zcCjtsA_aem_w_wGh91_SAHxTd0FkZoFUA",
+        "imagenDespuesDescripcion": "",
+        "videoDespuesDescripcion": "",
+        "videosAdicionales": [],
+        "patrocinadores": [],
+        "preguntas": [
+            {
+                "pregunta": "¿Cuándo y a qué hora es el concierto de Farruko en Caracas?",
+                "respuesta": "El concierto de Farruko «RESURGE TOUR 2027» se celebrará el sábado 5 de junio de 2027. La apertura de puertas será a las 17:00 hrs (5:00 p. m.) y el inicio del show está programado para las 21:00 hrs (9:00 p. m.).",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Dónde se realizará Farruko RESURGE TOUR 2027 en Venezuela?",
+                "respuesta": "El evento tendrá lugar en la Terraza del CCCT, ubicada en la Avenida La Estancia, entre la Calle Ernesto Blohm y la Avenida Tamanaco, urbanización Chuao, Caracas, Venezuela.",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Cuánto cuestan las entradas para Farruko en Caracas 2027?",
+                "respuesta": "Las entradas para el concierto de Farruko en la Terraza del CCCT tienen un precio desde 66 EUR (sujeto a localidad, disponibilidad y cargos de la ticketera oficial).",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Qué canciones cantará Farruko en el RESURGE TOUR 2027?",
+                "respuesta": "El espectáculo repasa las distintas etapas de su trayectoria, incluyendo éxitos globales como «Pepas», «Calma (Remix)», «6 AM», «Diles» y «Chillax», además de su nueva propuesta musical y temas recientes como «YAPAQUE».",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Existen restricciones de edad para asistir al concierto de Farruko en el CCCT?",
+                "respuesta": "Las políticas de acceso para menores de edad y zonas VIP están sujetas a las condiciones de la producción y de la ticketera oficial. Se recomienda verificar el requisito de edad antes de realizar la compra y, en caso de menores, asistir acompañados por un representante legal con documento de identidad.",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            }
+        ],
+        "restriccionesEdad": "",
+        "logisticaHigienicos": "",
+        "esPasado": false,
+        "oculto": false,
+        "status": "publicado",
+        "createdAt": "2026-12-20 07:04:15",
+        "updatedAt": "2026-12-21 11:45:55"
+    },
+    {
+        "linkBiografia": "",
+        "imagenBiografia": "",
+        "quienEsArtista": "",
+        "historiaArtista": "",
+        "datosCuriosos": "",
+        "mejoresCanciones": [
+            ""
+        ],
+        "sidebarVideoUrl": "https://api.indus3pro.com/eventos/videos/verticales/1797705145_Indus3-Producciones-Show-Network-y-Oz-Shows-lograron-histrico-triple-encuentro-de-San-Luis-en-.mp4",
+        "sidebarVideoOrientation": "vertical",
+        "sidebarVideoPoster": "https://api.indus3pro.com/eventos/videos/verticales/1797705145_Indus3-Producciones-Show-Network-y-Oz-Shows-lograron-histrico-triple-encuentro-de-San-Luis-en-_thumb.jpg",
+        "sidebarInstagramReelId": "",
+        "schemaActivo": true,
+        "schemaNombre": "SanLuis en Caracas / Venezuela 2026 – Aunque Sea Todo World Tour",
+        "schemaDescripcion": "SanLuis regresa a Caracas con el #AunqueSeaTodoWorldTour este próximo 24 de noviembre en el Teatro Teresa Carreño, en un concierto que promete reunir emoci",
+        "schemaTipoFechaInicio": "completa",
+        "schemaFechaInicioVal": "2026-11-24",
+        "schemaHoraInicioVal": "20:00",
+        "schemaTimezoneInicio": "-04:00",
+        "schemaTipoFechaFin": "completa",
+        "schemaFechaFinVal": "2026-11-24",
+        "schemaHoraFinVal": "22:30",
+        "schemaTimezoneFin": "-04:00",
+        "schemaEventStatus": "EventScheduled",
+        "schemaAttendanceMode": "OfflineEventAttendanceMode",
+        "schemaPlaceName": "Teatro Teresa Carreño, Caracas, Venezuela",
+        "schemaStreetAddress": "Final Av Paseo Colón, Calle Las Artes, Nivel PB",
+        "schemaAddressLocality": "Caracas",
+        "schemaPostalCode": "1010",
+        "schemaAddressRegion": "Distrito Capital",
+        "schemaAddressCountry": "VE",
+        "schemaImagen1x1": "",
+        "schemaImagen4x3": "https://api.indus3pro.com/eventos/imagenes/pregunta-sanluis-en-caracas-2026--aunque-sea-todo-world-tour.webp",
+        "schemaImagen16x9": "https://api.indus3pro.com/eventos/imagenes/vertical-sanluis-en-caracas-2026--aunque-sea-todo-world-tour.webp",
+        "schemaOfferUrl": "https://ticketplate.com/checkout/san-luis-aunque-sea-todo-world-tour-Caracas-2611142000",
+        "schemaOfferPrice": "54",
+        "schemaOfferPriceCurrency": "EUR",
+        "schemaOfferAvailability": "PreOrder",
+        "schemaOfferValidFrom": "2026-05-18",
+        "schemaPerformerType": "PerformingGroup",
+        "schemaPerformerName": "",
+        "schemaPerformers": [
+            {
+                "type": "PerformingGroup",
+                "name": "SanLuis",
+                "sport": "",
+                "jobTitle": ""
+            }
+        ],
+        "schemaOrganizerName": "Indus3",
+        "schemaOrganizerUrl": "https://indus3pro.com",
+        "schemaOrganizers": [
+            {
+                "name": "Indus3",
+                "url": "https://indus3pro.com"
+            }
+        ],
+        "schemaFechaInicio": "2026-11-24T20:00:00-04:00",
+        "schemaFechaFin": "2026-11-24T23:59:00-04:00",
+        "id": "sanluis",
+        "nombreEvento": "SanLuis en Caracas / Venezuela 2026 – Aunque Sea Todo World Tour",
+        "fechaEvento": "24, 25 y 26 de Noviembre de 2026",
+        "lugarEvento": "Teatro Teresa Carreño, Caracas, Venezuela, Caracas",
+        "aperturaPuertas": "",
+        "comienzoShow": "",
+        "descripcionEvento": "SanLuis regresa a Caracas con el #AunqueSeaTodoWorldTour este próximo 24 de noviembre en el Teatro Teresa Carreño, en un concierto que promete reunir emoción, recuerdos y todas esas canciones que han acompañado a su público durante años. ✨\n\nSanti y Luigi volverán a encontrarse con sus fanáticos venezolanos en una noche especial donde sonarán éxitos como Se Acabó, Mis Ilusiones, Como Yo y muchos más, en un show pensado para cantar de principio a fin y vivir una experiencia inolvidable en vivo.",
+        "seoDescription": "",
+        "keywords": "Sanluis en Venezuela, Sanluis en Caracas, Evento de Sanluis en Venezuela, Evento Sanluis, Sanluis Venezuela 2026, Sanluis Aunque Sea Todo World Tour, Sanluis en Teatro Teresa Carreño, Concierto Sanluis",
+        "bloquesContenido": [
+            {
+                "type": "text",
+                "heading": "",
+                "text": "SanLuis regresa a Caracas con el #AunqueSeaTodoWorldTour este próximo 24 de noviembre en el Teatro Teresa Carreño, en un concierto que promete reunir emoción, recuerdos y todas esas canciones que han acompañado a su público durante años. ✨\n\nSanti y Luigi volverán a encontrarse con sus fanáticos venezolanos en una noche especial donde sonarán éxitos como Se Acabó, Mis Ilusiones, Como Yo y muchos más, en un show pensado para cantar de principio a fin y vivir una experiencia inolvidable en vivo."
+            }
+        ],
+        "fechasFunciones": [
+            {
+                "fechaISO": "2026-11-24",
+                "fechaTexto": "24, 25 y 26 de Noviembre de 2026",
+                "horaApertura": "",
+                "horaShow": "",
+                "lugar": "Teatro Teresa Carreño, Caracas, Venezuela",
+                "ciudad": "Caracas",
+                "linkEntradas": "https://ticketplate.com/checkout/san-luis-aunque-sea-todo-world-tour-Caracas-2611142000",
+                "agotado": false
+            }
+        ],
+        "artistas": [],
+        "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-aunque-sea-todo-world-tour---sanluis.webp",
+        "imagenPR": "https://api.indus3pro.com/eventos/imagenes/pr-aunque-sea-todo-world-tour---sanluis.webp",
+        "flyerEvento": "",
+        "imagenTicketera": "",
+        "ventaEntradas": "https://ticketplate.com/checkout/san-luis-aunque-sea-todo-world-tour-Caracas-2611142000",
+        "imagenDespuesDescripcion": "",
+        "videoDespuesDescripcion": "",
+        "videosAdicionales": [],
+        "patrocinadores": [],
+        "preguntas": [
+            {
+                "pregunta": "¿Cuándo es el concierto de SanLuis en Caracas?",
+                "respuesta": "24, 25 y 26 de Noviembre de 2026"
+            },
+            {
+                "pregunta": "¿Dónde será el concierto de SanLuis en Venezuela?",
+                "respuesta": "Teatro Teresa Carreño, Caracas, Venezuela."
+            },
+            {
+                "pregunta": "¿Cómo comprar entradas para SanLuis en Caracas?",
+                "respuesta": "Entradas del día 24 de Noviembre 2026 \"SOLD OUT\"\n\nInformación importante:\n\n-Hora de acceso: 7:00 pm\n\n-Inicio del show: 8:00 pm\n\n-Edad mínima permitida: 14 años\n\nEntradas del día 25 de Noviembre 2026 \"SOLD OUT\"\n\nInformación importante:\n\n-Hora de acceso: 7:00 pm\n\n-Inicio del show: 8:00 pm\n\n-Edad mínima permitida: 14 años\n\nEntradas del día 26 de Noviembre 2026 disponibles en ticketplate.com\n\nInformación importante:\n\n-Hora de acceso: 7:00 pm\n\n-Inicio del show: 8:00 pm\n\n-Edad mínima permitida: 14 años",
+                "imagen": "",
+                "imagenes": [
+                    "https://api.indus3pro.com/eventos/imagenes/pregunta-sanluis-en-caracas-2026--aunque-sea-todo-world-tour.webp",
+                    "https://api.indus3pro.com/eventos/imagenes/vertical-sanluis-en-caracas-2026--aunque-sea-todo-world-tour.webp"
+                ],
+                "columnasImagenes": "2"
+            },
+            {
+                "pregunta": "¿Qué es el Aunque Sea Todo World Tour de SanLuis?",
+                "respuesta": "Es una gira del grupo musical SanLuis, con un itinerario que contempla 40 fechas confirmadas a través de más de 10 países, abarcando territorios en Latinoamérica, Estados Unidos y Europa."
+            },
+            {
+                "pregunta": "¿Quienes producen el evento de SanLuis Aunque Sea Todo World Tour en Caracas?",
+                "respuesta": "[Indus3](https://www.instagram.com/indus3pro/) y [Oz Shows](https://www.instagram.com/ozshows/).",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            }
+        ],
+        "restriccionesEdad": "",
+        "logisticaHigienicos": "",
+        "esPasado": false,
+        "oculto": false,
+        "status": "publicado",
+        "createdAt": "2026-12-19 10:59:17",
+        "updatedAt": "2026-12-19 12:00:40"
+    },
+    {
+        "linkBiografia": "",
+        "imagenBiografia": "",
+        "quienEsArtista": "",
+        "historiaArtista": "",
+        "datosCuriosos": "",
+        "mejoresCanciones": [
+            ""
+        ],
+        "sidebarVideoUrl": "https://api.indus3pro.com/eventos/videos/verticales/1797706582_El-parquecerroverde--vibr-al-mximo-y-esto-fue-solo-el-calentamiento-Cerramos-con-un-xito.mp4",
+        "sidebarVideoOrientation": "vertical",
+        "sidebarVideoPoster": "https://api.indus3pro.com/eventos/videos/verticales/1797706582_El-parquecerroverde--vibr-al-mximo-y-esto-fue-solo-el-calentamiento-Cerramos-con-un-xito_thumb.jpg",
+        "sidebarInstagramReelId": "",
+        "schemaActivo": true,
+        "schemaNombre": "Road To VGS 2026",
+        "schemaDescripcion": "Es el circuito competitivo oficial venezolano que sirve como antesala al evento de GAMING, ESPORTS y COSPLAY más gande del país, el Venezuela Game Show",
+        "schemaTipoFechaInicio": "completa",
+        "schemaFechaInicioVal": "",
+        "schemaHoraInicioVal": "",
+        "schemaTimezoneInicio": "-04:00",
+        "schemaTipoFechaFin": "completa",
+        "schemaFechaFinVal": "",
+        "schemaHoraFinVal": "",
+        "schemaTimezoneFin": "-04:00",
+        "schemaEventStatus": "EventScheduled",
+        "schemaAttendanceMode": "OfflineEventAttendanceMode",
+        "schemaPlaceName": "Caracas, Venezuela",
+        "schemaStreetAddress": "",
+        "schemaAddressLocality": "Caracas",
+        "schemaPostalCode": "1060",
+        "schemaAddressRegion": "Miranda",
+        "schemaAddressCountry": "VE",
+        "schemaImagen1x1": "",
+        "schemaImagen4x3": "",
+        "schemaImagen16x9": "",
+        "schemaOfferUrl": "",
+        "schemaOfferPrice": "",
+        "schemaOfferPriceCurrency": "USD",
+        "schemaOfferAvailability": "InStock",
+        "schemaOfferValidFrom": "",
+        "schemaPerformerType": "PerformingGroup",
+        "schemaPerformerName": "",
+        "schemaPerformers": [
+            {
+                "type": "PerformingGroup",
+                "name": "",
+                "sport": "",
+                "jobTitle": ""
+            }
+        ],
+        "schemaOrganizerName": "Indus3",
+        "schemaOrganizerUrl": "https://indus3pro.com",
+        "schemaOrganizers": [
+            {
+                "name": "Indus3",
+                "url": "https://indus3pro.com"
+            }
+        ],
+        "schemaFechaInicio": "",
+        "schemaFechaFin": "",
+        "id": "road-to-vgs",
+        "nombreEvento": "Road To VGS 2026",
+        "fechaEvento": "Jueves 25 de Julio 2026",
+        "lugarEvento": "Caracas, Venezuela, Caracas",
+        "aperturaPuertas": "",
+        "comienzoShow": "",
+        "descripcionEvento": "Es el circuito competitivo oficial venezolano que sirve como antesala al evento de GAMING, ESPORTS y COSPLAY más gande del país, el Venezuela Game Show",
+        "seoDescription": "",
+        "keywords": "road to vgs, eventos de juegos en linea venezuela, eventos de juegos online en venezuela, Esports Venezuela, Venezuela Game Show, Circuito competitivo en Venezuela",
+        "bloquesContenido": [
+            {
+                "type": "text",
+                "heading": "",
+                "text": "Es el circuito competitivo oficial venezolano que sirve como antesala al evento de GAMING, ESPORTS y COSPLAY más gande del país, el Venezuela Game Show"
+            }
+        ],
+        "fechasFunciones": [
+            {
+                "fechaISO": "",
+                "fechaTexto": "Jueves 25 de Julio 2026",
+                "horaApertura": "",
+                "horaShow": "",
+                "lugar": "Caracas, Venezuela",
+                "ciudad": "Caracas",
+                "linkEntradas": "",
+                "agotado": false
+            }
+        ],
+        "artistas": [],
+        "imagenBanner": "https://api.indus3pro.com/eventos/banners/lgaplay.webp",
+        "imagenPR": "https://api.indus3pro.com/eventos/banners/lgaplay.webp",
+        "flyerEvento": "",
+        "imagenTicketera": "https://api.indus3pro.com/eventos/banners/lgaplay.webp",
+        "ventaEntradas": "",
+        "imagenDespuesDescripcion": "",
+        "videoDespuesDescripcion": "https://api.indus3pro.com/eventos/imagenes/video-road-to-vgs-2026.mp4",
+        "videosAdicionales": [],
+        "patrocinadores": [],
+        "preguntas": [
+            {
+                "pregunta": "¿Qué es Road to VGS?",
+                "respuesta": "Es el circuito competitivo oficial venezolano que sirve como antesala al evento de GAMING, ESPORTS y COSPLAY más gande del país, el Venezuela Game Show\n\nEsencialmente, es la etapa donde los jugadores pasan de ser aficionados a competir en un entorno profesional para asegurar su lugar en el escenario principal de la VGS.\n\nPilares principales:\n\n1. El Filtro Competitivo\nA través de los Circuitos Nacionales organizados por LGAplay e Indus3, el Road to VGS reúne a los mejores talentos en distintas disciplinas para competir en ligas estructuradas. Para 2026, los juegos principales incluyen:\n\nLeague of Legends con la Spiritual Rift Series.\n\nValorant con la Spike Pro League\n\nCounter-Strike 2 con la (Star Pro League.\n\nMobile Legends: La gran incorporación de este año para el sector móvil.\n\n2. Profesionalización y Alcance\nNo es solo un torneo; es una plataforma de visibilidad. Las eliminatorias superaron el medio millón de visualizaciones y contó con más de 1.000 jugadores inscritos.\n\nEl objetivo es elevar el nivel de Esports de Venezuela: Brindar una estructura de liga profesional con casters, transmisiones de alta calidad y reglamentos oficiales.\n\nConectar con marcas: Servir de puente para que aliados como Movilnet_e y Golden conecten con la Generación Z y otros que se quieran sumar.\n\n3. El Camino a la Gran Final\nEl \"Road\" marca la cuenta regresiva. Los equipos que logran destacar en estas ligas son los que finalmente se enfrentarán en vivo durante los días del evento principal en Caracas, compitiendo por bolsas de premios.\n\nEn resumen, es la fase de ligas y clasificación nacional que define quiénes son los verdaderos profesionales que representarán a la comunidad gamer en la tarima del VGS."
+            },
+            {
+                "pregunta": "¿Dónde es el Road To VGS?",
+                "respuesta": "La fase de liga y ciruito nacional será online.\nLa final presencial será en Caracas - Venezuela."
+            },
+            {
+                "pregunta": "¿Cuándo es el Road to VGS?",
+                "respuesta": "La fase de ligas y circuitos nacionales arranca el Lunes 27 de Abril 2026.\nLa final presencial el Jueves 25 de Julio 2026"
+            },
+            {
+                "pregunta": "¿Qué (artistas/Equipos) se presentan/compiten?",
+                "respuesta": "Por definir"
+            },
+            {
+                "pregunta": "¿Quién hace el Road to VGS?",
+                "respuesta": "Es parte del [Venezuela Game Show](https://www.instagram.com/venezuelagameshow/) producido en asociación por [Indus3](https://www.instagram.com/indus3pro/) y [LGAPlay](https://www.instagram.com/lgaplay/)."
+            },
+            {
+                "pregunta": "¿Quién patrocina el Road To VGS?",
+                "respuesta": "Las marcas [Movilnet_e](https://www.instagram.com/movilnet_e/), Golden."
+            },
+            {
+                "pregunta": "¿Cómo y dónde compro las entradas al Road to VGS?",
+                "respuesta": "La etapa de ligas la puedes ver de forma gratuita por los canales de transmisión oficiales.\nLas finales presenciales están por definirse."
+            }
+        ],
+        "restriccionesEdad": "",
+        "logisticaHigienicos": "",
+        "esPasado": false,
+        "oculto": false,
+        "status": "publicado",
+        "createdAt": "2026-12-19 10:59:16",
+        "updatedAt": "2026-12-19 11:57:06"
+    },
+    {
+        "linkBiografia": "",
+        "imagenBiografia": "",
+        "quienEsArtista": "",
+        "historiaArtista": "",
+        "datosCuriosos": "",
+        "mejoresCanciones": [
+            ""
+        ],
+        "sidebarVideoUrl": "https://api.indus3pro.com/eventos/videos/verticales/1797706342_EL-CIERRE-DEL-VGS6-FUE-HISTRICO-Cerramos-la-expo-gamer-ms-grande-del-pas-por-todo-lo-al.mp4",
+        "sidebarVideoOrientation": "vertical",
+        "sidebarVideoPoster": "https://api.indus3pro.com/eventos/videos/verticales/1797706342_EL-CIERRE-DEL-VGS6-FUE-HISTRICO-Cerramos-la-expo-gamer-ms-grande-del-pas-por-todo-lo-al_thumb.jpg",
+        "sidebarInstagramReelId": "DeqisJ8RPMJ",
+        "schemaActivo": true,
+        "schemaNombre": "Venezuela Game Show 2026",
+        "schemaDescripcion": "La 6ta edición del Venezuela Game Show",
+        "schemaTipoFechaInicio": "completa",
+        "schemaFechaInicioVal": "",
+        "schemaHoraInicioVal": "",
+        "schemaTimezoneInicio": "-04:00",
+        "schemaTipoFechaFin": "completa",
+        "schemaFechaFinVal": "",
+        "schemaHoraFinVal": "",
+        "schemaTimezoneFin": "-04:00",
+        "schemaEventStatus": "EventScheduled",
+        "schemaAttendanceMode": "OfflineEventAttendanceMode",
+        "schemaPlaceName": "Centro Comercial Parque Cerro Verde",
+        "schemaStreetAddress": "",
+        "schemaAddressLocality": "Caracas",
+        "schemaPostalCode": "1060",
+        "schemaAddressRegion": "Miranda",
+        "schemaAddressCountry": "VE",
+        "schemaImagen1x1": "",
+        "schemaImagen4x3": "",
+        "schemaImagen16x9": "",
+        "schemaOfferUrl": "",
+        "schemaOfferPrice": "",
+        "schemaOfferPriceCurrency": "USD",
+        "schemaOfferAvailability": "InStock",
+        "schemaOfferValidFrom": "",
+        "schemaPerformerType": "PerformingGroup",
+        "schemaPerformerName": "",
+        "schemaPerformers": [
+            {
+                "type": "PerformingGroup",
+                "name": "",
+                "sport": "",
+                "jobTitle": ""
+            }
+        ],
+        "schemaOrganizerName": "Indus3",
+        "schemaOrganizerUrl": "https://indus3pro.com",
+        "schemaOrganizers": [
+            {
+                "name": "Indus3",
+                "url": "https://indus3pro.com"
+            }
+        ],
+        "schemaFechaInicio": "",
+        "schemaFechaFin": "",
+        "id": "vgs",
+        "nombreEvento": "Venezuela Game Show 2026",
+        "fechaEvento": "16, 17 y 18 de Octubre 2026",
+        "lugarEvento": "Centro Comercial Parque Cerro Verde, Caracas",
+        "aperturaPuertas": "",
+        "comienzoShow": "",
+        "descripcionEvento": "La 6ta edición del Venezuela Game Show",
+        "seoDescription": "",
+        "keywords": "Venezuela Game Show, Cosplay, VGS, VGS E6",
+        "bloquesContenido": [
+            {
+                "type": "text",
+                "heading": "",
+                "text": "La 6ta edición del Venezuela Game Show"
+            }
+        ],
+        "fechasFunciones": [
+            {
+                "fechaISO": "",
+                "fechaTexto": "16, 17 y 18 de Octubre 2026",
+                "horaApertura": "",
+                "horaShow": "",
+                "lugar": "Centro Comercial Parque Cerro Verde",
+                "ciudad": "Caracas",
+                "linkEntradas": "",
+                "agotado": false
+            }
+        ],
+        "artistas": [],
+        "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-venezuela-game-show-2026.webp",
+        "imagenPR": "https://api.indus3pro.com/eventos/imagenes/banner-venezuela-game-show-2026.webp",
+        "flyerEvento": "",
+        "imagenTicketera": "https://api.indus3pro.com/eventos/imagenes/banner-venezuela-game-show-2026.webp",
+        "ventaEntradas": "",
+        "imagenDespuesDescripcion": "",
+        "videoDespuesDescripcion": "",
+        "videosAdicionales": [],
+        "patrocinadores": [],
+        "preguntas": [
+            {
+                "pregunta": "¿Qué es el Venezuela Game Show?",
+                "respuesta": "El evento GAMER, ESPORTS & COSPLAY más grande de Venezuela.",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Donde es el Venezuela Game Show 2026?",
+                "respuesta": "Centro Comercial Parque Cerro Verde.",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Cúando es el Venezuela Game Show 2026?",
+                "respuesta": "16, 17 y 18 de Octubre 2026",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Quien hace/produce la Venezuela Game Show 2026?",
+                "respuesta": "[Indus3](https://www.instagram.com/indus3pro/) y [Daher Live](https://www.instagram.com/daherlive/).",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            }
+        ],
+        "restriccionesEdad": "",
+        "logisticaHigienicos": "",
+        "esPasado": false,
+        "oculto": false,
+        "status": "publicado",
+        "createdAt": "2026-12-19 10:59:17",
+        "updatedAt": "2026-12-19 11:52:25"
+    },
+    {
+        "linkBiografia": "",
+        "imagenBiografia": "",
+        "quienEsArtista": "",
+        "historiaArtista": "",
+        "datosCuriosos": "",
+        "mejoresCanciones": [
+            ""
+        ],
+        "sidebarVideoUrl": "https://api.indus3pro.com/eventos/videos/horizontales/1797705284_As-recordamos-el-Candela-World-TourUna-noche-donde-todos-dejamos-encender-nuestra-Candela-con.mp4",
+        "sidebarVideoOrientation": "horizontal",
+        "sidebarVideoPoster": "https://api.indus3pro.com/eventos/videos/horizontales/1797705284_As-recordamos-el-Candela-World-TourUna-noche-donde-todos-dejamos-encender-nuestra-Candela-con_thumb.jpg",
+        "sidebarInstagramReelId": "DfXVVEjxkvG",
+        "schemaActivo": true,
+        "schemaNombre": "Greeicy en Caracas y Maracaibo / Venezuela 2026 – Candela World Tour",
+        "schemaDescripcion": "Venezuela tendrá dos fechas en su gira mundial, así que pendientes que pronto inicia la venta de entradas y más sorpresas de lo que nos trae en está oportu",
+        "schemaTipoFechaInicio": "completa",
+        "schemaFechaInicioVal": "",
+        "schemaHoraInicioVal": "",
+        "schemaTimezoneInicio": "-04:00",
+        "schemaTipoFechaFin": "completa",
+        "schemaFechaFinVal": "",
+        "schemaHoraFinVal": "",
+        "schemaTimezoneFin": "-04:00",
+        "schemaEventStatus": "EventScheduled",
+        "schemaAttendanceMode": "OfflineEventAttendanceMode",
+        "schemaPlaceName": "Poliedro de Caracas y Palacio de los Eventos",
+        "schemaStreetAddress": "",
+        "schemaAddressLocality": "Caracas",
+        "schemaPostalCode": "1060",
+        "schemaAddressRegion": "Miranda",
+        "schemaAddressCountry": "VE",
+        "schemaImagen1x1": "",
+        "schemaImagen4x3": "",
+        "schemaImagen16x9": "",
+        "schemaOfferUrl": "",
+        "schemaOfferPrice": "",
+        "schemaOfferPriceCurrency": "USD",
+        "schemaOfferAvailability": "InStock",
+        "schemaOfferValidFrom": "",
+        "schemaPerformerType": "PerformingGroup",
+        "schemaPerformerName": "",
+        "schemaPerformers": [
+            {
+                "type": "PerformingGroup",
+                "name": "",
+                "sport": "",
+                "jobTitle": ""
+            }
+        ],
+        "schemaOrganizerName": "Indus3",
+        "schemaOrganizerUrl": "https://indus3pro.com",
+        "schemaOrganizers": [
+            {
+                "name": "Indus3",
+                "url": "https://indus3pro.com"
+            }
+        ],
+        "schemaFechaInicio": "",
+        "schemaFechaFin": "",
+        "id": "greeicy",
+        "nombreEvento": "Greeicy en Caracas y Maracaibo / Venezuela 2026 – Candela World Tour",
+        "fechaEvento": "Sabado 24 y Domingo 25 de Octubre 2026",
+        "lugarEvento": "Poliedro de Caracas y Palacio de los Eventos, Caracas",
+        "aperturaPuertas": "",
+        "comienzoShow": "",
+        "descripcionEvento": "Venezuela tendrá dos fechas en su gira mundial, así que pendientes que pronto inicia la venta de entradas y más sorpresas de lo que nos trae en está oportunidad nuestra consentida.",
+        "seoDescription": "",
+        "keywords": "Greeicy, Greeicy en Caracas, Evento Greeicy, Indus3 Greeicy",
+        "bloquesContenido": [
+            {
+                "type": "text",
+                "heading": "",
+                "text": "Venezuela tendrá dos fechas en su gira mundial, así que pendientes que pronto inicia la venta de entradas y más sorpresas de lo que nos trae en está oportunidad nuestra consentida."
+            }
+        ],
+        "fechasFunciones": [
+            {
+                "fechaISO": "",
+                "fechaTexto": "Sabado 24 y Domingo 25 de Octubre 2026",
+                "horaApertura": "",
+                "horaShow": "",
+                "lugar": "Poliedro de Caracas y Palacio de los Eventos",
+                "ciudad": "Caracas",
+                "linkEntradas": "",
+                "agotado": false
+            }
+        ],
+        "artistas": [],
+        "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp",
+        "imagenPR": "https://api.indus3pro.com/eventos/imagenes/banner-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp",
+        "flyerEvento": "",
+        "imagenTicketera": "https://api.indus3pro.com/eventos/imagenes/banner-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp",
+        "ventaEntradas": "",
+        "imagenDespuesDescripcion": "",
+        "videoDespuesDescripcion": "",
+        "videosAdicionales": [],
+        "patrocinadores": [],
+        "preguntas": [
+            {
+                "pregunta": "¿Dónde y Cuándo es Greeicy Candela World Tour en Venezuela?",
+                "respuesta": "El 24 de Octubre del 2026, Poliedro de Caracas, Caracas, Venezuela.\nEl 25 de Octubre del 2026, Palacio de Eventos, Maracaibo, Venezuela.",
+                "imagenes": [
+                    "https://api.indus3pro.com/eventos/imagenes/flyer-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp",
+                    "https://api.indus3pro.com/eventos/imagenes/pregunta-greeicy-en-caracas-y-maracaibo--venezuela-2026--candela-world-tour.webp"
+                ],
+                "columnasImagenes": "2",
+                "imagen": ""
+            },
+            {
+                "pregunta": "¿Quienes producen el evento de Greeicy Candela World Tour en Venezuela?",
+                "respuesta": "[Indus3](https://www.instagram.com/indus3pro/), [Oz Shows](https://www.instagram.com/ozshows/), [Massivo](https://www.instagram.com/massivo_/) y [Daher Live](https://www.instagram.com/daherlive/).",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Cómo y dónde compro las entradas al concierto de Greeicy en Caracas y Maracaibo en Venezuela?",
+                "respuesta": "Caracas [tickets.liveri.com.ve](https://tickets.liveri.com.ve/tickets/6a1e4141d2e51ea331288a57)\nMaracaibo [MDTicket.com](https://www.mdticket.com/tienda/evento/greeicycandelaworldtour/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGn_0WDRfjxehiyGfRZfaLbdXAvhd8apS_a1kSnxCaavrUWFvfp6O0K0anngVo_aem_JleQELZI4pbH0jt6Y4BQLA)",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            }
+        ],
+        "restriccionesEdad": "",
+        "logisticaHigienicos": "",
+        "esPasado": false,
+        "oculto": false,
+        "status": "publicado",
+        "createdAt": "2026-12-19 10:59:17",
+        "updatedAt": "2026-12-19 11:35:00"
+    },
+    {
+        "linkBiografia": "",
+        "imagenBiografia": "",
+        "quienEsArtista": "",
+        "historiaArtista": "",
+        "datosCuriosos": "",
+        "mejoresCanciones": [
+            ""
+        ],
+        "schemaActivo": false,
+        "schemaNombre": "Bresh Caracas Edición Especial Halloween",
+        "schemaDescripcion": "",
+        "schemaTipoFechaInicio": "completa",
+        "schemaFechaInicioVal": "",
+        "schemaHoraInicioVal": "",
+        "schemaTimezoneInicio": "-04:00",
+        "schemaTipoFechaFin": "completa",
+        "schemaFechaFinVal": "",
+        "schemaHoraFinVal": "",
+        "schemaTimezoneFin": "-04:00",
+        "schemaEventStatus": "EventScheduled",
+        "schemaAttendanceMode": "OfflineEventAttendanceMode",
+        "schemaPlaceName": "Centro Comercial Parque Cerro Verde",
+        "schemaStreetAddress": "en la subida de Los Naranjos del Cafetal, Municipio El Hatillo, Caracas, Venezuela",
+        "schemaAddressLocality": "Caracas",
+        "schemaPostalCode": "1060",
+        "schemaAddressRegion": "Miranda",
+        "schemaAddressCountry": "VE",
+        "schemaImagen1x1": "",
+        "schemaImagen4x3": "",
+        "schemaImagen16x9": "",
+        "schemaOfferUrl": "",
+        "schemaOfferPrice": "",
+        "schemaOfferPriceCurrency": "USD",
+        "schemaOfferAvailability": "InStock",
+        "schemaOfferValidFrom": "",
+        "schemaPerformerType": "PerformingGroup",
+        "schemaPerformerName": "",
+        "schemaPerformers": [
+            {
+                "type": "Person",
+                "name": "",
+                "sport": "",
+                "jobTitle": ""
+            }
+        ],
+        "schemaOrganizerName": "Indus3",
+        "schemaOrganizerUrl": "https://indus3pro.com",
+        "schemaOrganizers": [
+            {
+                "name": "Indus3",
+                "url": "https://indus3pro.com"
+            }
+        ],
+        "schemaFechaInicio": "",
+        "schemaFechaFin": "",
+        "id": "bresh",
+        "nombreEvento": "BRESH Caracas Edición Especial Halloween",
+        "fechaEvento": "31 de Octubre 2026",
+        "lugarEvento": "Caracas, Centro Comercial Parque Cerro Verde",
+        "aperturaPuertas": "21:30",
+        "comienzoShow": "22:00",
+        "descripcionEvento": "Edición Especial Halloween.",
+        "seoDescription": "",
+        "keywords": "bresh, bresh venezuela, evento bresh en venezuela, ",
+        "bloquesContenido": [],
+        "fechasFunciones": [],
+        "artistas": [],
+        "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-bresh-caracas-edicin-especial-halloween.jpg",
+        "imagenPR": "https://api.indus3pro.com/eventos/imagenes/banner-bresh-caracas-edicin-especial-halloween.jpg",
+        "flyerEvento": "https://api.indus3pro.com/eventos/imagenes/flyer-bresh-caracas-edicin-especial-halloween.jpg",
+        "imagenTicketera": "https://api.indus3pro.com/eventos/imagenes/banner-bresh-caracas-edicin-especial-halloween.jpg",
+        "ventaEntradas": "https://tickets.liveri.com.ve/event/6a8da96e156dc8ef7243ba8b",
+        "imagenDespuesDescripcion": "",
+        "videoDespuesDescripcion": "",
+        "videosAdicionales": [
+            {
+                "url": "https://api.indus3pro.com/eventos/imagenes/video-bresh-caracas-edicin-especial-halloween.mp4"
+            },
+            {
+                "url": "https://api.indus3pro.com/eventos/imagenes/video-bresh-caracas-edicin-especial-halloween-adicional-2.mp4"
+            }
+        ],
+        "patrocinadores": [],
+        "preguntas": [
+            {
+                "pregunta": "¿Qué es Bresh?",
+                "respuesta": "BRESH es mucho más que una fiesta. Es un movimiento que nació para vivir la música, disfrutar el momento y conectar con los demás sin prejuicios.\n\nLa idea es simple: conectar de verdad, sentirte parte de la comunidad y disfrutar en un espacio donde puedas ser tú mismo.\n\nTodo comenzó en Buenos Aires en 2016, como una fiesta que quería romper las reglas de cómo celebramos.\n\nY lo que empezó en Buenos Aires no tardó en convertirse en un fenómeno internacional.\n\nHoy BRESH está presente en más de 30 países, más de 200 ciudades y reúne a más de 8 millones de asistentes.\n\nPor eso BRESH no es solamente una noche de fiesta. Es una comunidad que sigue creciendo alrededor de la música y la libertad.",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Dónde es BRESH Caracas Edicion Especial Halloween?",
+                "respuesta": "Centro Comercial Parque Cerro Verde, Caracas, Venezuela.",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Cuándo es BRESH Caracas Edicion Especial Halloween?",
+                "respuesta": "El 31 de Ocubre 2026 , 10:00 PM.",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Dónde compro las entradas de BRESH Caracas Edicion Especial Halloween?",
+                "respuesta": "[tickets.liveri.com.ve](https://tickets.liveri.com.ve/event/6a8da96e156dc8ef7243ba8b)",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            },
+            {
+                "pregunta": "¿Quién hace BRESH Caracas Edicion Especial Halloween?",
+                "respuesta": "-[Indus3](https://www.instagram.com/indus3pro/)\n-[Oz shows](https://www.instagram.com/ozshows/)\n-Víctor Porfirio\n-Clock events",
+                "imagenes": [],
+                "columnasImagenes": "1"
+            }
+        ],
+        "restriccionesEdad": "18",
+        "logisticaHigienicos": "",
+        "esPasado": false,
+        "oculto": false,
+        "status": "publicado",
+        "createdAt": "2026-12-19 10:59:17",
+        "updatedAt": "2026-12-19 10:59:17"
+    },
+    {
+        "id": "__indus3_news_ticker__",
+        "nombreEvento": "__indus3_news_ticker__",
+        "fechaEvento": "",
+        "lugarEvento": "",
+        "aperturaPuertas": "",
+        "comienzoShow": "",
+        "descripcionEvento": "",
+        "seoDescription": "",
+        "keywords": "",
+        "bloquesContenido": [],
+        "fechasFunciones": [],
+        "artistas": [],
+        "imagenBanner": "",
+        "imagenPR": "",
+        "flyerEvento": "",
+        "imagenTicketera": "",
+        "ventaEntradas": "",
+        "imagenDespuesDescripcion": "",
+        "videoDespuesDescripcion": "",
+        "videosAdicionales": [],
+        "patrocinadores": [],
+        "preguntas": [],
+        "restriccionesEdad": "",
+        "logisticaHigienicos": "",
+        "esPasado": false,
+        "oculto": true,
+        "status": "draft",
+        "createdAt": "2026-12-19 10:59:17",
+        "updatedAt": "2026-12-19 10:59:17"
+    },
+    {
+        "linkBiografia": "",
+        "imagenBiografia": "",
+        "quienEsArtista": "",
+        "historiaArtista": "",
+        "datosCuriosos": "",
+        "mejoresCanciones": [
+            ""
+        ],
+        "schemaActivo": false,
+        "schemaNombre": "",
+        "schemaDescripcion": "",
+        "schemaTipoFechaInicio": "completa",
+        "schemaFechaInicioVal": "",
+        "schemaHoraInicioVal": "",
+        "schemaTimezoneInicio": "-04:00",
+        "schemaTipoFechaFin": "completa",
+        "schemaFechaFinVal": "",
+        "schemaHoraFinVal": "",
+        "schemaTimezoneFin": "-04:00",
+        "schemaEventStatus": "EventScheduled",
+        "schemaAttendanceMode": "OfflineEventAttendanceMode",
+        "schemaPlaceName": "",
+        "schemaStreetAddress": "",
+        "schemaAddressLocality": "Caracas",
+        "schemaPostalCode": "1060",
+        "schemaAddressRegion": "Miranda",
+        "schemaAddressCountry": "VE",
+        "schemaImagen1x1": "",
+        "schemaImagen4x3": "",
+        "schemaImagen16x9": "",
+        "schemaOfferUrl": "",
+        "schemaOfferPrice": "",
+        "schemaOfferPriceCurrency": "USD",
+        "schemaOfferAvailability": "InStock",
+        "schemaOfferValidFrom": "",
+        "schemaPerformerType": "PerformingGroup",
+        "schemaPerformerName": "",
+        "schemaPerformers": [
+            {
+                "type": "PerformingGroup",
+                "name": "",
+                "sport": "",
+                "jobTitle": ""
+            }
+        ],
+        "schemaOrganizerName": "Indus3",
+        "schemaOrganizerUrl": "https://indus3pro.com",
+        "schemaOrganizers": [
+            {
+                "name": "Indus3",
+                "url": "https://indus3pro.com"
+            }
+        ],
+        "schemaFechaInicio": "",
+        "schemaFechaFin": "",
+        "id": "dante",
+        "nombreEvento": "Dante Gebel - Presidante World Tour Despedida",
+        "fechaEvento": "Miercoles 3 y Jueves 4 de Junio 2026",
+        "lugarEvento": "Aula Magna Universidad Central de Venezuela, Caracas, Venezuela",
+        "aperturaPuertas": "",
+        "comienzoShow": "19:30",
+        "descripcionEvento": "",
+        "seoDescription": "",
+        "keywords": "Evento de Dante Gebel Presidante en Venezuela, Dante Gebel en Caracas, Dante Gebel 2026",
+        "bloquesContenido": [],
+        "fechasFunciones": [],
+        "artistas": [],
+        "imagenBanner": "https://api.indus3pro.com/eventos/imagenes/banner-dante-gebel---presidente-world-tour-despedida.webp",
+        "imagenPR": "https://api.indus3pro.com/eventos/imagenes/pr-dante-gebel---presidente-world-tour-despedida.webp",
+        "flyerEvento": "https://api.indus3pro.com/eventos/imagenes/flyer-dante-gebel---presidente-world-tour-despedida.webp",
+        "imagenTicketera": "https://api.indus3pro.com/eventos/imagenes/ticketera-dante-gebel---presidente-world-tour-despedida.webp",
+        "ventaEntradas": "https://presidantetour.com/",
+        "imagenDespuesDescripcion": "",
+        "videoDespuesDescripcion": "",
+        "videosAdicionales": [],
+        "patrocinadores": [],
+        "preguntas": [
+            {
+                "pregunta": "¿Qué es Presidante World Tour Despedida 2026?",
+                "respuesta": "En este espectáculo, Dante Gebel comparte historias que van desde la risa hasta las lágrimas, abordando temas como la vida, el barrio, la muerte, la nostalgia y relatos cotidianos que nos llevan a reflexiones profundas del alma."
+            },
+            {
+                "pregunta": "¿Dónde se presenta Dante Gebel - Presidante World Tour Despedida 2026 en Venezuela?",
+                "respuesta": "Aula Magna Universidad Central de Venezuela, Caracas, Venezuela"
+            },
+            {
+                "pregunta": "¿Cúando es el Dante Gebel - Presidante World Tour Despedida 2026 en Venezuela?",
+                "respuesta": "Miercoles 3 y Jueves 4 de Junio 2026"
+            },
+            {
+                "pregunta": "¿Cómo y dónde compro las entradas al Presidante World Tour Despedida 2026?",
+                "respuesta": "Ya se encuentran agotadas las entradas al Presidante World Tour Despedida 2026 en Venezuela [tickets.liveri.com.ve](https://tickets.liveri.com.ve/main-event/6998acf784c5de49f345262d). Acá puedes encontrar otras opciones [ticketera presidantetour](https://presidantetour.com/)"
+            },
+            {
+                "pregunta": "¿Pueden ir menores de edad al Presidante World Tour Despedida 2026?",
+                "respuesta": "No se permite el ingreso a menores de 8 años."
+            }
+        ],
+        "restriccionesEdad": "",
+        "logisticaHigienicos": "",
+        "esPasado": true,
+        "oculto": false,
+        "status": "publicado",
+        "createdAt": "2026-12-19 10:59:17",
+        "updatedAt": "2026-12-19 10:59:17"
     }
-  }
 ]

@@ -1,165 +1,284 @@
 [
-  {
-    "id": "sanluis",
-    "type": "Duo",
-    "name": "Sanluis",
-    "jobTitle": "Artista Musical",
-    "description": [
-      "SanLuis es un destacado dúo venezolano de pop balada formado por los hermanos Santiago y Luigi Castillo. Originarios de Maracaibo, son reconocidos por ser ex-líderes de la agrupación Voz Veis y por componer éxitos para artistas internacionales, acumulando varios premios Grammy."
-    ],
-    "squareImg": "https://i.scdn.co/image/ab6761610000f178432d1de7b231d65629485085",
-    "bannerImg": "https://image-cdn-ak.spotifycdn.com/image/ab67618600000194a9ec7f058929d746921f66d2",
-    "foundingLocation": "Maracaibo, Venezuela",
-    "foundingDate": "2010",
-    "genre": [
-      "Pop Rock"
-    ],
-    "members": [
-      {
-        "name": "Santiago Castillo",
-        "rol": "Voz"
-      },
-      {
-        "name": "Luis Fernando Castillo",
-        "rol": "Voz"
-      }
-    ],
-    "idSpotify": "3b2zi4PtiILG4Iyswyk4LW",
-    "awards": [
-      "Grammy al Mejor Álbum de Música Urbana (2021)",
-      "Latin Grammy al Mejor Álbum de Música Urbana"
-    ],
-    "cancionesMasEscuchadas": [
-      "Se Acabó",
-      "Sin Miedo 2020",
-      "Como Yo (feat. Silvestre Dangond)",
-      "Si Yo Estoy Loco",
-      "Donde Andabas Tú"
-    ],
-    "instagramReelId": "",
-    "instagramReelVideo": "",
-    "relatedEventUrl": "/eventos/sanluis",
-    "relatedEventName": "SanLuis en Caracas 2026 – Aunque Sea Todo World Tour"
-  },
-  {
-    "id": "juanes",
-    "type": "Artista",
-    "name": "Juanes",
-    "jobTitle": "Artista Musical",
-    "description": [
-      "Desde joven mostró interés por la música y aprendió a tocar varios instrumentos. Durante su adolescencia formó la banda Ekhymosis, influenciada por el metal de los años 80, con la que lanzó varios discos antes de separarse.",
-      "Tras la disolución del grupo, inició su carrera como solista en el año 2000 con Fíjate Bien. Su reconocimiento internacional creció con Un día normal (2002) y se consolidó con Mi sangre (2004), que lo llevó a la fama mundial. Más adelante, lanzó La vida… es un ratico (2007), uno de sus trabajos más destacados, del cual surgió el éxito “Me enamora”.",
-      "A lo largo de su trayectoria ha realizado giras internacionales y ha popularizado canciones como “A Dios le pido” y “La camisa negra”. Además de su carrera musical, se ha involucrado activamente en causas humanitarias, participando en eventos por la paz y organizando conciertos solidarios. Su impacto cultural y social le ha valido numerosos premios, incluyendo múltiples Grammy Latinos, así como reconocimientos internacionales."
-    ],
-    "squareImg": "https://i.scdn.co/image/ab6761610000f1781455a186c8aaeb027ccfadb4",
-    "bannerImg": "",
-    "foundingLocation": "Medellín, Colombia",
-    "foundingDate": "1994",
-    "genre": [
-      "Rock",
-      "Pop",
-      "Balada"
-    ],
-    "members": [],
-    "idSpotify": "0UWZUmn7sybxMCqrw9tGa7",
-    "awards": [],
-    "cancionesMasEscuchadas": [
-      "1-800-273-8255",
-      "Besos En Guerra",
-      "Es Por Ti",
-      "La Camisa Negra",
-      "A Dios Le Pido"
-    ],
-    "instagramReelId": "",
-    "instagramReelVideo": "",
-    "relatedEventUrl": "",
-    "relatedEventName": ""
-  },
-  {
-    "id": "elena-rose",
-    "type": "Artista",
-    "name": "Elena Rose",
-    "jobTitle": "Artista Musical",
-    "description": [
-      "Elena Rose es una destacada cantautora venezolana de pop urbano, reconocida por su versatilidad y talento para componer éxitos para artistas internacionales. Originaria de Caracas, ha participado en la creación de canciones para figuras como Rauw Alejandro, Becky G, Maluma, y Daddy Yankee, consolidándose como una de las compositoras más influyentes de la música latina."
-    ],
-    "squareImg": "https://i.scdn.co/image/ab6761610000f1782948fdff5fcfa2303e18e12c",
-    "bannerImg": "",
-    "foundingLocation": "",
-    "foundingDate": "",
-    "genre": [
-      "Pop",
-      "Urbano",
-      "Balada"
-    ],
-    "members": [],
-    "idSpotify": "0zO8yNnw5GQgutcIyXfGBY",
-    "awards": [],
-    "cancionesMasEscuchadas": [
-      "orióN",
-      "COSITA LINDA",
-      "TUTUTU",
-      "Me Lo Merezco",
-      "Caracas en el 2000"
-    ],
-    "instagramReelId": "DWy3bQTkXWJ",
-    "instagramReelVideo": "https://api.indus3pro.com/biografias/reels/elena-rose.mp4",
-    "relatedEventUrl": "",
-    "relatedEventName": "",
-    "status": "publicado"
-  },
-  {
-    "id": "greeicy",
-    "type": "artista",
-    "name": "Greeicy",
-    "jobTitle": "Artista Musical",
-    "description": [
-      "Greeicy Yeliana Rendón Ceballos, conocida artísticamente como Greeicy, es una exitosa actriz y cantante colombiana nacida el 30 de octubre de 1992 en Cali. Saltó a la fama por su papel protagónico en la serie Chica Vampiro (2013) y consolidó su carrera musical con éxitos como \"Amantes\"."
-    ],
-    "squareImg": "https://i.scdn.co/image/ab6761610000f178e61e455c71409acc91810b3e",
-    "bannerImg": "",
-    "foundingLocation": "Colombia",
-    "foundingDate": "30 de octubre de 1992",
-    "genre": [
-      "Reggaeton"
-    ],
-    "members": [],
-    "idSpotify": "5dbaLmK5SHLLg8Z4CcTJpX",
-    "awards": [],
-    "cancionesMasEscuchadas": [
-      "Destino",
-      "Amantes",
-      "Esta Noche",
-      "Más Fuerte",
-      "A Veces A Besos"
-    ],
-    "instagramReelId": "",
-    "instagramReelVideo": "",
-    "relatedEventUrl": "/eventos/greeicy",
-    "relatedEventName": "Greeicy en Caracas y Maracaibo / Venezuela 2026 – Candela World Tour",
-    "status": "publicado"
-  },
-  {
-    "id": "andres-parra",
-    "type": "artista",
-    "name": "Andrés Parra",
-    "jobTitle": "Actor",
-    "description": [
-      "Andrés Parra (nacido en Cali en 1977) es un aclamado actor colombiano, considerado uno de los talentos más destacados de Latinoamérica. Saltó a la fama mundial por su magistral interpretación de Pablo Escobar en la serie Escobar, el Patrón del Mal."
-    ],
-    "squareImg": "https://api.indus3pro.com/eventos/imagenes/banner-andrs-parra---venga-que-si-es-pa-eso.webp",
-    "bannerImg": "https://api.indus3pro.com/eventos/imagenes/banner-andrs-parra---venga-que-si-es-pa-eso.webp",
-    "foundingLocation": "Cali, Colombia",
-    "foundingDate": "",
-    "genre": [],
-    "members": [],
-    "idSpotify": "",
-    "awards": [],
-    "cancionesMasEscuchadas": [],
-    "instagramReelId": "",
-    "instagramReelVideo": "",
-    "relatedEventUrl": "/eventos/andres-parra",
-    "relatedEventName": "Andrés Parra - Venga que si es pa' eso",
-    "status": "publicado"
-  }
+    {
+        "id": "farruko",
+        "type": "artista",
+        "name": "Farruko",
+        "realName": "Carlos Efrén Reyes Rosado",
+        "jobTitle": "Artista Musical",
+        "seoTitle": "",
+        "seoDescription": "",
+        "description": [
+            "Carlos Efrén Reyes Rosado, conocido artísticamente como Farruko, inició su camino en la música urbana a finales de la década de los 2000 compartiendo sus primeros temas de forma independiente en plataformas digitales. Su debut discográfico llegó en 2010 con El Talento del Bloque, seguido por The Most Powerful Rookie (2012), trabajos que lo posicionaron rápidamente como una de las voces más versátiles de la nueva generación del género urbano.",
+            "Su consolidación internacional llegó con álbumes como Los Menores (2014), Visionary (2015) y TrapXFicante (2017), demostrando su capacidad para moverse con naturalidad entre el reguetón, el dancehall, el reggae y el trap latino. Más adelante, alcanzó un impacto global masivo con Gangalee (2019) y La 167 (2021), producción de la cual se desprendió el fenómeno mundial «Pepas».",
+            "A lo largo de su trayectoria ha colaborado con grandes figuras de la industria y ha llevado sus giras por América Latina, Estados Unidos y Europa. En 2022 dio un giro importante en su vida personal y artística hacia una etapa más espiritual, integrando mensajes positivos y reflexivos en sus lanzamientos recientes. Su versatilidad y aporte a la música latina le han valido múltiples nominaciones y dos premios Grammy Latinos."
+        ],
+        "squareImg": "https://api.indus3pro.com/biografias/galeria/farruko/1797699593_farruko.webp",
+        "bannerImg": "",
+        "foundingLocation": "Bayamón, Puerto Rico",
+        "foundingDate": "2009",
+        "genre": [
+            "Reguetón",
+            "Trap Latino",
+            "Pop Latino",
+            "Dancehall"
+        ],
+        "members": [],
+        "awards": [],
+        "idSpotify": "329e4yvIujISKGKz1BZZbO",
+        "showSpotify": true,
+        "cancionesMasEscuchadas": [
+            "Pepas",
+            "Calma (Remix)",
+            "Diles",
+            "AM",
+            "Chillax"
+        ],
+        "instagramReelId": "Dg0A9xmRwC_",
+        "instagramReelVideo": "",
+        "videoOrientation": "vertical",
+        "videoPoster": "",
+        "gallery": [],
+        "faqs": [
+            {
+                "question": "¿Cuál es el nombre real de Farruko?",
+                "answer": "Su nombre real es Carlos Efrén Reyes Rosado. Adoptó el nombre artístico de Farruko desde los inicios de su carrera musical a finales de la década de los 2000."
+            },
+            {
+                "question": "¿De dónde es Farruko?",
+                "answer": "Nació el 2 de mayo de 1991 en Bayamón, Puerto Rico, ciudad en la que dio sus primeros pasos dentro de la escena urbana."
+            },
+            {
+                "question": "¿Qué género musical canta Farruko?",
+                "answer": "Aunque su base principal es el reguetón y el trap latino, es reconocido por su versatilidad para fusionar distintos estilos como el dancehall, el reggae, el pop latino y la música electrónica."
+            },
+            {
+                "question": "¿Cuál es la canción más famosa de Farruko?",
+                "answer": "Su mayor éxito global es «Pepas» (2021), tema que alcanzó los primeros lugares en las listas internacionales. También destacan clásicos de su repertorio como «Calma (Remix)» junto a Pedro Capó, «6 AM» con J Balvin, «Chillax» y «Diles»."
+            },
+            {
+                "question": "¿Cuándo viene Farruko a Venezuela?",
+                "answer": "Para conocer las próximas fechas confirmadas, giras y posibles presentaciones de Farruko en Venezuela, te recomendamos estar atento a nuestra sección de eventos y a las redes oficiales de INDUS3 (@indus3pro)."
+            }
+        ],
+        "relatedEventUrl": "/eventos/farruko-resurge-tour-2027",
+        "relatedEventName": "Farruko \"RESURGE TOUR 2027\"",
+        "status": "publicado",
+        "createdAt": "2026-12-19 10:02:50",
+        "updatedAt": "2026-12-20 07:04:56"
+    },
+    {
+        "id": "greeicy",
+        "type": "artista",
+        "name": "Greeicy",
+        "realName": "Greeicy Yeliana Rendón Ceballos",
+        "jobTitle": "Artista Musical",
+        "seoTitle": "",
+        "seoDescription": "",
+        "description": [
+            "Greeicy Yeliana Rendón Ceballos, conocida artísticamente como Greeicy, es una exitosa actriz y cantante colombiana nacida el 30 de octubre de 1992 en Cali. Saltó a la fama por su papel protagónico en la serie Chica Vampiro (2013) y consolidó su carrera musical con éxitos como \"Amantes\"."
+        ],
+        "squareImg": "https://i.scdn.co/image/ab6761610000f178e61e455c71409acc91810b3e",
+        "bannerImg": "",
+        "foundingLocation": "Colombia",
+        "foundingDate": "30 de octubre de 1992",
+        "genre": [
+            "Reggaeton"
+        ],
+        "members": [],
+        "awards": [],
+        "idSpotify": "5dbaLmK5SHLLg8Z4CcTJpX",
+        "showSpotify": true,
+        "cancionesMasEscuchadas": [
+            "Destino",
+            "Amantes",
+            "Esta Noche",
+            "Más Fuerte",
+            "A Veces A Besos"
+        ],
+        "instagramReelId": "",
+        "instagramReelVideo": "",
+        "videoOrientation": "vertical",
+        "videoPoster": "",
+        "gallery": [],
+        "faqs": [],
+        "relatedEventUrl": "/eventos/greeicy",
+        "relatedEventName": "Greeicy en Caracas y Maracaibo / Venezuela 2026 – Candela World Tour",
+        "status": "publicado",
+        "createdAt": "2026-12-19 09:35:32",
+        "updatedAt": "2026-12-19 09:37:48"
+    },
+    {
+        "id": "andres-parra",
+        "type": "artista",
+        "name": "Andrés Parra",
+        "realName": "",
+        "jobTitle": "Actor",
+        "seoTitle": "",
+        "seoDescription": "",
+        "description": [
+            "Andrés Parra (nacido en Cali en 1977) es un aclamado actor colombiano, considerado uno de los talentos más destacados de Latinoamérica. Saltó a la fama mundial por su magistral interpretación de Pablo Escobar en la serie Escobar, el Patrón del Mal."
+        ],
+        "squareImg": "https://api.indus3pro.com/eventos/imagenes/banner-andrs-parra---venga-que-si-es-pa-eso.webp",
+        "bannerImg": "https://api.indus3pro.com/eventos/imagenes/banner-andrs-parra---venga-que-si-es-pa-eso.webp",
+        "foundingLocation": "Cali, Colombia",
+        "foundingDate": "",
+        "genre": [],
+        "members": [],
+        "awards": [],
+        "idSpotify": "",
+        "showSpotify": false,
+        "cancionesMasEscuchadas": [],
+        "instagramReelId": "",
+        "instagramReelVideo": "",
+        "videoOrientation": "vertical",
+        "videoPoster": "",
+        "gallery": [],
+        "faqs": [],
+        "relatedEventUrl": "/eventos/andres-parra",
+        "relatedEventName": "Andrés Parra - Venga que si es pa' eso",
+        "status": "publicado",
+        "createdAt": "2026-12-19 09:35:32",
+        "updatedAt": "2026-12-19 09:35:32"
+    },
+    {
+        "id": "elena-rose",
+        "type": "artista",
+        "name": "Elena Rose",
+        "realName": "",
+        "jobTitle": "Artista Musical",
+        "seoTitle": "",
+        "seoDescription": "",
+        "description": [
+            "Elena Rose es una destacada cantautora venezolana de pop urbano, reconocida por su versatilidad y talento para componer éxitos para artistas internacionales. Originaria de Caracas, ha participado en la creación de canciones para figuras como Rauw Alejandro, Becky G, Maluma, y Daddy Yankee, consolidándose como una de las compositoras más influyentes de la música latina."
+        ],
+        "squareImg": "https://i.scdn.co/image/ab6761610000f1782948fdff5fcfa2303e18e12c",
+        "bannerImg": "",
+        "foundingLocation": "",
+        "foundingDate": "",
+        "genre": [
+            "Pop",
+            "Urbano",
+            "Balada"
+        ],
+        "members": [],
+        "awards": [],
+        "idSpotify": "0zO8yNnw5GQgutcIyXfGBY",
+        "showSpotify": true,
+        "cancionesMasEscuchadas": [
+            "orióN",
+            "COSITA LINDA",
+            "TUTUTU",
+            "Me Lo Merezco",
+            "Caracas en el 2000"
+        ],
+        "instagramReelId": "DWy3bQTkXWJ",
+        "instagramReelVideo": "https://api.indus3pro.com/biografias/reels/elena-rose.mp4",
+        "videoOrientation": "vertical",
+        "videoPoster": "",
+        "gallery": [],
+        "faqs": [],
+        "relatedEventUrl": "",
+        "relatedEventName": "",
+        "status": "publicado",
+        "createdAt": "2026-12-19 09:35:32",
+        "updatedAt": "2026-12-19 09:35:32"
+    },
+    {
+        "id": "juanes",
+        "type": "artista",
+        "name": "Juanes",
+        "realName": "",
+        "jobTitle": "Artista Musical",
+        "seoTitle": "",
+        "seoDescription": "",
+        "description": [
+            "Desde joven mostró interés por la música y aprendió a tocar varios instrumentos. Durante su adolescencia formó la banda Ekhymosis, influenciada por el metal de los años 80, con la que lanzó varios discos antes de separarse.",
+            "Tras la disolución del grupo, inició su carrera como solista en el año 2000 con Fíjate Bien. Su reconocimiento internacional creció con Un día normal (2002) y se consolidó con Mi sangre (2004), que lo llevó a la fama mundial. Más adelante, lanzó La vida… es un ratico (2007), uno de sus trabajos más destacados, del cual surgió el éxito “Me enamora”.",
+            "A lo largo de su trayectoria ha realizado giras internacionales y ha popularizado canciones como “A Dios le pido” y “La camisa negra”. Además de su carrera musical, se ha involucrado activamente en causas humanitarias, participando en eventos por la paz y organizando conciertos solidarios. Su impacto cultural y social le ha valido numerosos premios, incluyendo múltiples Grammy Latinos, así como reconocimientos internacionales."
+        ],
+        "squareImg": "https://i.scdn.co/image/ab6761610000f1781455a186c8aaeb027ccfadb4",
+        "bannerImg": "",
+        "foundingLocation": "Medellín, Colombia",
+        "foundingDate": "1994",
+        "genre": [
+            "Rock",
+            "Pop",
+            "Balada"
+        ],
+        "members": [],
+        "awards": [],
+        "idSpotify": "0UWZUmn7sybxMCqrw9tGa7",
+        "showSpotify": true,
+        "cancionesMasEscuchadas": [
+            "1-800-273-8255",
+            "Besos En Guerra",
+            "Es Por Ti",
+            "La Camisa Negra",
+            "A Dios Le Pido"
+        ],
+        "instagramReelId": "",
+        "instagramReelVideo": "",
+        "videoOrientation": "vertical",
+        "videoPoster": "",
+        "gallery": [],
+        "faqs": [],
+        "relatedEventUrl": "",
+        "relatedEventName": "",
+        "status": "publicado",
+        "createdAt": "2026-12-19 09:35:32",
+        "updatedAt": "2026-12-19 09:35:32"
+    },
+    {
+        "id": "sanluis",
+        "type": "duo",
+        "name": "Sanluis",
+        "realName": "",
+        "jobTitle": "Artista Musical",
+        "seoTitle": "",
+        "seoDescription": "",
+        "description": [
+            "SanLuis es un destacado dúo venezolano de pop balada formado por los hermanos Santiago y Luigi Castillo. Originarios de Maracaibo, son reconocidos por ser ex-líderes de la agrupación Voz Veis y por componer éxitos para artistas internacionales, acumulando varios premios Grammy."
+        ],
+        "squareImg": "https://i.scdn.co/image/ab6761610000f178432d1de7b231d65629485085",
+        "bannerImg": "https://image-cdn-ak.spotifycdn.com/image/ab67618600000194a9ec7f058929d746921f66d2",
+        "foundingLocation": "Maracaibo, Venezuela",
+        "foundingDate": "2010",
+        "genre": [
+            "Pop Rock"
+        ],
+        "members": [
+            {
+                "name": "Santiago Castillo",
+                "rol": "Voz"
+            },
+            {
+                "name": "Luis Fernando Castillo",
+                "rol": "Voz"
+            }
+        ],
+        "awards": [
+            "Grammy al Mejor Álbum de Música Urbana (2021)",
+            "Latin Grammy al Mejor Álbum de Música Urbana"
+        ],
+        "idSpotify": "3b2zi4PtiILG4Iyswyk4LW",
+        "showSpotify": true,
+        "cancionesMasEscuchadas": [
+            "Se Acabó",
+            "Sin Miedo 2020",
+            "Como Yo (feat. Silvestre Dangond)",
+            "Si Yo Estoy Loco",
+            "Donde Andabas Tú"
+        ],
+        "instagramReelId": "",
+        "instagramReelVideo": "",
+        "videoOrientation": "vertical",
+        "videoPoster": "",
+        "gallery": [],
+        "faqs": [],
+        "relatedEventUrl": "/eventos/sanluis",
+        "relatedEventName": "SanLuis en Caracas 2026 – Aunque Sea Todo World Tour",
+        "status": "publicado",
+        "createdAt": "2026-12-19 09:35:32",
+        "updatedAt": "2026-12-19 09:35:32"
+    }
 ]

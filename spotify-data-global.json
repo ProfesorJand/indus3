@@ -2,454 +2,6 @@
   {
     "name": "Justin Bieber",
     "url": "https://open.spotify.com/artist/1uNFoZAHBGtllmzznpCI3s",
-    "listeners": 135175387,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebaf20f7db5288bce9beede034",
-    "date": "2026-12-30",
-    "rank": 1
-  },
-  {
-    "name": "Bruno Mars",
-    "url": "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C",
-    "listeners": 122444132,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebc7688aad1bf03986934d7e26",
-    "date": "2026-12-30",
-    "rank": 2
-  },
-  {
-    "name": "Mariah Carey",
-    "url": "https://open.spotify.com/artist/4iHNK0tOyZPYnBU7nGAgpQ",
-    "listeners": 108742689,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb17037ab32f28bf1e7b092bde",
-    "date": "2026-12-30",
-    "rank": 3
-  },
-  {
-    "name": "Sia",
-    "url": "https://open.spotify.com/artist/5WUlDfRSoLAfcVSX1WnrxN",
-    "listeners": 103941773,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebf0a7800234b76ed35bd26596",
-    "date": "2026-12-30",
-    "rank": 4
-  },
-  {
-    "name": "Lady Gaga",
-    "url": "https://open.spotify.com/artist/1HY2Jd0NmPuamShAr6KMms",
-    "listeners": 96094853,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebaadc18cac8d48124357c38e6",
-    "date": "2026-12-30",
-    "rank": 5
-  },
-  {
-    "name": "Katy Perry",
-    "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X",
-    "listeners": 91836946,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb2fc60388e7581b878a2a4a8",
-    "date": "2026-12-30",
-    "rank": 6
-  },
-  {
-    "name": "Wham!",
-    "url": "https://open.spotify.com/artist/5lpH0xAS4fVfLkACg9DAuM",
-    "listeners": 88034105,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb2ebf587c72f9e5159da9ce55",
-    "date": "2026-12-30",
-    "rank": 7
-  },
-  {
-    "name": "SZA",
-    "url": "https://open.spotify.com/artist/7tYKF4w9nC0nq9CsPZTHyP",
-    "listeners": 85924007,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebfd0a9fb6c252a3ba44079acf",
-    "date": "2026-12-30",
-    "rank": 8
-  },
-  {
-    "name": "Olivia Rodrigo",
-    "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG",
-    "listeners": 85585933,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb14eb4dcfd2f3858bed06e44",
-    "date": "2026-12-30",
-    "rank": 9
-  },
-  {
-    "name": "Tame Impala",
-    "url": "https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb",
-    "listeners": 76163488,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe412a782245eb20d9626c601",
-    "date": "2026-12-30",
-    "rank": 10
-  },
-  {
-    "name": "Billie Eilish",
-    "url": "https://open.spotify.com/artist/6qqNVTkY8uBg9cP3Jd7DAH",
-    "listeners": 75717405,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb4a21b4760d2ecb7b0dcdc8da",
-    "date": "2026-12-30",
-    "rank": 11
-  },
-  {
-    "name": "Grand Theft Auto VI",
-    "url": "https://open.spotify.com/artist/15o7qdDTBzs6xWRUYUtZc1",
-    "listeners": 70603204,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb8b64bf5ce23508af9838eade",
-    "date": "2026-12-30",
-    "rank": 12
-  },
-  {
-    "name": "Harry Styles",
-    "url": "https://open.spotify.com/artist/6KImCVD70vtIoJWnq6nGn3",
-    "listeners": 64368714,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe309f8c3056a59f20d0968ca",
-    "date": "2026-12-30",
-    "rank": 13
-  },
-  {
-    "name": "Olivia Dean",
-    "url": "https://open.spotify.com/artist/00x1fYSGhdqScXBRpSj3DW",
-    "listeners": 63856670,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb5c7577ad44daeb7ce4b941a1",
-    "date": "2026-12-30",
-    "rank": 14
-  },
-  {
-    "name": "Fuerza Regida",
-    "url": "https://open.spotify.com/artist/0ys2OFYzWYB5hRDLCsBqxt",
-    "listeners": 60460154,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebce436c411ab2436c7ab2c04d",
-    "date": "2026-12-30",
-    "rank": 15
-  },
-  {
-    "name": "Arctic Monkeys",
-    "url": "https://open.spotify.com/artist/7Ln80lUS6He07XvHI8qqHH",
-    "listeners": 59660695,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb7da39dea0a72f581535fb11f",
-    "date": "2026-12-30",
-    "rank": 16
-  },
-  {
-    "name": "sombr",
-    "url": "https://open.spotify.com/artist/4G9NDjRyZFDlJKMRL8hx3S",
-    "listeners": 58555841,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb78edaa6468cae153565c2c97",
-    "date": "2026-12-30",
-    "rank": 17
-  },
-  {
-    "name": "Shawn Mendes",
-    "url": "https://open.spotify.com/artist/7n2wHs1TKAczGzO7Dd2rGr",
-    "listeners": 56662315,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb58b4b9419486550f6fda0535",
-    "date": "2026-12-30",
-    "rank": 18
-  },
-  {
-    "name": "Anuel AA",
-    "url": "https://open.spotify.com/artist/2R21vXR83lH98kGeO99Y66",
-    "listeners": 53099006,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eba23ceb177745632b517cb7b2",
-    "date": "2026-12-30",
-    "rank": 19
-  },
-  {
-    "name": "The Neighbourhood",
-    "url": "https://open.spotify.com/artist/77SW9BnxLY8rJ0RciFqkHh",
-    "listeners": 49345422,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebdf0b5ac84376a0a4b2166816",
-    "date": "2026-12-30",
-    "rank": 20
-  },
-  {
-    "name": "P!nk",
-    "url": "https://open.spotify.com/artist/1KCSPY1glIKqW2TotWuXOR",
-    "listeners": 47199701,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb7bbad89a61061304ec842588",
-    "date": "2026-12-30",
-    "rank": 21
-  },
-  {
-    "name": "Radiohead",
-    "url": "https://open.spotify.com/artist/4Z8W4fKeB5YxbusRsdQVPb",
-    "listeners": 47164858,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb959527d2fabc9c64287e57b9",
-    "date": "2026-12-30",
-    "rank": 22
-  },
-  {
-    "name": "SIENNA SPIRO",
-    "url": "https://open.spotify.com/artist/02gSuSAWEdWa5UOvqzjX6v",
-    "listeners": 46436291,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebfb0ab819bbd4502028cd1feb",
-    "date": "2026-12-30",
-    "rank": 23
-  },
-  {
-    "name": "Peso Pluma",
-    "url": "https://open.spotify.com/artist/12GqGscKJx3aE4t07u7eVZ",
-    "listeners": 46029222,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe5283f5b671cf618b82a2696",
-    "date": "2026-12-30",
-    "rank": 24
-  },
-  {
-    "name": "Nicki Minaj",
-    "url": "https://open.spotify.com/artist/0hCNtLu0JehylgoiP8L4Gh",
-    "listeners": 43931237,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb07a50f0a9a8f11e5a1102cbd",
-    "date": "2026-12-30",
-    "rank": 25
-  },
-  {
-    "name": "ADÉLA",
-    "url": "https://open.spotify.com/artist/2qanRMyA5bNuTvz1dK45OP",
-    "listeners": 41332691,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb2005cc18964c60e22c4759b5",
-    "date": "2026-12-30",
-    "rank": 26
-  },
-  {
-    "name": "Ravyn Lenae",
-    "url": "https://open.spotify.com/artist/5RTLRtXjbXI2lSXc6jxlAz",
-    "listeners": 41197957,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe881d4df24e1b39bd7154778",
-    "date": "2026-12-30",
-    "rank": 27
-  },
-  {
-    "name": "Dominic Fike",
-    "url": "https://open.spotify.com/artist/6USv9qhCn6zfxlBQIYJ9qs",
-    "listeners": 40402293,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebc674a77fa82d00bcecf1a794",
-    "date": "2026-12-30",
-    "rank": 28
-  },
-  {
-    "name": "The Police",
-    "url": "https://open.spotify.com/artist/5NGO30tJxFlKixkPSgXcFE",
-    "listeners": 39585266,
-    "artistImage": "https://i.scdn.co/image/1f73a61faca2942cd5ea29c2143184db8645f0b3",
-    "date": "2026-12-30",
-    "rank": 29
-  },
-  {
-    "name": "The Goo Goo Dolls",
-    "url": "https://open.spotify.com/artist/2sil8z5kiy4r76CRTXxBCA",
-    "listeners": 37496191,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe7b66b8c4ba729848574df7a",
-    "date": "2026-12-30",
-    "rank": 30
-  },
-  {
-    "name": "Malcolm Todd",
-    "url": "https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz",
-    "listeners": 37263672,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb9f6f7c2d12975d2a4b3a0fd8",
-    "date": "2026-12-30",
-    "rank": 31
-  },
-  {
-    "name": "Neton Vega",
-    "url": "https://open.spotify.com/artist/6pV5zH2LzjOUHaAvENdMMa",
-    "listeners": 36259137,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb7215ccc01c6b8f0fc59adebb",
-    "date": "2026-12-30",
-    "rank": 32
-  },
-  {
-    "name": "The Killers",
-    "url": "https://open.spotify.com/artist/0C0XlULifJtAgn6ZNCW2eu",
-    "listeners": 36073516,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb207b21f3ed0ee96adce3166a",
-    "date": "2026-12-30",
-    "rank": 33
-  },
-  {
-    "name": "Djo",
-    "url": "https://open.spotify.com/artist/5p9HO3XC5P3BLxJs5Mtrhm",
-    "listeners": 35920331,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb4113d395582d3667b7978430",
-    "date": "2026-12-30",
-    "rank": 34
-  },
-  {
-    "name": "Justice",
-    "url": "https://open.spotify.com/artist/1gR0gsQYfi6joyO1dlp76N",
-    "listeners": 35175735,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb31f6a05c867dce1ef426c2e0",
-    "date": "2026-12-30",
-    "rank": 35
-  },
-  {
-    "name": "Ella Langley",
-    "url": "https://open.spotify.com/artist/6BRxQ8cD3eqnrVj6WKDok8",
-    "listeners": 31213707,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebc4670378a4188c3174ef2ca9",
-    "date": "2026-12-30",
-    "rank": 36
-  },
-  {
-    "name": "Gigi Perez",
-    "url": "https://open.spotify.com/artist/1iCnM8foFssWlPRLfAbIwo",
-    "listeners": 31071815,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebec916fcf928126c320c3720d",
-    "date": "2026-12-30",
-    "rank": 37
-  },
-  {
-    "name": "BTS",
-    "url": "https://open.spotify.com/artist/3Nrfpe0tUJi4K4DXYWgMUX",
-    "listeners": 29864035,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebf80ec63ea7a0ef0fba60957d",
-    "date": "2026-12-30",
-    "rank": 38
-  },
-  {
-    "name": "Nate Ruess",
-    "url": "https://open.spotify.com/artist/1qUjOF5fzrpoNycD36b2jZ",
-    "listeners": 26887699,
-    "artistImage": "https://i.scdn.co/image/5d5dec419f704181b9a23dd9c55562632817c442",
-    "date": "2026-12-30",
-    "rank": 39
-  },
-  {
-    "name": "Temper City",
-    "url": "https://open.spotify.com/artist/5mHUmlJWkcoOk1NbjfrXWz",
-    "listeners": 26538365,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb58cd69025e54b4f139005b6e",
-    "date": "2026-12-30",
-    "rank": 40
-  },
-  {
-    "name": "Mc Livinho",
-    "url": "https://open.spotify.com/artist/7me0S5Z40qVWj3gzyK8aC3",
-    "listeners": 23234173,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb71117ef1e65ca2516bb1f7c3",
-    "date": "2026-12-30",
-    "rank": 41
-  },
-  {
-    "name": "MC Jvila",
-    "url": "https://open.spotify.com/artist/2f8xoxornfSw6ePzgyM9NO",
-    "listeners": 21563664,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb2c1b401247d1ac78fca53af1",
-    "date": "2026-12-30",
-    "rank": 42
-  },
-  {
-    "name": "Zain Zohaib",
-    "url": "https://open.spotify.com/artist/0M4wzwZKh9SSHkOXYNvQlP",
-    "listeners": 20671838,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebaa9effe3affd5a9dad488712",
-    "date": "2026-12-30",
-    "rank": 43
-  },
-  {
-    "name": "Mc Don Juan",
-    "url": "https://open.spotify.com/artist/7Lmrb6KcIzfkmgbtokjsAL",
-    "listeners": 20282607,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebab559c0d48ef955cecd4555d",
-    "date": "2026-12-30",
-    "rank": 44
-  },
-  {
-    "name": "DG e Batidão Stronda",
-    "url": "https://open.spotify.com/artist/7gIeuq2qBfYhO1budb6TSQ",
-    "listeners": 19797249,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb1b6298b4208d4b9efa31953",
-    "date": "2026-12-30",
-    "rank": 45
-  },
-  {
-    "name": "Mc Davi",
-    "url": "https://open.spotify.com/artist/1cYhx7ZOhYoVmnDPb9KMwo",
-    "listeners": 17984445,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb7ce1f0bb550876ae18f959cf",
-    "date": "2026-12-30",
-    "rank": 46
-  },
-  {
-    "name": "Hamza Malik",
-    "url": "https://open.spotify.com/artist/1GE8jiWTAhX18vP7Wqxig9",
-    "listeners": 17625452,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe6515e74b8cf13b417b273df",
-    "date": "2026-12-30",
-    "rank": 47
-  },
-  {
-    "name": "DLIMA7",
-    "url": "https://open.spotify.com/artist/29u3JaZVRn9ICRK7M82Ynr",
-    "listeners": 16310309,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb50eb6fa6ea9f5e57f8509e01",
-    "date": "2026-12-30",
-    "rank": 48
-  },
-  {
-    "name": "Iguzin",
-    "url": "https://open.spotify.com/artist/7ub8q6QONytBzB5nEuq2te",
-    "listeners": 15978991,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb02d9aa3b29ccd2588b7163d",
-    "date": "2026-12-30",
-    "rank": 49
-  },
-  {
-    "name": "Davi Motta",
-    "url": "https://open.spotify.com/artist/4o3iHfv6VQMClnSGkieKh5",
-    "listeners": 14304413,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebfd9afec39e2bbe8f1d59daf4",
-    "date": "2026-12-30",
-    "rank": 50
-  },
-  {
-    "name": "MC Dricka",
-    "url": "https://open.spotify.com/artist/4d175LvxCzxt5vHbJyv49q",
-    "listeners": 13866338,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb91878b0d387bc1f59d7c9a36",
-    "date": "2026-12-30",
-    "rank": 51
-  },
-  {
-    "name": "MC Mari",
-    "url": "https://open.spotify.com/artist/2AdUWxNm17kkGZiPGuorth",
-    "listeners": 13682938,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb8bede515ee8379478cf67c7",
-    "date": "2026-12-30",
-    "rank": 52
-  },
-  {
-    "name": "Faouzia",
-    "url": "https://open.spotify.com/artist/5NhgsV7qPWHZqYEMKzbYvo",
-    "listeners": 13169526,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb6310c4d3dcfe99b0a9da2a30",
-    "date": "2026-12-30",
-    "rank": 53
-  },
-  {
-    "name": "Rey Quinto",
-    "url": "https://open.spotify.com/artist/7EpdzasUopr1eDw9i66Of0",
-    "listeners": 12638323,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb1d3faa57ea3bcc3394f8b114",
-    "date": "2026-12-30",
-    "rank": 54
-  },
-  {
-    "name": "GDEE",
-    "url": "https://open.spotify.com/artist/2VHxdmlEtPaC9BIWOSTeon",
-    "listeners": 7915349,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebef783dfd35f6759809e68da6",
-    "date": "2026-12-30",
-    "rank": 55
-  },
-  {
-    "name": "King Gizzard & The Lizard Wizard",
-    "url": "https://open.spotify.com/artist/6XYvaoDGE0VmRt83Jss9Sn",
-    "listeners": 398978,
-    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebce4d5d32d9cea72f886ddf88",
-    "date": "2026-12-30",
-    "rank": 56
-  },
-  {
-    "name": "Justin Bieber",
-    "url": "https://open.spotify.com/artist/1uNFoZAHBGtllmzznpCI3s",
     "listeners": 135182605,
     "artistImage": "https://i.scdn.co/image/ab6761610000e5ebaf20f7db5288bce9beede034",
     "date": "2026-12-31",
@@ -894,5 +446,461 @@
     "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe5b33b75eabccf654e3b9c00",
     "date": "2026-12-31",
     "rank": 56
+  },
+  {
+    "name": "Justin Bieber",
+    "url": "https://open.spotify.com/artist/1uNFoZAHBGtllmzznpCI3s",
+    "listeners": 135057797,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebaf20f7db5288bce9beede034",
+    "date": "2027-01-01",
+    "rank": 1
+  },
+  {
+    "name": "Bruno Mars",
+    "url": "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C",
+    "listeners": 122941379,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebc7688aad1bf03986934d7e26",
+    "date": "2027-01-01",
+    "rank": 2
+  },
+  {
+    "name": "Lady Gaga",
+    "url": "https://open.spotify.com/artist/1HY2Jd0NmPuamShAr6KMms",
+    "listeners": 96883201,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebaadc18cac8d48124357c38e6",
+    "date": "2027-01-01",
+    "rank": 3
+  },
+  {
+    "name": "Bad Bunny",
+    "url": "https://open.spotify.com/artist/4q3ewBCX7sLwd24euuV69X",
+    "listeners": 93428561,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb81f47f44084e0a09b5f0fa13",
+    "date": "2027-01-01",
+    "rank": 4
+  },
+  {
+    "name": "Katy Perry",
+    "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X",
+    "listeners": 92440441,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb2fc60388e7581b878a2a4a8",
+    "date": "2027-01-01",
+    "rank": 5
+  },
+  {
+    "name": "SZA",
+    "url": "https://open.spotify.com/artist/7tYKF4w9nC0nq9CsPZTHyP",
+    "listeners": 86048341,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebfd0a9fb6c252a3ba44079acf",
+    "date": "2027-01-01",
+    "rank": 6
+  },
+  {
+    "name": "Olivia Rodrigo",
+    "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG",
+    "listeners": 85825952,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb14eb4dcfd2f3858bed06e44",
+    "date": "2027-01-01",
+    "rank": 7
+  },
+  {
+    "name": "Michael Jackson",
+    "url": "https://open.spotify.com/artist/3fMbdgg4jU18AjLCKBhRSm",
+    "listeners": 78798123,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb997cc9a4aec335d46c9481fd",
+    "date": "2027-01-01",
+    "rank": 8
+  },
+  {
+    "name": "Tame Impala",
+    "url": "https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb",
+    "listeners": 76246141,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe412a782245eb20d9626c601",
+    "date": "2027-01-01",
+    "rank": 9
+  },
+  {
+    "name": "Billie Eilish",
+    "url": "https://open.spotify.com/artist/6qqNVTkY8uBg9cP3Jd7DAH",
+    "listeners": 75586330,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb4a21b4760d2ecb7b0dcdc8da",
+    "date": "2027-01-01",
+    "rank": 10
+  },
+  {
+    "name": "Grand Theft Auto VI",
+    "url": "https://open.spotify.com/artist/15o7qdDTBzs6xWRUYUtZc1",
+    "listeners": 69787108,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb8b64bf5ce23508af9838eade",
+    "date": "2027-01-01",
+    "rank": 11
+  },
+  {
+    "name": "Harry Styles",
+    "url": "https://open.spotify.com/artist/6KImCVD70vtIoJWnq6nGn3",
+    "listeners": 64207912,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe309f8c3056a59f20d0968ca",
+    "date": "2027-01-01",
+    "rank": 12
+  },
+  {
+    "name": "Olivia Dean",
+    "url": "https://open.spotify.com/artist/00x1fYSGhdqScXBRpSj3DW",
+    "listeners": 64038148,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb5c7577ad44daeb7ce4b941a1",
+    "date": "2027-01-01",
+    "rank": 13
+  },
+  {
+    "name": "Fuerza Regida",
+    "url": "https://open.spotify.com/artist/0ys2OFYzWYB5hRDLCsBqxt",
+    "listeners": 60495963,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebce436c411ab2436c7ab2c04d",
+    "date": "2027-01-01",
+    "rank": 14
+  },
+  {
+    "name": "Arctic Monkeys",
+    "url": "https://open.spotify.com/artist/7Ln80lUS6He07XvHI8qqHH",
+    "listeners": 60216975,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb7da39dea0a72f581535fb11f",
+    "date": "2027-01-01",
+    "rank": 15
+  },
+  {
+    "name": "sombr",
+    "url": "https://open.spotify.com/artist/4G9NDjRyZFDlJKMRL8hx3S",
+    "listeners": 58732587,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb78edaa6468cae153565c2c97",
+    "date": "2027-01-01",
+    "rank": 16
+  },
+  {
+    "name": "Shawn Mendes",
+    "url": "https://open.spotify.com/artist/7n2wHs1TKAczGzO7Dd2rGr",
+    "listeners": 56916151,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb58b4b9419486550f6fda0535",
+    "date": "2027-01-01",
+    "rank": 17
+  },
+  {
+    "name": "Anuel AA",
+    "url": "https://open.spotify.com/artist/2R21vXR83lH98kGeO99Y66",
+    "listeners": 53064262,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eba23ceb177745632b517cb7b2",
+    "date": "2027-01-01",
+    "rank": 18
+  },
+  {
+    "name": "The Neighbourhood",
+    "url": "https://open.spotify.com/artist/77SW9BnxLY8rJ0RciFqkHh",
+    "listeners": 49442758,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebdf0b5ac84376a0a4b2166816",
+    "date": "2027-01-01",
+    "rank": 19
+  },
+  {
+    "name": "P!nk",
+    "url": "https://open.spotify.com/artist/1KCSPY1glIKqW2TotWuXOR",
+    "listeners": 47489570,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb7bbad89a61061304ec842588",
+    "date": "2027-01-01",
+    "rank": 20
+  },
+  {
+    "name": "Radiohead",
+    "url": "https://open.spotify.com/artist/4Z8W4fKeB5YxbusRsdQVPb",
+    "listeners": 47464489,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb959527d2fabc9c64287e57b9",
+    "date": "2027-01-01",
+    "rank": 21
+  },
+  {
+    "name": "SIENNA SPIRO",
+    "url": "https://open.spotify.com/artist/02gSuSAWEdWa5UOvqzjX6v",
+    "listeners": 47396200,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebfb0ab819bbd4502028cd1feb",
+    "date": "2027-01-01",
+    "rank": 22
+  },
+  {
+    "name": "Peso Pluma",
+    "url": "https://open.spotify.com/artist/12GqGscKJx3aE4t07u7eVZ",
+    "listeners": 46207864,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe5283f5b671cf618b82a2696",
+    "date": "2027-01-01",
+    "rank": 23
+  },
+  {
+    "name": "Nicki Minaj",
+    "url": "https://open.spotify.com/artist/0hCNtLu0JehylgoiP8L4Gh",
+    "listeners": 44130587,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb07a50f0a9a8f11e5a1102cbd",
+    "date": "2027-01-01",
+    "rank": 24
+  },
+  {
+    "name": "ADÉLA",
+    "url": "https://open.spotify.com/artist/2qanRMyA5bNuTvz1dK45OP",
+    "listeners": 41370429,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb2005cc18964c60e22c4759b5",
+    "date": "2027-01-01",
+    "rank": 25
+  },
+  {
+    "name": "Ravyn Lenae",
+    "url": "https://open.spotify.com/artist/5RTLRtXjbXI2lSXc6jxlAz",
+    "listeners": 41142334,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe881d4df24e1b39bd7154778",
+    "date": "2027-01-01",
+    "rank": 26
+  },
+  {
+    "name": "Dominic Fike",
+    "url": "https://open.spotify.com/artist/6USv9qhCn6zfxlBQIYJ9qs",
+    "listeners": 40346971,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebc674a77fa82d00bcecf1a794",
+    "date": "2027-01-01",
+    "rank": 27
+  },
+  {
+    "name": "The Police",
+    "url": "https://open.spotify.com/artist/5NGO30tJxFlKixkPSgXcFE",
+    "listeners": 40187856,
+    "artistImage": "https://i.scdn.co/image/1f73a61faca2942cd5ea29c2143184db8645f0b3",
+    "date": "2027-01-01",
+    "rank": 28
+  },
+  {
+    "name": "Alex Warren",
+    "url": "https://open.spotify.com/artist/0fTSzq9jAh4c36UVb4V7CB",
+    "listeners": 39955886,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb0548e7c357122cda80128c8f",
+    "date": "2027-01-01",
+    "rank": 29
+  },
+  {
+    "name": "The Goo Goo Dolls",
+    "url": "https://open.spotify.com/artist/2sil8z5kiy4r76CRTXxBCA",
+    "listeners": 37738274,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe7b66b8c4ba729848574df7a",
+    "date": "2027-01-01",
+    "rank": 30
+  },
+  {
+    "name": "Malcolm Todd",
+    "url": "https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz",
+    "listeners": 37195785,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb9f6f7c2d12975d2a4b3a0fd8",
+    "date": "2027-01-01",
+    "rank": 31
+  },
+  {
+    "name": "Neton Vega",
+    "url": "https://open.spotify.com/artist/6pV5zH2LzjOUHaAvENdMMa",
+    "listeners": 36344211,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb7215ccc01c6b8f0fc59adebb",
+    "date": "2027-01-01",
+    "rank": 32
+  },
+  {
+    "name": "The Killers",
+    "url": "https://open.spotify.com/artist/0C0XlULifJtAgn6ZNCW2eu",
+    "listeners": 36306933,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb207b21f3ed0ee96adce3166a",
+    "date": "2027-01-01",
+    "rank": 33
+  },
+  {
+    "name": "Djo",
+    "url": "https://open.spotify.com/artist/5p9HO3XC5P3BLxJs5Mtrhm",
+    "listeners": 36084271,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb4113d395582d3667b7978430",
+    "date": "2027-01-01",
+    "rank": 34
+  },
+  {
+    "name": "Justice",
+    "url": "https://open.spotify.com/artist/1gR0gsQYfi6joyO1dlp76N",
+    "listeners": 35068553,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb31f6a05c867dce1ef426c2e0",
+    "date": "2027-01-01",
+    "rank": 35
+  },
+  {
+    "name": "Ella Langley",
+    "url": "https://open.spotify.com/artist/6BRxQ8cD3eqnrVj6WKDok8",
+    "listeners": 31255243,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebc4670378a4188c3174ef2ca9",
+    "date": "2027-01-01",
+    "rank": 36
+  },
+  {
+    "name": "Gigi Perez",
+    "url": "https://open.spotify.com/artist/1iCnM8foFssWlPRLfAbIwo",
+    "listeners": 31014766,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebec916fcf928126c320c3720d",
+    "date": "2027-01-01",
+    "rank": 37
+  },
+  {
+    "name": "BTS",
+    "url": "https://open.spotify.com/artist/3Nrfpe0tUJi4K4DXYWgMUX",
+    "listeners": 30001641,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebf80ec63ea7a0ef0fba60957d",
+    "date": "2027-01-01",
+    "rank": 38
+  },
+  {
+    "name": "Nate Ruess",
+    "url": "https://open.spotify.com/artist/1qUjOF5fzrpoNycD36b2jZ",
+    "listeners": 27031696,
+    "artistImage": "https://i.scdn.co/image/5d5dec419f704181b9a23dd9c55562632817c442",
+    "date": "2027-01-01",
+    "rank": 39
+  },
+  {
+    "name": "Temper City",
+    "url": "https://open.spotify.com/artist/5mHUmlJWkcoOk1NbjfrXWz",
+    "listeners": 26671197,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb58cd69025e54b4f139005b6e",
+    "date": "2027-01-01",
+    "rank": 40
+  },
+  {
+    "name": "Mc Livinho",
+    "url": "https://open.spotify.com/artist/7me0S5Z40qVWj3gzyK8aC3",
+    "listeners": 23841704,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb71117ef1e65ca2516bb1f7c3",
+    "date": "2027-01-01",
+    "rank": 41
+  },
+  {
+    "name": "MC Jvila",
+    "url": "https://open.spotify.com/artist/2f8xoxornfSw6ePzgyM9NO",
+    "listeners": 22129507,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb2c1b401247d1ac78fca53af1",
+    "date": "2027-01-01",
+    "rank": 42
+  },
+  {
+    "name": "Mc Don Juan",
+    "url": "https://open.spotify.com/artist/7Lmrb6KcIzfkmgbtokjsAL",
+    "listeners": 20877754,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebab559c0d48ef955cecd4555d",
+    "date": "2027-01-01",
+    "rank": 43
+  },
+  {
+    "name": "DG e Batidão Stronda",
+    "url": "https://open.spotify.com/artist/7gIeuq2qBfYhO1budb6TSQ",
+    "listeners": 20474371,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb1b6298b4208d4b9efa31953",
+    "date": "2027-01-01",
+    "rank": 44
+  },
+  {
+    "name": "Mc Davi",
+    "url": "https://open.spotify.com/artist/1cYhx7ZOhYoVmnDPb9KMwo",
+    "listeners": 18754388,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb7ce1f0bb550876ae18f959cf",
+    "date": "2027-01-01",
+    "rank": 45
+  },
+  {
+    "name": "DLIMA7",
+    "url": "https://open.spotify.com/artist/29u3JaZVRn9ICRK7M82Ynr",
+    "listeners": 17152279,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb50eb6fa6ea9f5e57f8509e01",
+    "date": "2027-01-01",
+    "rank": 46
+  },
+  {
+    "name": "Iguzin",
+    "url": "https://open.spotify.com/artist/7ub8q6QONytBzB5nEuq2te",
+    "listeners": 16817070,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb02d9aa3b29ccd2588b7163d",
+    "date": "2027-01-01",
+    "rank": 47
+  },
+  {
+    "name": "Davi Motta",
+    "url": "https://open.spotify.com/artist/4o3iHfv6VQMClnSGkieKh5",
+    "listeners": 15276933,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebfd9afec39e2bbe8f1d59daf4",
+    "date": "2027-01-01",
+    "rank": 48
+  },
+  {
+    "name": "MC Dricka",
+    "url": "https://open.spotify.com/artist/4d175LvxCzxt5vHbJyv49q",
+    "listeners": 14662739,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb91878b0d387bc1f59d7c9a36",
+    "date": "2027-01-01",
+    "rank": 49
+  },
+  {
+    "name": "MC Mari",
+    "url": "https://open.spotify.com/artist/2AdUWxNm17kkGZiPGuorth",
+    "listeners": 14634311,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebb8bede515ee8379478cf67c7",
+    "date": "2027-01-01",
+    "rank": 50
+  },
+  {
+    "name": "Faouzia",
+    "url": "https://open.spotify.com/artist/5NhgsV7qPWHZqYEMKzbYvo",
+    "listeners": 13435205,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb6310c4d3dcfe99b0a9da2a30",
+    "date": "2027-01-01",
+    "rank": 51
+  },
+  {
+    "name": "Rey Quinto",
+    "url": "https://open.spotify.com/artist/7EpdzasUopr1eDw9i66Of0",
+    "listeners": 12926755,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb1d3faa57ea3bcc3394f8b114",
+    "date": "2027-01-01",
+    "rank": 52
+  },
+  {
+    "name": "Season 25",
+    "url": "https://open.spotify.com/artist/1WtceoonufhxRc6AnUSbat",
+    "listeners": 11670412,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebfba526c6eb3d69d0c59427d9",
+    "date": "2027-01-01",
+    "rank": 53
+  },
+  {
+    "name": "GDEE",
+    "url": "https://open.spotify.com/artist/2VHxdmlEtPaC9BIWOSTeon",
+    "listeners": 8355054,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebef783dfd35f6759809e68da6",
+    "date": "2027-01-01",
+    "rank": 54
+  },
+  {
+    "name": "BESTie",
+    "url": "https://open.spotify.com/artist/1HiZjIv6iLp9cs5vX0AJKo",
+    "listeners": 7548993,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5eb683f93f550d8b716ed7e7bdf",
+    "date": "2027-01-01",
+    "rank": 55
+  },
+  {
+    "name": "Finn Askew",
+    "url": "https://open.spotify.com/artist/0ZYv8jRFp5YAC29bfjaP9X",
+    "listeners": 6647319,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebe5b33b75eabccf654e3b9c00",
+    "date": "2027-01-01",
+    "rank": 56
+  },
+  {
+    "name": "King Gizzard & The Lizard Wizard",
+    "url": "https://open.spotify.com/artist/6XYvaoDGE0VmRt83Jss9Sn",
+    "listeners": 411889,
+    "artistImage": "https://i.scdn.co/image/ab6761610000e5ebce4d5d32d9cea72f886ddf88",
+    "date": "2027-01-01",
+    "rank": 57
   }
 ]
